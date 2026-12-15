@@ -1,24 +1,18 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRn5pMhQkEzej3E8mqdU0GUKwnTwCCJx3zzahgwCKZs0teB9kn-2RWWhm8UA-vqs_KdQ/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
+const APP_VERSION = "1.2";
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sistem Pengurusan Data PPKI</title>
-<meta name="description" content="Pengurusan data murid, guru dan PPM Pendidikan Khas — nisbah, status kekurangan dan pengesahan data sekolah.">
+<meta name="description" content="Pengurusan data murid, guru dan PPM Pendidikan Khas — nisbah automatik, status kekurangan dan pengesahan data sekolah.">
 <meta name="theme-color" content="#0b2a5b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>
-/* ============================================================
-   TAMPAL URL WEB APP GOOGLE APPS SCRIPT DI SINI
-   Contoh: const WEB_APP_URL = "https://script.google.com/macros/s/AKfyc.../exec";
-   Jika dikosongkan, app akan minta URL pada skrin log masuk
-   (disimpan dalam peranti) dan mod Demo boleh digunakan.
-   ============================================================ */
-const WEB_APP_URL = "";
-const APP_VERSION = "1.1";
-</script>
 <style>
 :root{
   --navy:#0b2a5b; --navy2:#123a7a; --biru:#1b6ac9; --cyan:#19a7ce; --emas:#c9a227; --emas2:#e8c95a;
@@ -85,8 +79,6 @@ label.lbl{display:block;font-weight:700;font-size:.86rem;color:var(--navy);margi
 .tab-login{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--kelabu-bg);border:1px solid var(--garis);border-radius:14px;padding:6px;margin-bottom:18px;box-shadow:inset 0 2px 6px rgba(11,42,91,.08)}
 .tab-login button{border:0;background:transparent;padding:11px 8px;border-radius:10px;font-weight:800;color:var(--muted);cursor:pointer}
 .tab-login button.aktif{background:linear-gradient(180deg,#fff,#eef3fa);color:var(--navy);box-shadow:0 4px 10px rgba(11,42,91,.14),inset 0 1px 0 #fff}
-.tetapan-sambungan{margin-top:18px;border-top:1px dashed var(--garis);padding-top:14px}
-.tetapan-sambungan summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:.9rem}
 .demo-nota{text-align:center;margin-top:14px;font-size:.87rem;color:var(--muted);line-height:1.5}
 
 /* ---------- Kepala app ---------- */
@@ -331,12 +323,12 @@ function kiraSekolah(s) {
 
 /* ================= SAMBUNGAN GOOGLE SHEET ================= */
 function webAppUrl() {
-  return (WEB_APP_URL || localStorage.getItem("ppki_web_app_url") || "").trim();
+  return WEB_APP_URL; // tertanam pada baris ke-5 — satu-satunya sumber data
 }
 async function api(action, payload) {
   if (state.demo) return demoApi(action, payload || {});
   const url = webAppUrl();
-  if (!url) throw new Error("URL Web App belum ditetapkan. Tampal URL Web App pada Tetapan Sambungan di skrin log masuk.");
+  if (!url) throw new Error("Sambungan data belum ditetapkan dalam app. Hubungi Master Admin.");
   let res;
   try {
     res = await fetch(url, {
@@ -345,7 +337,7 @@ async function api(action, payload) {
       body: JSON.stringify({ action, token: state.token, ...(payload || {}) })
     });
   } catch (e) {
-    throw new Error("Tidak dapat menyambung ke Google Sheet. Semak internet dan URL Web App.");
+    throw new Error("Tidak dapat menyambung ke Google Sheet. Semak sambungan internet anda.");
   }
   let data;
   try { data = await res.json(); }
@@ -495,7 +487,6 @@ async function demoApi(action, p) {
 
 /* ================= PAPARAN: LOG MASUK ================= */
 function renderLogin() {
-  const url = webAppUrl();
   $("#app").innerHTML = `
   <div class="login-balut">
     <div class="kad login-kad">
@@ -530,16 +521,6 @@ function renderLogin() {
           </div>
           <button class="btn btn-emas btn-blok" type="submit" ${state.memuat ? "disabled" : ""}>${state.memuat ? "Menyemak…" : "Log Masuk Master Admin"}</button>
         </form>`}
-        <details class="tetapan-sambungan" ${url ? "" : "open"}>
-          <summary>⚙️ Tetapan Sambungan Google Sheet</summary>
-          <div class="medan" style="margin-top:12px">
-            <label class="lbl" for="urlWebApp">URL Web App (Google Apps Script)</label>
-            <input type="text" id="urlWebApp" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(url)}">
-            <div class="bantuan">${WEB_APP_URL ? "URL sudah ditetapkan dalam kod index.html." : "Tampal URL Web App selepas deploy Code.gs. URL disimpan dalam peranti ini sahaja."}</div>
-          </div>
-          <button class="btn btn-kecil" type="button" data-action="simpan-url">Simpan URL</button>
-          <button class="btn btn-kecil" type="button" data-action="uji-sambungan">Uji Sambungan</button>
-        </details>
         <p class="demo-nota">Belum deploy Google Sheet?<br>
           <button class="btn btn-kecil" type="button" data-action="mod-demo" style="margin-top:8px">▶ Cuba Mod Demo (data contoh rekaan)</button><br>
           <span style="font-size:.8rem">Demo guru: kod <b>DEMO01</b>, IC <b>800101025555</b> · Demo Master: kata laluan <b>demo</b></span>
@@ -1142,26 +1123,6 @@ document.addEventListener("click", async e => {
   if (!el) return;
   const action = el.dataset.action;
   if (action === "tab-login") { state.tabLogin = el.dataset.tab; renderLogin(); }
-  else if (action === "simpan-url") {
-    const url = $("#urlWebApp").value.trim();
-    if (url && !/^https:\/\/script\.google\.com\//.test(url)) { toast("URL tidak sah. URL Web App mesti bermula dengan https://script.google.com/", true); return; }
-    if (url) localStorage.setItem("ppki_web_app_url", url); else localStorage.removeItem("ppki_web_app_url");
-    toast(url ? "URL Web App berjaya disimpan dalam peranti ini." : "URL Web App telah dikosongkan.");
-    renderLogin();
-  }
-  else if (action === "uji-sambungan") {
-    const url = $("#urlWebApp").value.trim() || webAppUrl();
-    if (!url) { toast("Tampal URL Web App dahulu.", true); return; }
-    el.disabled = true; el.textContent = "Menguji…";
-    try {
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.ralat || "Sambungan gagal.");
-      const ringkas = ["guru", "murid", "ppm"].map(n => n + ": " + (data.sheet[n] && data.sheet[n].ada ? data.sheet[n].baris + " rekod" : "TIADA")).join(" · ");
-      toast("Sambungan berjaya. " + ringkas + (data.kolumIcGuruAda ? " · Kolum KPUTAMA guru: ADA" : " · Kolum KPUTAMA guru: TIADA — guru belum boleh log masuk") + (data.kataLaluanMasterAda ? " · Kata laluan Master (tab password A1): ADA" : " · Kata laluan Master: BELUM ADA — cipta tab password, isi A1"));
-    } catch (err) { toast("Ujian sambungan gagal: " + err.message, true); }
-    el.disabled = false; el.textContent = "Uji Sambungan";
-  }
   else if (action === "mod-demo") {
     state.demo = true; demoDB = binaDemoDB();
     toast("Mod Demo diaktifkan — data contoh rekaan sahaja. Log masuk seperti biasa.");

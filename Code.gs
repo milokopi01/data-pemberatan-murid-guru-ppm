@@ -1,5 +1,5 @@
 /**
- * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.1
+ * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.2
  * Backend Google Apps Script untuk index.html.
  */
 var SPREADSHEET_ID = '1WSp4h3kuT1pRTvPn5dNX5mm4bbuIQqpJsIkcDsACfjw'; // ID Google Sheet data (baris ke-5)

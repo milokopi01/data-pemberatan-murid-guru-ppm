@@ -1,0 +1,186 @@
+SISTEM PENGURUSAN DATA PPKI v1.2 — PANDUAN PASANG
+==================================================
+
+FAIL DALAM ZIP INI
+------------------
+1. index.html                  — aplikasi (muat naik ke GitHub Pages / hos web)
+2. Code.gs                     — backend Google Apps Script (JANGAN muat naik ke GitHub awam)
+3. manifest.json               — tetapan PWA (pasang di telefon)
+4. sw.js                       — service worker PWA
+5. icon-192.png, icon-512.png  — ikon app
+6. Template-Google-Sheet.xlsx  — templat struktur data (import ke Google Sheet)
+7. PANDUAN-PASANG.txt          — fail ini
+
+
+LANGKAH 1 — SEDIAKAN GOOGLE SHEET
+---------------------------------
+1. Cipta Google Sheet baharu (atau guna yang sedia ada).
+2. Pastikan ada 3 tab dengan nama TEPAT seperti ini (huruf kecil):
+       guru
+       murid
+       ppm
+   (App juga terima huruf besar GURU/MURID/PPM, tetapi guna nama di atas.)
+3. Baris pertama setiap tab ialah tajuk kolum. Struktur yang disyorkan:
+
+   Tab "guru":
+       BIL | NAMA_SEKOLAH | KPUTAMA | KODSEKOLAH | NAMA | JANTINA | TELEFON | JAWATAN | OPSYEN_DOMINAN
+       *** Kolum KPUTAMA ialah no. kad pengenalan guru — inilah IC yang
+           guru guna untuk log masuk. (Nama kolum NOKP juga diterima.)
+       *** Struktur ini sama seperti fail guru terkini yang ada KPUTAMA.
+       *** Formatkan kolum KPUTAMA dan TELEFON sebagai Teks (Format > Number >
+           Plain text) supaya angka 0 di depan tidak hilang.
+
+   Tab "murid":
+       BIL | NAMA_SEKOLAH | KODSEKOLAH | NAMA | NOKP | JANTINA | NO_OKU
+
+   Tab "ppm":
+       BIL | NAMA_SEKOLAH | KODSEKOLAH | NAMA | JANTINA | JAWATAN | TARAF_JAWATAN | TELEFON
+
+4. Cara paling senang: import Template-Google-Sheet.xlsx ke Google Drive,
+   buka sebagai Google Sheet, kemudian gantikan baris contoh dengan data
+   sebenar (atau tampal data guru/murid/ppm anda mengikut kolum yang sama).
+5. Kolum tambahan lain yang anda tambah dalam sheet akan turut dipaparkan
+   dan boleh diedit dalam app. Jangan padam kolum KODSEKOLAH dan NAMA.
+6. Cipta tab bernama "password" dan letak kata laluan Master Admin
+   dalam sel A1 tab itu sahaja. Contoh:
+       A1 = 101010
+   Formatkan sel A1 sebagai Teks (Plain text). Kata laluan dibaca terus
+   dari sel ini — untuk tukar kata laluan, edit A1 sahaja, tidak perlu
+   deploy semula. Anda boleh sembunyikan tab ini (klik kanan tab >
+   Hide sheet) supaya tidak nampak sepintas lalu.
+7. Tab "pengesahan" akan dicipta AUTOMATIK oleh app untuk rekod siapa
+   yang mengesahkan data setiap sekolah. Jangan edit tab itu dengan tangan.
+8. JANGAN kongsi Google Sheet ini secara awam (Anyone with the link).
+   Data murid/guru (IC, no. OKU, telefon) mesti kekal peribadi.
+   App membaca data melalui Apps Script anda sendiri.
+
+
+LANGKAH 2 — PASANG CODE.GS (BACKEND)
+------------------------------------
+1. Dalam Google Sheet data tadi: Extensions > Apps Script.
+2. Padam semua kod contoh, tampal SEMUA kandungan fail Code.gs.
+   ID Google Sheet anda sudah diletak pada baris ke-5 Code.gs
+   (var SPREADSHEET_ID), jadi Apps Script akan buka Sheet yang betul
+   walaupun projek Apps Script berasingan daripada Sheet.
+3. (Pilihan) Jalankan fungsi setupAwal sekali dari editor untuk semak
+   sheet dan kolum KPUTAMA. Benarkan kebenaran yang diminta Google.
+4. Deploy > New deployment > pilih jenis "Web app".
+       Execute as      : Me
+       Who has access  : Anyone
+5. Klik Deploy, benarkan kebenaran, kemudian SALIN URL Web App
+   (bermula dengan https://script.google.com/macros/s/.../exec).
+6. Setiap kali Code.gs diubah: Deploy > Manage deployments > Edit >
+   Version: New version > Deploy. URL kekal sama.
+
+
+LANGKAH 3 — PASANG INDEX.HTML (APP)
+-----------------------------------
+URL Web App anda SUDAH ditanam pada baris ke-5 index.html
+(const WEB_APP_URL). Semua data app merujuk URL itu sahaja dan
+pengguna tidak perlu masukkan apa-apa URL.
+1. Muat naik index.html + manifest.json + sw.js + icon-192.png +
+   icon-512.png ke GitHub Pages (atau hos web lain) dalam folder sama.
+2. Buka app dan log masuk terus.
+
+
+CARA LOG MASUK
+--------------
+- Master Admin : tekan tab "Master Admin", masukkan kata laluan yang
+                 anda letak dalam tab "password" sel A1 (contoh 101010).
+                 Boleh lihat/edit semua sekolah, lihat status
+                 pengesahan setiap sekolah dan cetak laporan.
+- Guru biasa   : tekan tab "Guru Sekolah", masukkan Kod Sekolah dan
+                 No. Kad Pengenalan salah seorang guru sekolah berkenaan
+                 (mesti sama dengan kolum KPUTAMA dalam tab "guru").
+                 Guru hanya boleh buka, edit dan sahkan data sekolah
+                 sendiri sahaja.
+- Mod Demo     : untuk cuba app sebelum deploy. Data contoh rekaan.
+                 Demo guru: kod DEMO01, IC 800101025555.
+                 Demo Master: kata laluan "demo" (kata laluan sebenar hanya ada dalam Code.gs).
+                 Data demo tidak menyentuh Google Sheet anda.
+
+
+ALIRAN KERJA SEKOLAH
+--------------------
+1. Guru log masuk dengan Kod Sekolah + IC.
+2. Semak / edit / tambah / padam rekod murid, guru dan PPM sekolahnya.
+   Setiap perubahan terus disimpan ke Google Sheet dan status sekolah
+   bertukar kepada "Belum disahkan" / "Perlu sahkan semula".
+3. Tekan butang "Sahkan Data", taip NAMA dan JAWATAN pengesah, sahkan.
+4. Master Admin nampak sekolah mana yang "Sudah disahkan", siapa yang
+   sahkan, jawatannya dan tarikh/masa pengesahan.
+5. Jika data diedit selepas disahkan, status automatik bertukar kepada
+   "Perlu sahkan semula" supaya Master Admin tahu data sudah berubah.
+
+
+KAEDAH KIRAAN NISBAH (RUJUKAN KPM)
+----------------------------------
+Sumber: Buku Panduan Pengoperasian Program Pendidikan Khas Integrasi
+(PPKI), Bahagian Pendidikan Khas, Kementerian Pendidikan Malaysia (2015)
+dan sasaran nisbah ideal KPM 1 guru : 6.5 murid MBPK.
+
+- Bilangan kelas PPKI : 1 kelas = 6.5 murid
+    1-6 murid = 1 kelas, 7-13 = 2, 14-20 = 3, 21-27 = 4, 28-34 = 5 ...
+- Guru (Nisbah Ideal) : 1 guru : 6.5 murid.
+    Guru diperlukan = murid / 6.5, dibundarkan ke atas.
+- Guru (Norma Perjawatan) : 1.5 x bilangan kelas, tambah 1 Penolong
+    Kanan Pendidikan Khas (PKPK) luar norma apabila Sekolah Rendah
+    mencapai 4 kelas atau Sekolah Menengah mencapai 5 kelas.
+    (Dalam app ada suis untuk pilih asas kiraan guru ini.)
+- PPM Sekolah Rendah (enrolmen murid : kelayakan PPM):
+    1-10:1, 11-20:2, 21-30:3, 31-45:4, 46-60:5, 61-75:6,
+    76-90:7, 91-105:8, 106 ke atas:9
+- PPM Sekolah Menengah:
+    1-15:1, 16-30:2, 31-45:3, 46-60:4, 61-80:5, 81-100:6,
+    101-120:7, 121-140:8, 141 ke atas:9
+- "Murid melebihi kapasiti" = murid melebihi kapasiti guru semasa
+    (bilangan guru x 6.5) atau kapasiti PPM semasa ikut jadual di atas.
+    Maksudnya sekolah itu terlebih murid ATAU kurang guru/PPM.
+- Peringkat Rendah/Menengah dikesan automatik daripada nama dan kod
+    sekolah. Sekolah yang hanya ada murid inklusif (PPI) tanpa kelas
+    PPKI akan nampak "tiada guru/PPM" — semak sama ada data guru/PPM
+    sekolah itu memang belum dimasukkan ke dalam sheet.
+
+
+CETAKAN LAPORAN
+---------------
+- Master Admin: "Cetak Laporan Keseluruhan" di dashboard mencetak
+  ringkasan semua sekolah (ikut tapisan semasa) — sesuai untuk mesyuarat.
+- Setiap sekolah: "Cetak Laporan Sekolah" mencetak ringkasan nisbah,
+  senarai guru, PPM dan murid sekolah itu. No. KP murid dicetak
+  secara bertopeng (contoh: 150101-••-1234).
+- Dalam dialog cetakan, pilih "Save as PDF" jika mahu fail PDF.
+
+
+KESELAMATAN — BACA INI
+----------------------
+- Kata laluan Master Admin hanya ada dalam tab "password" sel A1
+  Google Sheet anda — BUKAN dalam index.html dan BUKAN dalam Code.gs.
+  Untuk tukar kata laluan, edit sel A1 itu sahaja. Walaupun begitu,
+  Code.gs tetap jangan dimuat naik ke GitHub / tempat awam kerana ia
+  ialah kunci kepada data sekolah anda.
+- IC guru ialah kata laluan log masuk guru — ingatkan guru jangan
+  kongsi IC sesama sendiri sewenang-wenangnya. Sesi log masuk tamat
+  selepas 12 jam.
+- Google Sheet jangan dikongsi awam. App tidak memerlukan sheet
+  dikongsi kepada sesiapa.
+- Laporan cetakan tidak memaparkan IC penuh murid/guru.
+
+
+SEMAKAN SELEPAS PASANG (UJI DI TELEFON & KOMPUTER)
+--------------------------------------------------
+1. Buka app, tekan "Uji Sambungan" — pastikan guru/murid/ppm dikesan
+   "Kolum KPUTAMA guru: ADA" dan "Kata laluan Master: ADA".
+2. Log masuk Master Admin (kata laluan dalam tab password sel A1) — semak jumlah sekolah, murid,
+   guru, PPM sama dengan Google Sheet.
+3. Tapis "Kurang guru" dan "Kurang PPM" — semak senarai sekolah.
+4. Log masuk sebagai guru satu sekolah (Kod + IC guru sekolah itu) —
+   pastikan hanya sekolah itu yang terbuka.
+5. Edit satu rekod, simpan, kemudian tekan "Sahkan Data" dan taip
+   nama + jawatan. Log masuk Master semula dan semak sekolah itu
+   bertanda "Sudah disahkan" dengan nama pengesah.
+6. Edit semula satu rekod sekolah itu — status mesti bertukar kepada
+   "Perlu sahkan semula".
+7. Cetak Laporan Keseluruhan dan Laporan satu sekolah (Save as PDF).
+8. Di telefon: buka app dalam Chrome > menu > "Add to Home screen"
+   untuk pasang sebagai PWA.
