@@ -1,7 +1,9 @@
 /**
- * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.0
+ * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.1
  * Backend Google Apps Script untuk index.html.
- *
+ */
+var SPREADSHEET_ID = '1WSp4h3kuT1pRTvPn5dNX5mm4bbuIQqpJsIkcDsACfjw'; // ID Google Sheet data (baris ke-5)
+/**
  * CARA PASANG (ringkas):
  * 1. Buka Google Sheet data anda. Pastikan ada tab bernama: guru, murid, ppm
  *    (baris pertama = tajuk kolum).
@@ -25,8 +27,6 @@
 // ===== TETAPAN =====
 var SHEET_PASSWORD = 'password'; // Kata laluan Master Admin dibaca dari sel A1 tab ini.
                                  // Tukar kata laluan = edit sel A1, tidak perlu deploy semula.
-var SPREADSHEET_ID = ''; // Kosongkan jika Apps Script dibuka dari Google Sheet data (Extensions > Apps Script).
-                         // Jika Apps Script berasingan, tampal ID Google Sheet di sini.
 var SHEET_GURU = 'guru';
 var SHEET_MURID = 'murid';
 var SHEET_PPM = 'ppm';
