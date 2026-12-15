@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sistem Pengurusan Data PPKI</title>
+<meta name="description" content="Pengurusan data murid, guru dan PPM Pendidikan Khas — nisbah, status kekurangan dan pengesahan data sekolah.">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+/* ============================================================
+   TAMPAL URL WEB APP GOOGLE APPS SCRIPT DI SINI
+   Contoh: const WEB_APP_URL = "https://script.google.com/macros/s/AKfyc.../exec";
+   Jika dikosongkan, app akan minta URL pada skrin log masuk
+   (disimpan dalam peranti) dan mod Demo boleh digunakan.
+   ============================================================ */
+const WEB_APP_URL = "";
+const APP_VERSION = "1.0";
+</script>
+<style>
+:root{
+  --navy:#0b2a5b; --navy2:#123a7a; --biru:#1b6ac9; --cyan:#19a7ce; --emas:#c9a227; --emas2:#e8c95a;
+  --latar:#eef2f8; --kad:#ffffff; --teks:#16233a; --muted:#5b6b84; --garis:#dbe4f0;
+  --hijau:#12805c; --hijau-bg:#e3f5ec; --merah:#c0392b; --merah-bg:#fdecea;
+  --amber:#9a6a00; --amber-bg:#fff3d6; --kelabu-bg:#eef1f6;
+  --bayang:0 1px 2px rgba(11,42,91,.08),0 8px 24px rgba(11,42,91,.10),inset 0 1px 0 #fff;
+  --bayang-timbul:0 2px 4px rgba(11,42,91,.10),0 16px 36px rgba(11,42,91,.16),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(11,42,91,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--teks);
+  background:
+    radial-gradient(1100px 520px at 85% -10%,rgba(25,167,206,.20),transparent 60%),
+    radial-gradient(900px 500px at -10% 0%,rgba(201,162,39,.16),transparent 55%),
+    linear-gradient(180deg,#f7faff 0%,var(--latar) 340px,#e9eef6 100%);
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px;color:var(--navy);margin:0}
+button,input,select,textarea{font:inherit}
+a{color:var(--biru)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+.kad{background:linear-gradient(180deg,#ffffff,#fbfcfe);border:1px solid var(--garis);border-radius:var(--radius);box-shadow:var(--bayang-timbul)}
+.btn{appearance:none;border:1px solid var(--garis);background:linear-gradient(180deg,#fff,#eef3fa);color:var(--navy);
+  padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(11,42,91,.18),0 8px 16px rgba(11,42,91,.10),inset 0 1px 0 #fff;
+  transition:transform .08s,box-shadow .08s,filter .15s;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn:hover{filter:brightness(1.03)} .btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(11,42,91,.18),inset 0 1px 0 #fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-utama{background:linear-gradient(180deg,#1e5fb8,#0b2a5b);color:#fff;border-color:#0b2a5b;box-shadow:0 4px 0 #071c3d,0 12px 22px rgba(11,42,91,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-emas{background:linear-gradient(180deg,#f0d678,#c9a227);color:#3d2f00;border-color:#a9871f;box-shadow:0 4px 0 #8a6d14,0 12px 22px rgba(201,162,39,.30),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-hijau{background:linear-gradient(180deg,#1da377,#0f6e4e);color:#fff;border-color:#0f6e4e;box-shadow:0 4px 0 #0a4d36,0 12px 22px rgba(18,128,92,.26),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-merah{background:linear-gradient(180deg,#fff,#fdecea);color:var(--merah);border-color:#f2c4bf}
+.btn-kecil{padding:7px 11px;border-radius:10px;font-size:.88rem}
+.btn-blok{width:100%}
+input[type=text],input[type=password],input[type=tel],input[type=search],select,textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--garis);border-radius:12px;background:#fff;color:var(--teks);
+  box-shadow:inset 0 2px 5px rgba(11,42,91,.07);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--biru);box-shadow:inset 0 2px 5px rgba(11,42,91,.05),0 0 0 4px rgba(27,106,201,.16)}
+label.lbl{display:block;font-weight:700;font-size:.86rem;color:var(--navy);margin:0 0 6px;letter-spacing:.2px}
+.medan{margin-bottom:14px}
+.bantuan{font-size:.82rem;color:var(--muted);margin-top:5px;line-height:1.45}
+.lencana{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.l-hijau{background:var(--hijau-bg);color:var(--hijau);border-color:#bfe6d4}
+.l-merah{background:var(--merah-bg);color:var(--merah);border-color:#f5c6c0}
+.l-amber{background:var(--amber-bg);color:var(--amber);border-color:#f0dcab}
+.l-biru{background:#e3eefc;color:var(--navy2);border-color:#c3d7f5}
+.l-kelabu{background:var(--kelabu-bg);color:var(--muted);border-color:var(--garis)}
+.amaran{border-radius:14px;padding:13px 16px;margin:14px 0;line-height:1.55;font-size:.93rem;border:1px solid}
+.amaran-amber{background:linear-gradient(180deg,#fffaf0,#fff3d6);border-color:#ecd28f;color:#6b4e00}
+.amaran-merah{background:linear-gradient(180deg,#fff7f6,#fdecea);border-color:#f2c4bf;color:#7c2115}
+.amaran-hijau{background:linear-gradient(180deg,#f4fbf7,#e3f5ec);border-color:#bfe6d4;color:#0b5a3f}
+.amaran-biru{background:linear-gradient(180deg,#f5f9ff,#e3eefc);border-color:#c3d7f5;color:var(--navy)}
+
+/* ---------- Log masuk ---------- */
+.login-balut{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 14px}
+.login-kad{width:100%;max-width:470px;padding:0;overflow:hidden}
+.login-kepala{background:linear-gradient(150deg,#0b2a5b 0%,#123a7a 55%,#1b6ac9 115%);color:#fff;padding:30px 30px 24px;position:relative}
+.login-kepala:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--emas),var(--emas2),var(--cyan))}
+.login-logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(160deg,#ffffff,#dbe7f7);display:flex;align-items:center;justify-content:center;
+  font-size:30px;box-shadow:0 10px 22px rgba(0,0,0,.28),inset 0 2px 0 #fff,inset 0 -4px 0 rgba(11,42,91,.15);margin-bottom:14px}
+.login-kepala h1{color:#fff;font-size:1.55rem;line-height:1.2}
+.login-kepala p{margin:7px 0 0;color:#cfe0f7;line-height:1.5;font-size:.93rem}
+.login-badan{padding:22px 26px 26px}
+.tab-login{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--kelabu-bg);border:1px solid var(--garis);border-radius:14px;padding:6px;margin-bottom:18px;box-shadow:inset 0 2px 6px rgba(11,42,91,.08)}
+.tab-login button{border:0;background:transparent;padding:11px 8px;border-radius:10px;font-weight:800;color:var(--muted);cursor:pointer}
+.tab-login button.aktif{background:linear-gradient(180deg,#fff,#eef3fa);color:var(--navy);box-shadow:0 4px 10px rgba(11,42,91,.14),inset 0 1px 0 #fff}
+.tetapan-sambungan{margin-top:18px;border-top:1px dashed var(--garis);padding-top:14px}
+.tetapan-sambungan summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:.9rem}
+.demo-nota{text-align:center;margin-top:14px;font-size:.87rem;color:var(--muted);line-height:1.5}
+
+/* ---------- Kepala app ---------- */
+.kepala{position:sticky;top:0;z-index:40;background:linear-gradient(120deg,#0b2a5b,#123a7a 60%,#1b6ac9);color:#fff;box-shadow:0 10px 28px rgba(11,42,91,.30)}
+.kepala:after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--emas),var(--emas2),var(--cyan))}
+.kepala-dalam{max-width:1240px;margin:0 auto;padding:13px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kepala-logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(160deg,#fff,#dbe7f7);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 16px rgba(0,0,0,.25),inset 0 2px 0 #fff}
+.kepala h1{color:#fff;font-size:1.18rem;line-height:1.15}
+.kepala .sub{color:#cfe0f7;font-size:.83rem;margin-top:2px}
+.kepala .ruang{flex:1}
+.pengguna-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:700;backdrop-filter:blur(4px)}
+.btn-keluar{background:linear-gradient(180deg,#fff,#e8eef7);color:var(--navy);border:0;padding:9px 15px;border-radius:11px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+
+/* ---------- Dashboard ---------- */
+.grid-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin:18px 0}
+.stat{padding:18px 18px 15px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--navy),var(--cyan))}
+.stat.emas:before{background:linear-gradient(90deg,var(--emas),var(--emas2))}
+.stat.merah:before{background:linear-gradient(90deg,#e0655a,#c0392b)}
+.stat.hijau:before{background:linear-gradient(90deg,#1da377,#12805c)}
+.stat .angka{font-size:2rem;font-weight:900;color:var(--navy);line-height:1;text-shadow:0 2px 0 rgba(11,42,91,.10)}
+.stat .label{font-weight:800;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.6px;margin-top:7px}
+.stat .nota{font-size:.83rem;color:var(--muted);margin-top:4px;line-height:1.4}
+.panel{padding:20px;margin:16px 0}
+.panel h2{font-size:1.22rem;margin-bottom:4px}
+.panel .huraian{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 14px}
+.barisan-alat{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.barisan-alat .medan{margin:0;flex:1 1 190px}
+.barisan-alat .medan.sempit{flex:0 1 210px}
+.asas-toggle{display:inline-flex;background:var(--kelabu-bg);border:1px solid var(--garis);border-radius:12px;padding:4px;box-shadow:inset 0 2px 6px rgba(11,42,91,.08)}
+.asas-toggle button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-weight:800;color:var(--muted);cursor:pointer;font-size:.87rem}
+.asas-toggle button.aktif{background:linear-gradient(180deg,#fff,#eef3fa);color:var(--navy);box-shadow:0 3px 8px rgba(11,42,91,.14)}
+.jadual-balut{overflow-x:auto;border:1px solid var(--garis);border-radius:14px;box-shadow:inset 0 2px 6px rgba(11,42,91,.05);background:#fff}
+table.jadual{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:.92rem}
+table.jadual th{background:linear-gradient(180deg,#123a7a,#0b2a5b);color:#fff;text-align:left;padding:11px 12px;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;white-space:nowrap}
+table.jadual td{padding:11px 12px;border-top:1px solid #e7edf5;vertical-align:top}
+table.jadual tbody tr:nth-child(even){background:#f7faff}
+table.jadual tbody tr:hover{background:#eef4fd}
+table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center}
+.nama-sekolah{font-weight:800;color:var(--navy);line-height:1.35}
+.kod-sekolah{font-size:.82rem;color:var(--muted);font-weight:700}
+.bar-status{display:grid;gap:9px;margin-top:6px}
+.bar-baris{display:grid;grid-template-columns:190px 1fr 44px;gap:10px;align-items:center;font-size:.9rem}
+.bar-landasan{height:16px;border-radius:999px;background:var(--kelabu-bg);border:1px solid var(--garis);box-shadow:inset 0 2px 5px rgba(11,42,91,.10);overflow:hidden}
+.bar-isi{height:100%;border-radius:999px;background:linear-gradient(180deg,#2f83dd,#123a7a);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.bar-isi.merah{background:linear-gradient(180deg,#e0655a,#c0392b)} .bar-isi.hijau{background:linear-gradient(180deg,#25b586,#12805c)}
+.bar-isi.amber{background:linear-gradient(180deg,#f0c94e,#c9a227)}
+.kosong{text-align:center;padding:34px 18px;color:var(--muted);line-height:1.6}
+.kosong .ikon{font-size:2.2rem;display:block;margin-bottom:8px}
+
+/* ---------- Butiran sekolah ---------- */
+.kepala-sekolah{padding:22px;margin:18px 0 0;position:relative;overflow:hidden}
+.kepala-sekolah:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--navy),var(--cyan),var(--emas))}
+.kepala-sekolah h2{font-size:1.45rem;line-height:1.25;padding-right:8px}
+.grid-nisbah{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:16px 0}
+.nisbah-kad{padding:18px}
+.nisbah-kad h3{font-size:1rem;margin-bottom:10px}
+.nisbah-besar{font-size:1.7rem;font-weight:900;color:var(--navy);line-height:1.1}
+.nisbah-kad p{margin:7px 0 0;color:var(--muted);font-size:.89rem;line-height:1.55}
+.tab-rekod{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tab-rekod button{border:1px solid var(--garis);background:linear-gradient(180deg,#fff,#eef3fa);padding:11px 17px;border-radius:13px 13px 0 0;font-weight:800;color:var(--muted);cursor:pointer;box-shadow:inset 0 1px 0 #fff}
+.tab-rekod button.aktif{background:#fff;color:var(--navy);border-bottom-color:#fff;box-shadow:0 -6px 14px rgba(11,42,91,.08)}
+.panel-rekod{border-radius:0 var(--radius) var(--radius) var(--radius);margin-top:0}
+.senarai-rekod{display:grid;gap:10px}
+.rekod-baris{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--garis);border-radius:14px;padding:13px 15px;background:linear-gradient(180deg,#fff,#fbfcfe);box-shadow:0 4px 12px rgba(11,42,91,.06),inset 0 1px 0 #fff}
+.rekod-baris .utama{flex:1;min-width:0}
+.rekod-baris .nama{font-weight:800;color:var(--navy);line-height:1.35;word-break:break-word}
+.rekod-baris .detail{color:var(--muted);font-size:.87rem;line-height:1.55;margin-top:3px;word-break:break-word}
+.rekod-baris .tindakan{display:flex;gap:7px;flex-wrap:wrap}
+.kaedah{font-size:.92rem;line-height:1.65;color:#2b3c58}
+.kaedah ul{margin:8px 0;padding-left:20px}
+.kaedah li{margin:4px 0}
+
+/* ---------- Modal & toast ---------- */
+.modal-latar{position:fixed;inset:0;background:rgba(7,22,45,.55);backdrop-filter:blur(3px);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+.modal{width:100%;max-width:620px;padding:0;overflow:hidden;animation:naik .18s ease-out}
+@keyframes naik{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.modal-kepala{background:linear-gradient(120deg,#0b2a5b,#1b6ac9);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:12px}
+.modal-kepala h2{color:#fff;font-size:1.15rem;flex:1}
+.modal-tutup{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;width:36px;height:36px;border-radius:10px;font-size:1.05rem;cursor:pointer;font-weight:900}
+.modal-badan{padding:20px 22px}
+.modal-kaki{padding:16px 22px;border-top:1px solid var(--garis);display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;background:#f7faff}
+.grid-borang{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid-borang .penuh{grid-column:1/-1}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:120;background:linear-gradient(180deg,#123a7a,#0b2a5b);color:#fff;
+  padding:14px 20px;border-radius:14px;font-weight:700;box-shadow:0 18px 38px rgba(7,22,45,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s;max-width:min(92vw,560px);text-align:center;line-height:1.45}
+#toast.tunjuk{transform:translate(-50%,0)}
+#toast.ralat{background:linear-gradient(180deg,#d84a3a,#a52a1c)}
+.memuat{text-align:center;padding:56px 20px;color:var(--muted)}
+.putaran{width:52px;height:52px;border-radius:50%;border:6px solid var(--garis);border-top-color:var(--biru);margin:0 auto 16px;animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.kaki{color:var(--muted);font-size:.84rem;text-align:center;margin-top:26px;line-height:1.6}
+
+/* ---------- Cetakan ---------- */
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#111;font-size:11pt}
+  #printArea .laporan-kepala{text-align:center;border-bottom:3px double #0b2a5b;padding-bottom:10px;margin-bottom:14px}
+  #printArea h1{font-size:17pt;color:#0b2a5b}
+  #printArea h2{font-size:13pt;color:#0b2a5b;margin:16px 0 7px}
+  #printArea .sub{color:#444;font-size:10pt;margin-top:3px}
+  #printArea table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:9.5pt}
+  #printArea th{background:#0b2a5b!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:6px 7px;text-align:left;border:1px solid #0b2a5b}
+  #printArea td{padding:5px 7px;border:1px solid #b9c6da;vertical-align:top}
+  #printArea tr:nth-child(even) td{background:#f2f6fc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .tengah{text-align:center}
+  #printArea .ringkasan{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  #printArea .kotak{border:1.5px solid #0b2a5b;border-radius:8px;padding:9px 13px;min-width:128px}
+  #printArea .kotak b{font-size:15pt;color:#0b2a5b;display:block}
+  #printArea .nota{font-size:9pt;color:#444;line-height:1.55}
+  #printArea .tandatangan{margin-top:34px;display:flex;gap:60px}
+  #printArea .tandatangan div{min-width:230px}
+  #printArea .garis-ttd{border-top:1px solid #111;margin-top:52px;padding-top:5px}
+  @page{margin:12mm}
+}
+@media (max-width:720px){
+  .wrap{padding:12px 10px 44px}
+  .panel{padding:16px 14px}
+  .grid-borang{grid-template-columns:1fr}
+  .bar-baris{grid-template-columns:118px 1fr 38px;font-size:.84rem}
+  .kepala h1{font-size:1.02rem}
+  .pengguna-chip{display:none}
+  .rekod-baris{flex-direction:column}
+  .rekod-baris .tindakan{width:100%}
+  .rekod-baris .tindakan .btn{flex:1}
+  .login-badan{padding:18px}
+  .stat .angka{font-size:1.65rem}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+<noscript><p style="padding:24px;text-align:center">Aplikasi ini memerlukan JavaScript. Sila aktifkan JavaScript dalam pelayar anda.</p></noscript>
+<script>
+"use strict";
+/* ================= KEADAAN APP ================= */
+const state = {
+  user: null, token: "", demo: false,
+  headers: { guru: [], murid: [], ppm: [] },
+  records: { guru: [], murid: [], ppm: [] },
+  pengesahan: [], amaran: [],
+  paparan: "login",           // login | dashboard | sekolah
+  tabLogin: "guru",           // guru | master
+  kodTerpilih: "", tabRekod: "ringkasan",
+  cari: "", tapisStatus: "semua", tapisPeringkat: "semua", susun: "kod",
+  cariRekod: "", asasGuru: "ideal", // ideal (1:6.5) | norma (1.5 x kelas + PKPK)
+  memuat: false
+};
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const digits = v => String(v ?? "").replace(/\D/g, "");
+const kodNorm = v => String(v ?? "").trim().toUpperCase().replace(/\s+/g, "");
+const tarikhHariIni = () => new Date().toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric" });
+
+function toast(mesej, ralat) {
+  const t = $("#toast");
+  t.textContent = mesej;
+  t.className = "tunjuk" + (ralat ? " ralat" : "");
+  clearTimeout(toast._masa);
+  toast._masa = setTimeout(() => { t.className = ""; }, 4200);
+}
+
+/* ================= FORMULA NISBAH PPKI =================
+   Rujukan:
+   - Buku Panduan Pengoperasian Program Pendidikan Khas Integrasi (PPKI),
+     Bahagian Pendidikan Khas, KPM (2015):
+       * 1 kelas PPKI = 6.5 murid (1–6.5 murid = 1 kelas, 7–13.5 = 2, ...)
+       * Guru Pendidikan Khas = 1.5 x bilangan kelas
+       * PKPK luar norma: Rendah 4 kelas, Menengah 5 kelas
+       * PPM Rendah : 1–10:1, 11–20:2, 21–30:3, 31–45:4, 46–60:5,
+                      61–75:6, 76–90:7, 91–105:8, 106+:9
+       * PPM Menengah: 1–15:1, 16–30:2, 31–45:3, 46–60:4, 61–80:5,
+                      81–100:6, 101–120:7, 121–140:8, 141+:9
+   - Sasaran nisbah ideal KPM: 1 guru : 6.5 murid MBPK.
+   ==================================================== */
+function peringkatSekolah(kod, nama) {
+  const n = String(nama || "").toUpperCase();
+  if (/MENENGAH|KOLEJ|MAKTAB|\bSMA\b|TINGKATAN ENAM|VOKASIONAL/.test(n)) return "MENENGAH";
+  if (/KEBANGSAAN|JENIS KEBANGSAAN|RENDAH/.test(n)) return "RENDAH";
+  const k = kodNorm(kod);
+  if (/^[A-Z]E/.test(k) || /^[A-Z]F/.test(k) || /^[A-Z]H/.test(k)) return "MENENGAH";
+  return "RENDAH";
+}
+function bilanganKelas(murid) {
+  if (!murid || murid <= 0) return 0;
+  return Math.ceil((murid + 0.5) / 7); // 1–6:1, 7–13:2, 14–20:3, 21–27:4 ...
+}
+function guruPerluIdeal(murid) { return murid > 0 ? Math.ceil(murid / 6.5) : 0; }
+function guruPerluNorma(murid, peringkat) {
+  const kelas = bilanganKelas(murid);
+  if (!kelas) return { kelas: 0, norma: 0, pkpk: 0, orang: 0 };
+  const norma = 1.5 * kelas;
+  const pkpk = (peringkat === "RENDAH" && kelas >= 4) || (peringkat === "MENENGAH" && kelas >= 5) ? 1 : 0;
+  return { kelas, norma, pkpk, orang: Math.ceil(norma) + pkpk };
+}
+const HAD_PPM = {
+  RENDAH: [10, 20, 30, 45, 60, 75, 90, 105],
+  MENENGAH: [15, 30, 45, 60, 80, 100, 120, 140]
+};
+function ppmPerlu(murid, peringkat) {
+  if (!murid || murid <= 0) return 0;
+  const had = HAD_PPM[peringkat] || HAD_PPM.RENDAH;
+  for (let i = 0; i < had.length; i++) if (murid <= had[i]) return i + 1;
+  return 9;
+}
+function kapasitiPpm(ppm, peringkat) {
+  if (!ppm || ppm <= 0) return 0;
+  if (ppm >= 9) return Infinity;
+  return (HAD_PPM[peringkat] || HAD_PPM.RENDAH)[ppm - 1];
+}
+function statusBeza(ada, perlu, label) {
+  const beza = ada - perlu;
+  if (perlu === 0 && ada === 0) return { kod: "tiada", teks: "Tiada " + label, kelas: "l-kelabu", beza };
+  if (beza < 0) return { kod: "kurang", teks: "Kurang " + Math.abs(beza) + " " + label, kelas: "l-merah", beza };
+  if (beza > 0) return { kod: "lebih", teks: "Terlebih " + beza + " " + label, kelas: "l-amber", beza };
+  return { kod: "cukup", teks: label.charAt(0).toUpperCase() + label.slice(1) + " cukup", kelas: "l-hijau", beza };
+}
+function kiraSekolah(s) {
+  const peringkat = peringkatSekolah(s.kod, s.nama);
+  const norma = guruPerluNorma(s.murid, peringkat);
+  const guruPerlu = state.asasGuru === "norma" ? norma.orang : guruPerluIdeal(s.murid);
+  const ppmP = ppmPerlu(s.murid, peringkat);
+  const kapGuru = Math.floor(s.guru * 6.5);
+  const kapPpm = kapasitiPpm(s.ppm, peringkat);
+  return {
+    ...s, peringkat, kelas: norma.kelas, norma, guruPerlu, ppmPerlu: ppmP,
+    nisbahGuru: s.guru > 0 ? s.murid / s.guru : null,
+    nisbahPpm: s.ppm > 0 ? s.murid / s.ppm : null,
+    statusGuru: statusBeza(s.guru, guruPerlu, "guru"),
+    statusPpm: statusBeza(s.ppm, ppmP, "PPM"),
+    kapasitiGuru: kapGuru, kapasitiPpm: kapPpm,
+    muridMelebihiGuru: s.murid > kapGuru,
+    muridMelebihiPpm: s.murid > kapPpm,
+    muridKurangKapasiti: s.murid > 0 && s.guru > 0 && s.murid <= Math.floor((s.guru - 1) * 6.5)
+  };
+}
+
+/* ================= SAMBUNGAN GOOGLE SHEET ================= */
+function webAppUrl() {
+  return (WEB_APP_URL || localStorage.getItem("ppki_web_app_url") || "").trim();
+}
+async function api(action, payload) {
+  if (state.demo) return demoApi(action, payload || {});
+  const url = webAppUrl();
+  if (!url) throw new Error("URL Web App belum ditetapkan. Tampal URL Web App pada Tetapan Sambungan di skrin log masuk.");
+  let res;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, token: state.token, ...(payload || {}) })
+    });
+  } catch (e) {
+    throw new Error("Tidak dapat menyambung ke Google Sheet. Semak internet dan URL Web App.");
+  }
+  let data;
+  try { data = await res.json(); }
+  catch (e) { throw new Error("Jawapan dari Google Apps Script tidak dapat dibaca. Pastikan deployment Web App ditetapkan kepada 'Anyone'."); }
+  if (!data.ok) {
+    const err = new Error(data.ralat || "Ralat tidak diketahui.");
+    err.kodRalat = data.kodRalat || "";
+    throw err;
+  }
+  return data;
+}
+async function muatData() {
+  const data = await api("getData", {});
+  state.headers = data.headers || { guru: [], murid: [], ppm: [] };
+  state.records = data.records || { guru: [], murid: [], ppm: [] };
+  state.pengesahan = data.pengesahan || [];
+  state.amaran = data.amaran || [];
+  if (data.user) state.user = data.user;
+}
+function medanKod(jenis) {
+  const h = state.headers[jenis] || [];
+  return h.find(x => ["KODSEKOLAH", "KOD_SEKOLAH", "KOD"].includes(x)) || "KODSEKOLAH";
+}
+function medanNamaSekolah(jenis) {
+  const h = state.headers[jenis] || [];
+  return h.find(x => ["NAMA_SEKOLAH", "SEKOLAH"].includes(x)) || "NAMA_SEKOLAH";
+}
+function senaraiSekolah() {
+  const peta = new Map();
+  ["murid", "guru", "ppm"].forEach(jenis => {
+    const kc = medanKod(jenis), nc = medanNamaSekolah(jenis);
+    (state.records[jenis] || []).forEach(r => {
+      const kod = kodNorm(r[kc]);
+      if (!kod) return;
+      if (!peta.has(kod)) peta.set(kod, { kod, nama: "", murid: 0, guru: 0, ppm: 0 });
+      const s = peta.get(kod);
+      s[jenis]++;
+      if (!s.nama && r[nc]) s.nama = String(r[nc]).trim();
+    });
+  });
+  // Sekolah yang hanya ada dalam rekod pengesahan tetap dipaparkan
+  state.pengesahan.forEach(p => {
+    const kod = kodNorm(p.KODSEKOLAH);
+    if (kod && !peta.has(kod)) peta.set(kod, { kod, nama: p.NAMA_SEKOLAH || "", murid: 0, guru: 0, ppm: 0 });
+  });
+  return [...peta.values()].map(s => {
+    const sah = state.pengesahan.find(p => kodNorm(p.KODSEKOLAH) === s.kod) || null;
+    return kiraSekolah({ ...s, nama: s.nama || kodNorm(s.kod), pengesahan: sah });
+  });
+}
+function statusSah(s) {
+  const p = s.pengesahan;
+  if (!p || !p.STATUS || p.STATUS === "BELUM_DISAHKAN") return { kod: "belum", teks: "Belum disahkan", kelas: "l-amber" };
+  if (p.STATUS === "PERLU_SAHKAN_SEMULA") return { kod: "semula", teks: "Perlu sahkan semula", kelas: "l-merah" };
+  return { kod: "sah", teks: "Sudah disahkan", kelas: "l-hijau" };
+}
+function rekodSekolah(jenis, kod) {
+  const kc = medanKod(jenis);
+  return (state.records[jenis] || []).filter(r => kodNorm(r[kc]) === kodNorm(kod));
+}
+
+/* ================= MOD DEMO (data contoh rekaan) ================= */
+let demoDB = null;
+function binaDemoDB() {
+  const headers = {
+    guru: ["BIL", "NAMA_SEKOLAH", "KPUTAMA", "KODSEKOLAH", "NAMA", "JANTINA", "TELEFON", "JAWATAN", "OPSYEN_DOMINAN"],
+    murid: ["BIL", "NAMA_SEKOLAH", "KODSEKOLAH", "NAMA", "NOKP", "JANTINA", "NO_OKU"],
+    ppm: ["BIL", "NAMA_SEKOLAH", "KODSEKOLAH", "NAMA", "JANTINA", "JAWATAN", "TARAF_JAWATAN", "TELEFON"]
+  };
+  const sekolah = [
+    { kod: "DEMO01", nama: "SEKOLAH KEBANGSAAN CONTOH A (DEMO)", murid: 26, guru: 5, ppm: 2 },
+    { kod: "DEMO02", nama: "SEKOLAH MENENGAH KEBANGSAAN CONTOH B (DEMO)", murid: 52, guru: 9, ppm: 3 },
+    { kod: "DEMO03", nama: "SEKOLAH KEBANGSAAN CONTOH C (DEMO)", murid: 8, guru: 3, ppm: 1 },
+    { kod: "DEMO04", nama: "SEKOLAH KEBANGSAAN CONTOH D (DEMO)", murid: 39, guru: 4, ppm: 1 }
+  ];
+  const records = { guru: [], murid: [], ppm: [] };
+  sekolah.forEach(s => {
+    for (let i = 1; i <= s.murid; i++) records.murid.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "MURID CONTOH " + s.kod + "-" + i, NOKP: "150101020" + String(100 + i), JANTINA: i % 3 ? "L" : "P", NO_OKU: "LD020000000" + String(100 + i) });
+    for (let i = 1; i <= s.guru; i++) records.guru.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "GURU CONTOH " + s.kod + "-" + i, KPUTAMA: i === 1 ? "800101025555" : "8502020266" + String(10 + i), JANTINA: i % 2 ? "P" : "L", JAWATAN: i === 1 ? "PENOLONG KANAN PENDIDIKAN KHAS" : "GURU PEND KHAS INTEGRASI (PEMBELAJARAN)", OPSYEN_DOMINAN: "GURU PENDIDIKAN KHAS (KELAS INTEGRASI)", TELEFON: "01234567" + String(10 + i) });
+    for (let i = 1; i <= s.ppm; i++) records.ppm.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "PPM CONTOH " + s.kod + "-" + i, JANTINA: "P", JAWATAN: "PEMBANTU PENGURUSAN MURID (INTEGRASI)", TARAF_JAWATAN: "TETAP DAN BERPENCEN", TELEFON: "01345678" + String(10 + i) });
+  });
+  ["guru", "murid", "ppm"].forEach(j => records[j].forEach((r, i) => { r.BIL = String(i + 1); r._row = i + 2; }));
+  return { headers, records, pengesahan: [
+    { KODSEKOLAH: "DEMO02", NAMA_SEKOLAH: sekolah[1].nama, STATUS: "DISAHKAN", NAMA_PENGESAH: "GURU CONTOH DEMO02-1", JAWATAN_PENGESAH: "PENOLONG KANAN PENDIDIKAN KHAS", TARIKH_SAH: "16/12/2026 08:00:00", JUMLAH_MURID: "52", JUMLAH_GURU: "9", JUMLAH_PPM: "3", DIKEMASKINI_OLEH: "GURU CONTOH DEMO02-1", TARIKH_KEMASKINI: "16/12/2026 08:00:00" }
+  ] };
+}
+function demoTandaPerluSah(kod, user) {
+  const s = demoDB.pengesahan.find(p => p.KODSEKOLAH === kod);
+  const kira = j => demoDB.records[j].filter(r => r.KODSEKOLAH === kod).length;
+  const namaSekolah = (demoDB.records.murid.find(r => r.KODSEKOLAH === kod) || demoDB.records.guru.find(r => r.KODSEKOLAH === kod) || {}).NAMA_SEKOLAH || kod;
+  const nilai = { KODSEKOLAH: kod, NAMA_SEKOLAH: namaSekolah, STATUS: s && s.STATUS === "DISAHKAN" ? "PERLU_SAHKAN_SEMULA" : "BELUM_DISAHKAN",
+    NAMA_PENGESAH: s ? s.NAMA_PENGESAH : "", JAWATAN_PENGESAH: s ? s.JAWATAN_PENGESAH : "", TARIKH_SAH: s ? s.TARIKH_SAH : "",
+    JUMLAH_MURID: String(kira("murid")), JUMLAH_GURU: String(kira("guru")), JUMLAH_PPM: String(kira("ppm")),
+    DIKEMASKINI_OLEH: user.nama, TARIKH_KEMASKINI: new Date().toLocaleString("ms-MY") };
+  if (s) Object.assign(s, nilai); else demoDB.pengesahan.push(nilai);
+}
+async function demoApi(action, p) {
+  await new Promise(r => setTimeout(r, 120));
+  if (!demoDB) demoDB = binaDemoDB();
+  const gagal = mesej => { throw new Error(mesej); };
+  if (action === "loginMaster") {
+    if (String(p.password) !== "demo") gagal("Kata laluan demo tidak tepat. Untuk Mod Demo, kata laluan Master ialah: demo");
+    return { ok: true, token: "demo-master", user: { role: "master", kod: "", nama: "Master Admin", jawatan: "Master Admin" } };
+  }
+  if (action === "loginGuru") {
+    const g = demoDB.records.guru.find(r => kodNorm(r.KODSEKOLAH) === kodNorm(p.kod) && digits(r.KPUTAMA || r.NOKP) === digits(p.ic));
+    if (!g) gagal("Kod Sekolah atau No. Kad Pengenalan tidak tepat. (Demo: kod DEMO01, IC 800101025555)");
+    return { ok: true, token: "demo-guru-" + g.KODSEKOLAH, user: { role: "guru", kod: g.KODSEKOLAH, nama: g.NAMA, jawatan: g.JAWATAN } };
+  }
+  const user = state.user;
+  if (!user) gagal("Sesi log masuk sudah tamat. Sila log masuk semula.");
+  if (action === "getData") {
+    const tapis = j => user.role === "guru" ? demoDB.records[j].filter(r => r.KODSEKOLAH === user.kod) : demoDB.records[j];
+    return { ok: true, user, headers: demoDB.headers, records: { guru: tapis("guru"), murid: tapis("murid"), ppm: tapis("ppm") },
+      pengesahan: user.role === "guru" ? demoDB.pengesahan.filter(x => x.KODSEKOLAH === user.kod) : demoDB.pengesahan, amaran: [] };
+  }
+  if (action === "saveRecord") {
+    const senarai = demoDB.records[p.sheet];
+    const rekod = { ...p.record };
+    if (user.role === "guru") rekod.KODSEKOLAH = user.kod;
+    const idx = senarai.findIndex(r => r._row === Number(rekod._row));
+    if (idx >= 0) senarai[idx] = { ...senarai[idx], ...rekod };
+    else { rekod._row = Math.max(1, ...senarai.map(r => r._row)) + 1; senarai.push(rekod); }
+    senarai.forEach((r, i) => r.BIL = String(i + 1));
+    demoTandaPerluSah(kodNorm(rekod.KODSEKOLAH), user);
+    return { ok: true, mesej: "Rekod berjaya disimpan (Demo)." };
+  }
+  if (action === "deleteRecord") {
+    const senarai = demoDB.records[p.sheet];
+    const idx = senarai.findIndex(r => r._row === Number(p.row));
+    if (idx < 0) gagal("Rekod tidak dijumpai.");
+    const kod = senarai[idx].KODSEKOLAH;
+    senarai.splice(idx, 1);
+    senarai.forEach((r, i) => r.BIL = String(i + 1));
+    demoTandaPerluSah(kod, user);
+    return { ok: true, mesej: "Rekod berjaya dipadam (Demo)." };
+  }
+  if (action === "sahkan") {
+    const kod = user.role === "guru" ? user.kod : kodNorm(p.kod);
+    demoTandaPerluSah(kod, user);
+    const s = demoDB.pengesahan.find(x => x.KODSEKOLAH === kod);
+    Object.assign(s, { STATUS: "DISAHKAN", NAMA_PENGESAH: p.nama, JAWATAN_PENGESAH: p.jawatan, TARIKH_SAH: new Date().toLocaleString("ms-MY") });
+    return { ok: true, mesej: "Data sekolah " + kod + " berjaya disahkan oleh " + p.nama + " (Demo)." };
+  }
+  gagal("Tindakan tidak dikenali.");
+}
+
+/* ================= PAPARAN: LOG MASUK ================= */
+function renderLogin() {
+  const url = webAppUrl();
+  $("#app").innerHTML = `
+  <div class="login-balut">
+    <div class="kad login-kad">
+      <div class="login-kepala">
+        <div class="login-logo" aria-hidden="true">🎓</div>
+        <h1>Sistem Pengurusan<br>Data PPKI</h1>
+        <p>Murid, Guru &amp; PPM Pendidikan Khas — nisbah automatik, status kekurangan dan pengesahan data sekolah.</p>
+      </div>
+      <div class="login-badan">
+        <div class="tab-login" role="tablist">
+          <button type="button" data-action="tab-login" data-tab="guru" class="${state.tabLogin === "guru" ? "aktif" : ""}">👩‍🏫 Guru Sekolah</button>
+          <button type="button" data-action="tab-login" data-tab="master" class="${state.tabLogin === "master" ? "aktif" : ""}">👑 Master Admin</button>
+        </div>
+        ${state.tabLogin === "guru" ? `
+        <form id="formLoginGuru">
+          <div class="medan">
+            <label class="lbl" for="kodSekolah">Kod Sekolah</label>
+            <input type="text" id="kodSekolah" placeholder="Contoh: KBA9999" autocomplete="username" autocapitalize="characters" required>
+          </div>
+          <div class="medan">
+            <label class="lbl" for="icGuru">No. Kad Pengenalan Guru</label>
+            <input type="password" id="icGuru" placeholder="12 digit, tanpa sengkang" inputmode="numeric" autocomplete="current-password" required>
+            <div class="bantuan">Guna IC salah seorang guru sekolah anda (kolum <b>KPUTAMA</b> dalam sheet <b>guru</b>). Anda hanya boleh buka data sekolah anda sendiri.</div>
+          </div>
+          <button class="btn btn-utama btn-blok" type="submit" ${state.memuat ? "disabled" : ""}>${state.memuat ? "Menyemak…" : "Log Masuk Guru"}</button>
+        </form>` : `
+        <form id="formLoginMaster">
+          <div class="medan">
+            <label class="lbl" for="kataLaluanMaster">Kata Laluan Master Admin</label>
+            <input type="password" id="kataLaluanMaster" placeholder="Kata laluan rahsia" autocomplete="current-password" required>
+            <div class="bantuan">Master Admin boleh lihat dan edit data semua sekolah, semak pengesahan dan cetak laporan.</div>
+          </div>
+          <button class="btn btn-emas btn-blok" type="submit" ${state.memuat ? "disabled" : ""}>${state.memuat ? "Menyemak…" : "Log Masuk Master Admin"}</button>
+        </form>`}
+        <details class="tetapan-sambungan" ${url ? "" : "open"}>
+          <summary>⚙️ Tetapan Sambungan Google Sheet</summary>
+          <div class="medan" style="margin-top:12px">
+            <label class="lbl" for="urlWebApp">URL Web App (Google Apps Script)</label>
+            <input type="text" id="urlWebApp" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(url)}">
+            <div class="bantuan">${WEB_APP_URL ? "URL sudah ditetapkan dalam kod index.html." : "Tampal URL Web App selepas deploy Code.gs. URL disimpan dalam peranti ini sahaja."}</div>
+          </div>
+          <button class="btn btn-kecil" type="button" data-action="simpan-url">Simpan URL</button>
+          <button class="btn btn-kecil" type="button" data-action="uji-sambungan">Uji Sambungan</button>
+        </details>
+        <p class="demo-nota">Belum deploy Google Sheet?<br>
+          <button class="btn btn-kecil" type="button" data-action="mod-demo" style="margin-top:8px">▶ Cuba Mod Demo (data contoh rekaan)</button><br>
+          <span style="font-size:.8rem">Demo guru: kod <b>DEMO01</b>, IC <b>800101025555</b> · Demo Master: kata laluan <b>demo</b></span>
+        </p>
+      </div>
+    </div>
+  </div>`;
+  const fg = $("#formLoginGuru"), fm = $("#formLoginMaster");
+  if (fg) fg.addEventListener("submit", e => { e.preventDefault(); loginGuru(); });
+  if (fm) fm.addEventListener("submit", e => { e.preventDefault(); loginMaster(); });
+}
+async function selepasLogin(hasil) {
+  state.token = hasil.token;
+  state.user = hasil.user;
+  sessionStorage.setItem("ppki_token", hasil.token);
+  sessionStorage.setItem("ppki_user", JSON.stringify(hasil.user));
+  sessionStorage.setItem("ppki_demo", state.demo ? "1" : "");
+  await muatData();
+  if (state.user.role === "guru") { state.kodTerpilih = state.user.kod; state.paparan = "sekolah"; }
+  else state.paparan = "dashboard";
+  render();
+}
+async function loginMaster() {
+  const kataLaluan = $("#kataLaluanMaster").value;
+  state.memuat = true; renderLogin();
+  try {
+    const hasil = await api("loginMaster", { password: kataLaluan });
+    await selepasLogin(hasil);
+    toast("Selamat datang, Master Admin.");
+  } catch (e) { toast(e.message, true); }
+  state.memuat = false;
+  if (state.paparan === "login") renderLogin();
+}
+async function loginGuru() {
+  const kod = $("#kodSekolah").value, ic = $("#icGuru").value;
+  state.memuat = true; renderLogin();
+  try {
+    const hasil = await api("loginGuru", { kod, ic });
+    await selepasLogin(hasil);
+    toast("Selamat datang, " + state.user.nama + ".");
+  } catch (e) { toast(e.message, true); }
+  state.memuat = false;
+  if (state.paparan === "login") renderLogin();
+}
+function logKeluar() {
+  state.user = null; state.token = ""; state.demo = false; demoDB = null;
+  state.records = { guru: [], murid: [], ppm: [] }; state.pengesahan = []; state.amaran = [];
+  state.paparan = "login"; state.kodTerpilih = ""; state.tabLogin = "guru";
+  sessionStorage.removeItem("ppki_token"); sessionStorage.removeItem("ppki_user"); sessionStorage.removeItem("ppki_demo");
+  render();
+}
+
+/* ================= PAPARAN: RANGKA & DASHBOARD ================= */
+function kepalaApp() {
+  const u = state.user;
+  return `
+  <header class="kepala"><div class="kepala-dalam">
+    <div class="kepala-logo" aria-hidden="true">🎓</div>
+    <div><h1>Sistem Pengurusan Data PPKI</h1>
+    <div class="sub">${state.demo ? "MOD DEMO — data contoh rekaan, bukan data sebenar" : "Data terus dari Google Sheet (guru · murid · ppm)"}</div></div>
+    <div class="ruang"></div>
+    <span class="pengguna-chip">${u.role === "master" ? "👑 Master Admin" : "👩‍🏫 " + esc(u.nama) + " · " + esc(u.kod)}</span>
+    <button class="btn-keluar" type="button" data-action="segar">↻ Segar</button>
+    <button class="btn-keluar" type="button" data-action="log-keluar">Log Keluar</button>
+  </div></header>`;
+}
+function amaranHtml() {
+  if (!state.amaran.length) return "";
+  return state.amaran.map(a => `<div class="amaran amaran-amber">⚠️ ${esc(a)}</div>`).join("");
+}
+function tapisSekolah(senarai) {
+  const q = state.cari.trim().toUpperCase();
+  let hasil = senarai.filter(s => {
+    if (q && !(s.nama.toUpperCase().includes(q) || s.kod.includes(q))) return false;
+    if (state.tapisPeringkat !== "semua" && s.peringkat !== state.tapisPeringkat) return false;
+    const sah = statusSah(s).kod;
+    switch (state.tapisStatus) {
+      case "kurang-guru": return s.statusGuru.kod === "kurang";
+      case "lebih-guru": return s.statusGuru.kod === "lebih";
+      case "kurang-ppm": return s.statusPpm.kod === "kurang";
+      case "lebih-ppm": return s.statusPpm.kod === "lebih";
+      case "murid-lebih": return s.muridMelebihiGuru || s.muridMelebihiPpm;
+      case "tiada-guru": return s.guru === 0 && s.murid > 0;
+      case "tiada-ppm": return s.ppm === 0 && s.murid > 0;
+      case "belum-sah": return sah !== "sah";
+      case "sudah-sah": return sah === "sah";
+      default: return true;
+    }
+  });
+  const kunci = {
+    kod: (a, b) => a.kod.localeCompare(b.kod),
+    nama: (a, b) => a.nama.localeCompare(b.nama),
+    murid: (a, b) => b.murid - a.murid,
+    kurangGuru: (a, b) => a.statusGuru.beza - b.statusGuru.beza,
+    kurangPpm: (a, b) => a.statusPpm.beza - b.statusPpm.beza
+  };
+  return hasil.sort(kunci[state.susun] || kunci.kod);
+}
+function renderDashboard() {
+  const semua = senaraiSekolah();
+  const jumlah = semua.reduce((a, s) => ({ murid: a.murid + s.murid, guru: a.guru + s.guru, ppm: a.ppm + s.ppm }), { murid: 0, guru: 0, ppm: 0 });
+  const kira = fn => semua.filter(fn).length;
+  const sudahSah = kira(s => statusSah(s).kod === "sah");
+  const senarai = tapisSekolah(semua);
+  const bar = (label, bil, kelas) => `
+    <div class="bar-baris"><span>${label}</span>
+    <div class="bar-landasan"><div class="bar-isi ${kelas}" style="width:${semua.length ? Math.round(bil / semua.length * 100) : 0}%"></div></div>
+    <b class="tengah">${bil}</b></div>`;
+  $("#app").innerHTML = kepalaApp() + `
+  <main class="wrap">
+    ${amaranHtml()}
+    <div class="grid-stat">
+      <div class="kad stat"><div class="angka">${semua.length}</div><div class="label">Sekolah</div><div class="nota">${kira(s => s.peringkat === "RENDAH")} rendah · ${kira(s => s.peringkat === "MENENGAH")} menengah</div></div>
+      <div class="kad stat"><div class="angka">${jumlah.murid.toLocaleString("ms-MY")}</div><div class="label">Murid PPKI</div><div class="nota">Nisbah keseluruhan 1 guru : ${jumlah.guru ? (jumlah.murid / jumlah.guru).toFixed(1) : "—"} murid</div></div>
+      <div class="kad stat emas"><div class="angka">${jumlah.guru}</div><div class="label">Guru</div><div class="nota">${kira(s => s.statusGuru.kod === "kurang")} sekolah kurang guru</div></div>
+      <div class="kad stat emas"><div class="angka">${jumlah.ppm}</div><div class="label">PPM</div><div class="nota">${kira(s => s.statusPpm.kod === "kurang")} sekolah kurang PPM</div></div>
+      <div class="kad stat hijau"><div class="angka">${sudahSah}/${semua.length}</div><div class="label">Data Disahkan</div><div class="nota">${semua.length - sudahSah} sekolah belum / perlu sahkan semula</div></div>
+    </div>
+
+    <section class="kad panel">
+      <h2>Ringkasan Status Semua Sekolah</h2>
+      <p class="huraian">Asas kiraan guru semasa: <b>${state.asasGuru === "ideal" ? "Nisbah ideal KPM 1 guru : 6.5 murid" : "Norma perjawatan 1.5 × bilangan kelas + PKPK"}</b>. PPM ikut jadual kelayakan KPM mengikut peringkat sekolah.</p>
+      <div class="bar-status">
+        ${bar("Kurang guru", kira(s => s.statusGuru.kod === "kurang"), "merah")}
+        ${bar("Guru cukup", kira(s => s.statusGuru.kod === "cukup"), "hijau")}
+        ${bar("Terlebih guru", kira(s => s.statusGuru.kod === "lebih"), "amber")}
+        ${bar("Kurang PPM", kira(s => s.statusPpm.kod === "kurang"), "merah")}
+        ${bar("PPM cukup", kira(s => s.statusPpm.kod === "cukup"), "hijau")}
+        ${bar("Terlebih PPM", kira(s => s.statusPpm.kod === "lebih"), "amber")}
+        ${bar("Murid melebihi kapasiti", kira(s => s.muridMelebihiGuru || s.muridMelebihiPpm), "merah")}
+        ${bar("Sudah disahkan", sudahSah, "hijau")}
+      </div>
+    </section>
+
+    <section class="kad panel">
+      <h2>Senarai Sekolah &amp; Nisbah</h2>
+      <p class="huraian">Klik <b>Buka</b> untuk lihat rekod lengkap murid, guru dan PPM sekolah berkenaan, edit data dan semak pengesahan.</p>
+      <div class="barisan-alat">
+        <div class="medan"><label class="lbl" for="cariSekolah">Cari sekolah / kod</label>
+          <input type="search" id="cariSekolah" placeholder="Taip nama sekolah atau kod sekolah" value="${esc(state.cari)}"></div>
+        <div class="medan sempit"><label class="lbl" for="tapisStatus">Tapis status</label>
+          <select id="tapisStatus">
+            ${[["semua", "Semua status"], ["kurang-guru", "Kurang guru"], ["lebih-guru", "Terlebih guru"], ["kurang-ppm", "Kurang PPM"], ["lebih-ppm", "Terlebih PPM"], ["murid-lebih", "Murid melebihi kapasiti"], ["tiada-guru", "Ada murid, tiada guru"], ["tiada-ppm", "Ada murid, tiada PPM"], ["belum-sah", "Belum / perlu sahkan semula"], ["sudah-sah", "Sudah disahkan"]].map(([v, t]) => `<option value="${v}" ${state.tapisStatus === v ? "selected" : ""}>${t}</option>`).join("")}
+          </select></div>
+        <div class="medan sempit"><label class="lbl" for="tapisPeringkat">Peringkat</label>
+          <select id="tapisPeringkat">
+            <option value="semua" ${state.tapisPeringkat === "semua" ? "selected" : ""}>Rendah &amp; Menengah</option>
+            <option value="RENDAH" ${state.tapisPeringkat === "RENDAH" ? "selected" : ""}>Sekolah Rendah</option>
+            <option value="MENENGAH" ${state.tapisPeringkat === "MENENGAH" ? "selected" : ""}>Sekolah Menengah</option>
+          </select></div>
+        <div class="medan sempit"><label class="lbl" for="susunSekolah">Susun ikut</label>
+          <select id="susunSekolah">
+            ${[["kod", "Kod sekolah"], ["nama", "Nama sekolah"], ["murid", "Murid terbanyak"], ["kurangGuru", "Paling kurang guru"], ["kurangPpm", "Paling kurang PPM"]].map(([v, t]) => `<option value="${v}" ${state.susun === v ? "selected" : ""}>${t}</option>`).join("")}
+          </select></div>
+      </div>
+      <div class="barisan-alat" style="align-items:center">
+        <div>
+          <div class="lbl">Asas kiraan keperluan guru</div>
+          <div class="asas-toggle">
+            <button type="button" data-action="asas-guru" data-asas="ideal" class="${state.asasGuru === "ideal" ? "aktif" : ""}">Nisbah Ideal 1:6.5</button>
+            <button type="button" data-action="asas-guru" data-asas="norma" class="${state.asasGuru === "norma" ? "aktif" : ""}">Norma 1.5×Kelas+PKPK</button>
+          </div>
+        </div>
+        <div class="ruang" style="flex:1"></div>
+        <button class="btn" type="button" data-action="cetak-keseluruhan">🖨️ Cetak Laporan Keseluruhan</button>
+        <button class="btn btn-utama" type="button" data-action="tambah-sekolah">＋ Tambah Rekod Sekolah Baharu</button>
+      </div>
+      <p class="bantuan">Menunjukkan <b>${senarai.length}</b> daripada ${semua.length} sekolah.</p>
+      ${senarai.length ? `
+      <div class="jadual-balut"><table class="jadual">
+        <thead><tr>
+          <th>Sekolah</th><th class="tengah">Murid</th><th class="tengah">Kelas<br>Anggaran</th>
+          <th class="tengah">Guru<br>Ada / Perlu</th><th class="tengah">Nisbah<br>Guru:Murid</th><th>Status Guru</th>
+          <th class="tengah">PPM<br>Ada / Perlu</th><th class="tengah">Nisbah<br>PPM:Murid</th><th>Status PPM</th>
+          <th>Pengesahan</th><th></th>
+        </tr></thead>
+        <tbody>${senarai.map(s => { const sah = statusSah(s); return `
+          <tr>
+            <td><div class="nama-sekolah">${esc(s.nama)}</div><div class="kod-sekolah">${esc(s.kod)} · ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"}</div></td>
+            <td class="tengah"><b>${s.murid}</b>${s.muridMelebihiGuru || s.muridMelebihiPpm ? '<br><span class="lencana l-merah">Melebihi kapasiti</span>' : ""}</td>
+            <td class="tengah">${s.kelas}</td>
+            <td class="tengah"><b>${s.guru}</b> / ${s.guruPerlu}</td>
+            <td class="tengah">${s.nisbahGuru === null ? "—" : "1 : " + s.nisbahGuru.toFixed(1)}</td>
+            <td><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></td>
+            <td class="tengah"><b>${s.ppm}</b> / ${s.ppmPerlu}</td>
+            <td class="tengah">${s.nisbahPpm === null ? "—" : "1 : " + s.nisbahPpm.toFixed(1)}</td>
+            <td><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></td>
+            <td><span class="lencana ${sah.kelas}">${sah.teks}</span>${s.pengesahan && s.pengesahan.NAMA_PENGESAH ? `<div class="kod-sekolah" style="margin-top:4px">${esc(s.pengesahan.NAMA_PENGESAH)}<br>${esc(s.pengesahan.TARIKH_SAH || "")}</div>` : ""}</td>
+            <td><button class="btn btn-kecil btn-utama" type="button" data-action="buka-sekolah" data-kod="${esc(s.kod)}">Buka</button></td>
+          </tr>`; }).join("")}
+        </tbody></table></div>` : `<div class="kosong"><span class="ikon">🔍</span>Tiada sekolah sepadan dengan carian / tapisan ini.</div>`}
+    </section>
+    ${kaedahHtml()}
+    <p class="kaki">Sistem Pengurusan Data PPKI v${APP_VERSION} · Data disimpan dalam Google Sheet anda · ${tarikhHariIni()}</p>
+  </main>`;
+  $("#cariSekolah").addEventListener("input", e => { state.cari = e.target.value; renderDashboard(); const el = $("#cariSekolah"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
+  $("#tapisStatus").addEventListener("change", e => { state.tapisStatus = e.target.value; renderDashboard(); });
+  $("#tapisPeringkat").addEventListener("change", e => { state.tapisPeringkat = e.target.value; renderDashboard(); });
+  $("#susunSekolah").addEventListener("change", e => { state.susun = e.target.value; renderDashboard(); });
+}
+function kaedahHtml() {
+  return `
+  <section class="kad panel kaedah">
+    <h2>Kaedah Kiraan Nisbah (Rujukan KPM)</h2>
+    <ul>
+      <li><b>Bilangan kelas PPKI:</b> 1 kelas = 6.5 murid. 1–6 murid = 1 kelas, 7–13 = 2 kelas, 14–20 = 3 kelas, 21–27 = 4 kelas dan seterusnya.</li>
+      <li><b>Guru — Nisbah Ideal:</b> sasaran KPM ialah <b>1 guru : 6.5 murid</b> MBPK. Guru diperlukan = murid ÷ 6.5, dibundarkan ke atas.</li>
+      <li><b>Guru — Norma Perjawatan:</b> <b>1.5 × bilangan kelas</b>, ditambah <b>1 Penolong Kanan Pendidikan Khas (PKPK)</b> luar norma apabila Rendah mencapai 4 kelas atau Menengah mencapai 5 kelas.</li>
+      <li><b>PPM Sekolah Rendah:</b> 1–10 murid = 1, 11–20 = 2, 21–30 = 3, 31–45 = 4, 46–60 = 5, 61–75 = 6, 76–90 = 7, 91–105 = 8, 106 ke atas = 9.</li>
+      <li><b>PPM Sekolah Menengah:</b> 1–15 murid = 1, 16–30 = 2, 31–45 = 3, 46–60 = 4, 61–80 = 5, 81–100 = 6, 101–120 = 7, 121–140 = 8, 141 ke atas = 9.</li>
+      <li><b>Murid melebihi kapasiti:</b> bilangan murid melebihi kapasiti guru semasa (guru × 6.5) atau kapasiti PPM semasa mengikut jadual di atas — maksudnya sekolah itu sama ada terlebih murid atau kurang guru/PPM.</li>
+    </ul>
+    <p class="bantuan">Sumber: Buku Panduan Pengoperasian Program Pendidikan Khas Integrasi (PPKI), Bahagian Pendidikan Khas, Kementerian Pendidikan Malaysia (2015) dan sasaran nisbah ideal KPM 1:6.5. Peringkat Rendah/Menengah dikesan automatik daripada nama dan kod sekolah. Sekolah yang hanya ada murid inklusif (PPI) tanpa kelas PPKI akan nampak "tiada guru/PPM" — semak sama ada data guru/PPM sekolah itu memang belum dimasukkan.</p>
+  </section>`;
+}
+
+/* ================= PAPARAN: BUTIRAN SEKOLAH ================= */
+const LABEL_JENIS = { murid: "Murid", guru: "Guru", ppm: "PPM" };
+function topengIc(v) {
+  const d = digits(v);
+  if (d.length < 8) return v ? "••••" : "—";
+  return d.slice(0, 6) + "-••-" + d.slice(-4);
+}
+function detailRekod(jenis, r) {
+  const bahagian = [];
+  if (jenis === "murid") {
+    bahagian.push("No. KP: " + topengIc(r.NOKP));
+    if (r.NO_OKU) bahagian.push("No. OKU: " + r.NO_OKU);
+    if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
+  } else if (jenis === "guru") {
+    if (r.JAWATAN) bahagian.push(r.JAWATAN);
+    if (r.KPUTAMA || r.NOKP) bahagian.push("No. KP: " + topengIc(r.KPUTAMA || r.NOKP));
+    if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
+    if (r.TELEFON) bahagian.push("Tel: " + r.TELEFON);
+    if (r.OPSYEN_DOMINAN) bahagian.push("Opsyen: " + r.OPSYEN_DOMINAN);
+  } else {
+    if (r.JAWATAN) bahagian.push(r.JAWATAN);
+    if (r.TARAF_JAWATAN) bahagian.push(r.TARAF_JAWATAN);
+    if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
+    if (r.TELEFON) bahagian.push("Tel: " + r.TELEFON);
+  }
+  // Medan tambahan lain dalam sheet tetap dipaparkan (kecuali yang sudah ditunjuk)
+  const sudah = ["BIL", "NAMA", "NAMA_SEKOLAH", "KODSEKOLAH", "KOD_SEKOLAH", "KPUTAMA", "NOKP", "NO_OKU", "JANTINA", "JAWATAN", "TELEFON", "OPSYEN_DOMINAN", "TARAF_JAWATAN"];
+  (state.headers[jenis] || []).forEach(h => {
+    if (!sudah.includes(h) && r[h]) bahagian.push(labelMedan(h) + ": " + r[h]);
+  });
+  return bahagian.join(" · ");
+}
+function renderSekolah() {
+  const semua = senaraiSekolah();
+  const s = semua.find(x => x.kod === state.kodTerpilih);
+  if (!s) {
+    $("#app").innerHTML = kepalaApp() + `<main class="wrap"><div class="kad panel kosong"><span class="ikon">🏫</span>Sekolah ${esc(state.kodTerpilih)} belum ada rekod dalam Google Sheet.<br><br>
+      ${state.user.role === "master" ? `<button class="btn" data-action="kembali">← Kembali ke Senarai Sekolah</button>` : "Sila hubungi Master Admin untuk masukkan data sekolah anda."}</div></main>`;
+    return;
+  }
+  const sah = statusSah(s);
+  const p = s.pengesahan;
+  const tab = state.tabRekod;
+  let kandunganTab = "";
+  if (tab === "ringkasan") {
+    kandunganTab = `
+    <div class="grid-nisbah">
+      <div class="kad nisbah-kad"><h3>👧 Murid &amp; Kelas</h3>
+        <div class="nisbah-besar">${s.murid} murid</div>
+        <p>Anggaran <b>${s.kelas} kelas PPKI</b> (1 kelas = 6.5 murid).<br>
+        Kapasiti guru semasa: <b>${s.kapasitiGuru} murid</b> · Kapasiti PPM semasa: <b>${s.kapasitiPpm === Infinity ? "106+ murid" : s.kapasitiPpm + " murid"}</b>.</p>
+        <p>${s.muridMelebihiGuru || s.muridMelebihiPpm
+          ? '<span class="lencana l-merah">Murid melebihi kapasiti semasa</span>'
+          : s.muridKurangKapasiti ? '<span class="lencana l-amber">Murid kurang daripada kapasiti guru</span>'
+          : '<span class="lencana l-hijau">Bilangan murid seimbang</span>'}</p>
+      </div>
+      <div class="kad nisbah-kad"><h3>👩‍🏫 Guru Pendidikan Khas</h3>
+        <div class="nisbah-besar">${s.nisbahGuru === null ? "Tiada guru" : "1 : " + s.nisbahGuru.toFixed(1)}</div>
+        <p>Nisbah semasa guru : murid (sasaran ideal <b>1 : 6.5</b>).<br>
+        Ada <b>${s.guru}</b> guru · Perlu <b>${s.guruPerlu}</b> ikut ${state.asasGuru === "ideal" ? "nisbah ideal" : "norma perjawatan"}.<br>
+        Norma perjawatan: 1.5 × ${s.kelas} kelas = ${s.norma.norma}${s.norma.pkpk ? " + 1 PKPK" : ""} → <b>${s.norma.orang} orang</b>.</p>
+        <p><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></p>
+      </div>
+      <div class="kad nisbah-kad"><h3>🧑‍🤝‍🧑 PPM</h3>
+        <div class="nisbah-besar">${s.nisbahPpm === null ? "Tiada PPM" : "1 : " + s.nisbahPpm.toFixed(1)}</div>
+        <p>Nisbah semasa PPM : murid.<br>
+        Ada <b>${s.ppm}</b> PPM · Layak <b>${s.ppmPerlu}</b> ikut jadual PPM ${s.peringkat === "RENDAH" ? "Sekolah Rendah" : "Sekolah Menengah"} bagi ${s.murid} murid.</p>
+        <p><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></p>
+      </div>
+      <div class="kad nisbah-kad"><h3>✅ Pengesahan Data</h3>
+        <div class="nisbah-besar" style="font-size:1.25rem">${sah.teks}</div>
+        <p>${p && p.NAMA_PENGESAH ? `Disahkan oleh <b>${esc(p.NAMA_PENGESAH)}</b> (${esc(p.JAWATAN_PENGESAH || "")})<br>pada ${esc(p.TARIKH_SAH || "—")}.` : "Belum ada pengesahan direkodkan untuk sekolah ini."}
+        ${p && p.DIKEMASKINI_OLEH ? `<br>Kemaskini terakhir: ${esc(p.DIKEMASKINI_OLEH)} · ${esc(p.TARIKH_KEMASKINI || "")}` : ""}</p>
+        <p><button class="btn btn-hijau btn-kecil" type="button" data-action="buka-sahkan">✅ Sahkan Data Sekolah Ini</button></p>
+      </div>
+    </div>
+    ${kaedahHtml()}`;
+  } else {
+    const jenis = tab;
+    const q = state.cariRekod.trim().toUpperCase();
+    let senarai = rekodSekolah(jenis, s.kod);
+    if (q) senarai = senarai.filter(r => Object.values(r).join(" ").toUpperCase().includes(q));
+    senarai = [...senarai].sort((a, b) => String(a.NAMA || "").localeCompare(String(b.NAMA || "")));
+    kandunganTab = `
+      <div class="barisan-alat">
+        <div class="medan"><label class="lbl" for="cariRekod">Cari ${LABEL_JENIS[jenis]}</label>
+          <input type="search" id="cariRekod" placeholder="Taip nama / no. KP / jawatan…" value="${esc(state.cariRekod)}"></div>
+        <button class="btn btn-utama" type="button" data-action="tambah-rekod" data-jenis="${jenis}">＋ Tambah ${LABEL_JENIS[jenis]}</button>
+      </div>
+      <p class="bantuan">Menunjukkan <b>${senarai.length}</b> rekod ${LABEL_JENIS[jenis]}. Selepas edit, jangan lupa tekan <b>Sahkan Data</b> dan taip nama serta jawatan pengesah.</p>
+      ${senarai.length ? `<div class="senarai-rekod">${senarai.map(r => `
+        <div class="rekod-baris">
+          <div class="utama">
+            <div class="nama">${esc(r.NAMA || "(Tiada nama)")}</div>
+            <div class="detail">${esc(detailRekod(jenis, r))}</div>
+          </div>
+          <div class="tindakan">
+            <button class="btn btn-kecil" type="button" data-action="edit-rekod" data-jenis="${jenis}" data-row="${r._row}">✏️ Edit</button>
+            <button class="btn btn-kecil btn-merah" type="button" data-action="padam-rekod" data-jenis="${jenis}" data-row="${r._row}" data-nama="${esc(r.NAMA || "")}">🗑️ Padam</button>
+          </div>
+        </div>`).join("")}</div>`
+      : `<div class="kosong"><span class="ikon">📭</span>Tiada rekod ${LABEL_JENIS[jenis]} ${q ? "sepadan dengan carian" : "untuk sekolah ini"}. Tekan <b>Tambah ${LABEL_JENIS[jenis]}</b> untuk masukkan rekod baharu.</div>`}`;
+  }
+  $("#app").innerHTML = kepalaApp() + `
+  <main class="wrap">
+    ${amaranHtml()}
+    ${state.user.role === "master" ? `<p style="margin:16px 0 0"><button class="btn btn-kecil" type="button" data-action="kembali">← Senarai Semua Sekolah</button></p>` : ""}
+    <section class="kad kepala-sekolah">
+      <h2>${esc(s.nama)}</h2>
+      <p class="bantuan" style="font-size:.95rem">Kod Sekolah: <b>${esc(s.kod)}</b> · Sekolah ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"} ·
+      ${s.murid} murid · ${s.guru} guru · ${s.ppm} PPM · Anggaran ${s.kelas} kelas</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0">
+        <span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span>
+        <span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span>
+        ${s.muridMelebihiGuru || s.muridMelebihiPpm ? '<span class="lencana l-merah">Murid melebihi kapasiti</span>' : ""}
+        <span class="lencana ${sah.kelas}">${sah.teks}</span>
+      </p>
+      ${sah.kod !== "sah" ? `<div class="amaran amaran-amber" style="margin-bottom:0">⚠️ Data sekolah ini <b>${sah.kod === "semula" ? "telah diubah selepas pengesahan terakhir dan perlu disahkan semula" : "belum disahkan"}</b>. Selepas semak / edit maklumat murid, guru dan PPM, tekan butang <b>Sahkan Data</b> dan taip nama serta jawatan pengesah supaya Master Admin dapat lihat statusnya.</div>` : ""}
+      <div class="barisan-alat" style="margin-bottom:0">
+        <button class="btn btn-hijau" type="button" data-action="buka-sahkan">✅ Sahkan Data</button>
+        <button class="btn" type="button" data-action="cetak-sekolah">🖨️ Cetak Laporan Sekolah</button>
+        <div>
+          <div class="lbl">Asas kiraan guru</div>
+          <div class="asas-toggle">
+            <button type="button" data-action="asas-guru" data-asas="ideal" class="${state.asasGuru === "ideal" ? "aktif" : ""}">Nisbah Ideal 1:6.5</button>
+            <button type="button" data-action="asas-guru" data-asas="norma" class="${state.asasGuru === "norma" ? "aktif" : ""}">Norma 1.5×Kelas+PKPK</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="tab-rekod">
+      ${[["ringkasan", "📊 Ringkasan Nisbah"], ["murid", "👧 Murid (" + s.murid + ")"], ["guru", "👩‍🏫 Guru (" + s.guru + ")"], ["ppm", "🧑‍🤝‍🧑 PPM (" + s.ppm + ")"]].map(([v, t]) =>
+        `<button type="button" data-action="tab-rekod" data-tab="${v}" class="${tab === v ? "aktif" : ""}">${t}</button>`).join("")}
+    </nav>
+    <section class="kad panel panel-rekod">${kandunganTab}</section>
+    <p class="kaki">Sistem Pengurusan Data PPKI v${APP_VERSION} · ${esc(s.kod)} · ${tarikhHariIni()}</p>
+  </main>`;
+  const cr = $("#cariRekod");
+  if (cr) cr.addEventListener("input", e => { state.cariRekod = e.target.value; renderSekolah(); const el = $("#cariRekod"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
+}
+
+/* ================= MODAL: TAMBAH / EDIT REKOD ================= */
+function labelMedan(h) {
+  const peta = { BIL: "Bil.", NAMA_SEKOLAH: "Nama Sekolah", KODSEKOLAH: "Kod Sekolah", KOD_SEKOLAH: "Kod Sekolah",
+    NAMA: "Nama Penuh", KPUTAMA: "No. Kad Pengenalan (KPUTAMA)", NOKP: "No. Kad Pengenalan", NO_KP: "No. Kad Pengenalan", NO_OKU: "No. OKU", JANTINA: "Jantina",
+    JAWATAN: "Jawatan", OPSYEN_DOMINAN: "Opsyen Dominan", TARAF_JAWATAN: "Taraf Jawatan", TELEFON: "No. Telefon" };
+  return peta[h] || h.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+}
+function bukaModal(html) { $("#modalRoot").innerHTML = `<div class="modal-latar" data-action="tutup-modal-latar">${html}</div>`; }
+function tutupModal() { $("#modalRoot").innerHTML = ""; }
+function modalRekod(jenis, rekod, kodPilihan, namaSekolahPilihan) {
+  const headers = (state.headers[jenis] || []).filter(h => h !== "BIL");
+  const kc = medanKod(jenis), nc = medanNamaSekolah(jenis);
+  const ialahBaharu = !rekod;
+  const nilai = rekod || {};
+  if (ialahBaharu) {
+    nilai[kc] = kodPilihan || (state.user.role === "guru" ? state.user.kod : "");
+    nilai[nc] = namaSekolahPilihan || "";
+    if (jenis === "ppm") nilai.JAWATAN = "PEMBANTU PENGURUSAN MURID (INTEGRASI)";
+    if (jenis === "guru") nilai.JAWATAN = "GURU PEND KHAS INTEGRASI (PEMBELAJARAN)";
+  }
+  const medanHtml = headers.map(h => {
+    const v = nilai[h] ?? "";
+    const penuh = ["NAMA", "NAMA_SEKOLAH", "JAWATAN", "OPSYEN_DOMINAN"].includes(h) ? " penuh" : "";
+    const kunci = (h === kc && state.user.role === "guru") ? "readonly" : "";
+    let input;
+    if (h === "JANTINA") {
+      input = `<select name="${h}"><option value="">— Pilih —</option>
+        <option value="L" ${v === "L" ? "selected" : ""}>Lelaki (L)</option>
+        <option value="P" ${v === "P" ? "selected" : ""}>Perempuan (P)</option></select>`;
+    } else if (h === "JAWATAN" && jenis === "guru") {
+      const pilihan = ["GURU PEND KHAS INTEGRASI (PEMBELAJARAN)", "GURU PEND KHAS INTEGRASI (PENDENGARAN)", "GURU PEND KHAS INTEGRASI (PENGLIHATAN)", "PENOLONG KANAN PENDIDIKAN KHAS", "GURU PENDIDIKAN ISLAM PPKI"];
+      input = `<input type="text" name="${h}" value="${esc(v)}" list="senaraiJawatanGuru">
+        <datalist id="senaraiJawatanGuru">${pilihan.map(p => `<option value="${esc(p)}">`).join("")}</datalist>`;
+    } else {
+      const jenisInput = h === "TELEFON" ? "tel" : "text";
+      const mode = ["KPUTAMA", "NOKP", "NO_KP", "TELEFON"].includes(h) ? 'inputmode="numeric"' : "";
+      input = `<input type="${jenisInput}" name="${h}" value="${esc(v)}" ${mode} ${kunci} ${h === "NAMA" || h === kc ? "required" : ""}>`;
+    }
+    const bantuan = (h === "KPUTAMA" || h === "NOKP") && jenis === "guru" ? `<div class="bantuan">IC ini digunakan untuk log masuk guru sekolah ini.</div>`
+      : h === kc && state.user.role === "guru" ? `<div class="bantuan">Anda hanya boleh simpan rekod sekolah anda sendiri.</div>` : "";
+    return `<div class="medan${penuh}"><label class="lbl">${labelMedan(h)}${h === "NAMA" || h === kc ? " *" : ""}</label>${input}${bantuan}</div>`;
+  }).join("");
+  bukaModal(`
+  <div class="kad modal" role="dialog" aria-modal="true">
+    <div class="modal-kepala"><h2>${ialahBaharu ? "Tambah" : "Edit"} ${LABEL_JENIS[jenis]}</h2>
+      <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
+    <form id="formRekod">
+      <div class="modal-badan"><div class="grid-borang">${medanHtml}</div>
+      ${jenis === "guru" && !headers.some(h => ["KPUTAMA", "NOKP", "NO_KP", "NO_IC", "IC"].includes(h)) ? `<div class="amaran amaran-amber">⚠️ Sheet <b>guru</b> belum ada kolum <b>KPUTAMA</b> (no. KP guru). Pastikan kolum KPUTAMA ada dalam Google Sheet supaya guru boleh log masuk dengan IC.</div>` : ""}
+      </div>
+      <div class="modal-kaki">
+        <button class="btn" type="button" data-action="tutup-modal">Batal</button>
+        <button class="btn btn-utama" type="submit">💾 Simpan Rekod</button>
+      </div>
+    </form>
+  </div>`);
+  $("#formRekod").addEventListener("submit", async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const rekodBaharu = { _row: rekod ? rekod._row : "" };
+    headers.forEach(h => rekodBaharu[h] = String(fd.get(h) || "").trim());
+    if (state.user.role === "guru") rekodBaharu[kc] = state.user.kod;
+    const butang = e.target.querySelector("button[type=submit]");
+    butang.disabled = true; butang.textContent = "Menyimpan…";
+    try {
+      const hasil = await api("saveRecord", { sheet: jenis, record: rekodBaharu });
+      tutupModal();
+      await muatData();
+      state.kodTerpilih = kodNorm(rekodBaharu[kc]) || state.kodTerpilih;
+      state.paparan = "sekolah";
+      render();
+      toast(hasil.mesej + " Status sekolah kini: perlu disahkan.");
+    } catch (err) {
+      toast(err.message, true);
+      butang.disabled = false; butang.textContent = "💾 Simpan Rekod";
+    }
+  });
+}
+function modalSahkan() {
+  const s = senaraiSekolah().find(x => x.kod === state.kodTerpilih);
+  if (!s) return;
+  bukaModal(`
+  <div class="kad modal" role="dialog" aria-modal="true">
+    <div class="modal-kepala"><h2>✅ Pengesahan Data Sekolah</h2>
+      <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
+    <form id="formSahkan">
+      <div class="modal-badan">
+        <p style="line-height:1.6;margin-top:0">Saya mengesahkan maklumat <b>murid (${s.murid})</b>, <b>guru (${s.guru})</b> dan <b>PPM (${s.ppm})</b> bagi
+        <b>${esc(s.nama)} (${esc(s.kod)})</b> telah disemak dan adalah betul.</p>
+        <div class="medan"><label class="lbl" for="namaPengesah">Nama Pengesah *</label>
+          <input type="text" id="namaPengesah" required placeholder="Taip nama penuh pengesah" value="${state.user.role === "guru" ? esc(state.user.nama) : ""}"></div>
+        <div class="medan"><label class="lbl" for="jawatanPengesah">Jawatan Pengesah *</label>
+          <input type="text" id="jawatanPengesah" required placeholder="Contoh: Penolong Kanan Pendidikan Khas" value="${state.user.role === "guru" ? esc(state.user.jawatan) : ""}"></div>
+        <div class="bantuan">Nama, jawatan dan masa pengesahan akan direkodkan dalam sheet <b>pengesahan</b> dan boleh dilihat oleh Master Admin. Jika data diedit selepas ini, status akan bertukar kepada "Perlu sahkan semula".</div>
+      </div>
+      <div class="modal-kaki">
+        <button class="btn" type="button" data-action="tutup-modal">Batal</button>
+        <button class="btn btn-hijau" type="submit">✅ Sahkan Sekarang</button>
+      </div>
+    </form>
+  </div>`);
+  $("#formSahkan").addEventListener("submit", async e => {
+    e.preventDefault();
+    const butang = e.target.querySelector("button[type=submit]");
+    butang.disabled = true; butang.textContent = "Mengesahkan…";
+    try {
+      const hasil = await api("sahkan", { kod: s.kod, nama: $("#namaPengesah").value.trim(), jawatan: $("#jawatanPengesah").value.trim() });
+      tutupModal();
+      await muatData();
+      render();
+      toast(hasil.mesej);
+    } catch (err) {
+      toast(err.message, true);
+      butang.disabled = false; butang.textContent = "✅ Sahkan Sekarang";
+    }
+  });
+}
+function modalPadam(jenis, row, nama) {
+  bukaModal(`
+  <div class="kad modal" role="dialog" aria-modal="true" style="max-width:460px">
+    <div class="modal-kepala"><h2>🗑️ Padam Rekod ${LABEL_JENIS[jenis]}</h2>
+      <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
+    <div class="modal-badan">
+      <p style="line-height:1.6;margin:0">Padam rekod <b>${esc(nama || "")}</b> daripada Google Sheet? Tindakan ini tidak boleh dibatalkan dan status sekolah akan bertukar kepada perlu disahkan semula.</p>
+    </div>
+    <div class="modal-kaki">
+      <button class="btn" type="button" data-action="tutup-modal">Batal</button>
+      <button class="btn btn-merah" type="button" id="btnSahPadam">Ya, Padam Rekod</button>
+    </div>
+  </div>`);
+  $("#btnSahPadam").addEventListener("click", async e => {
+    e.target.disabled = true; e.target.textContent = "Memadam…";
+    try {
+      const hasil = await api("deleteRecord", { sheet: jenis, row });
+      tutupModal();
+      await muatData();
+      render();
+      toast(hasil.mesej);
+    } catch (err) { toast(err.message, true); e.target.disabled = false; e.target.textContent = "Ya, Padam Rekod"; }
+  });
+}
+
+/* ================= LAPORAN CETAKAN ================= */
+function cetak(html) {
+  $("#printArea").innerHTML = html;
+  setTimeout(() => window.print(), 60);
+}
+function kepalaLaporan(tajuk, sub) {
+  return `<div class="laporan-kepala"><h1>${esc(tajuk)}</h1><div class="sub">${esc(sub)}</div>
+  <div class="sub">Tarikh laporan: ${tarikhHariIni()} · Asas kiraan guru: ${state.asasGuru === "ideal" ? "Nisbah ideal KPM 1:6.5" : "Norma perjawatan 1.5 × kelas + PKPK"} · PPM ikut jadual kelayakan KPM</div></div>`;
+}
+function cetakKeseluruhan() {
+  const senarai = tapisSekolah(senaraiSekolah());
+  const jumlah = senarai.reduce((a, s) => ({ murid: a.murid + s.murid, guru: a.guru + s.guru, ppm: a.ppm + s.ppm }), { murid: 0, guru: 0, ppm: 0 });
+  const sudahSah = senarai.filter(s => statusSah(s).kod === "sah").length;
+  cetak(`
+    ${kepalaLaporan("Laporan Pengurusan Data PPKI", "Ringkasan murid, guru, PPM, nisbah dan pengesahan mengikut sekolah")}
+    <div class="ringkasan">
+      <div class="kotak"><b>${senarai.length}</b>Sekolah</div>
+      <div class="kotak"><b>${jumlah.murid}</b>Murid</div>
+      <div class="kotak"><b>${jumlah.guru}</b>Guru</div>
+      <div class="kotak"><b>${jumlah.ppm}</b>PPM</div>
+      <div class="kotak"><b>${sudahSah}/${senarai.length}</b>Data Disahkan</div>
+    </div>
+    <table><thead><tr>
+      <th>Bil.</th><th>Sekolah</th><th class="tengah">Murid</th><th class="tengah">Kelas</th>
+      <th class="tengah">Guru Ada/Perlu</th><th class="tengah">Nisbah Guru</th><th>Status Guru</th>
+      <th class="tengah">PPM Ada/Perlu</th><th class="tengah">Nisbah PPM</th><th>Status PPM</th><th>Pengesahan</th>
+    </tr></thead><tbody>
+    ${senarai.map((s, i) => `<tr>
+      <td class="tengah">${i + 1}</td>
+      <td><b>${esc(s.nama)}</b><br>${esc(s.kod)} · ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"}</td>
+      <td class="tengah">${s.murid}${s.muridMelebihiGuru || s.muridMelebihiPpm ? "<br>(melebihi kapasiti)" : ""}</td>
+      <td class="tengah">${s.kelas}</td>
+      <td class="tengah">${s.guru} / ${s.guruPerlu}</td>
+      <td class="tengah">${s.nisbahGuru === null ? "—" : "1:" + s.nisbahGuru.toFixed(1)}</td>
+      <td>${esc(s.statusGuru.teks)}</td>
+      <td class="tengah">${s.ppm} / ${s.ppmPerlu}</td>
+      <td class="tengah">${s.nisbahPpm === null ? "—" : "1:" + s.nisbahPpm.toFixed(1)}</td>
+      <td>${esc(s.statusPpm.teks)}</td>
+      <td>${statusSah(s).teks}${s.pengesahan && s.pengesahan.NAMA_PENGESAH ? "<br>" + esc(s.pengesahan.NAMA_PENGESAH) + "<br>" + esc(s.pengesahan.TARIKH_SAH || "") : ""}</td>
+    </tr>`).join("")}
+    </tbody></table>
+    <p class="nota"><b>Kaedah kiraan:</b> 1 kelas PPKI = 6.5 murid. Guru ikut nisbah ideal KPM 1:6.5 atau norma perjawatan 1.5 × bilangan kelas + 1 PKPK (Rendah 4 kelas / Menengah 5 kelas), mengikut pilihan pada skrin. PPM Rendah: 1–10:1, 11–20:2, 21–30:3, 31–45:4, 46–60:5, 61–75:6, 76–90:7, 91–105:8, 106+:9. PPM Menengah: 1–15:1, 16–30:2, 31–45:3, 46–60:4, 61–80:5, 81–100:6, 101–120:7, 121–140:8, 141+:9. Sumber: Buku Panduan Pengoperasian PPKI, Bahagian Pendidikan Khas, KPM (2015).</p>
+    <div class="tandatangan"><div><div class="garis-ttd">Disediakan oleh (Master Admin)</div></div>
+    <div><div class="garis-ttd">Disemak oleh</div></div></div>`);
+}
+function jadualLaporanRekod(jenis, kod) {
+  const senarai = [...rekodSekolah(jenis, kod)].sort((a, b) => String(a.NAMA || "").localeCompare(String(b.NAMA || "")));
+  if (!senarai.length) return `<p class="nota">Tiada rekod ${LABEL_JENIS[jenis]}.</p>`;
+  const kolum = jenis === "murid"
+    ? [["NAMA", "Nama Murid"], ["NOKP", "No. KP"], ["JANTINA", "Jantina"], ["NO_OKU", "No. OKU"]]
+    : jenis === "guru"
+      ? [["NAMA", "Nama Guru"], ["JAWATAN", "Jawatan"], ["JANTINA", "Jantina"], ["TELEFON", "No. Telefon"]]
+      : [["NAMA", "Nama PPM"], ["JAWATAN", "Jawatan"], ["TARAF_JAWATAN", "Taraf Jawatan"], ["JANTINA", "Jantina"], ["TELEFON", "No. Telefon"]];
+  return `<table><thead><tr><th class="tengah">Bil.</th>${kolum.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead>
+  <tbody>${senarai.map((r, i) => `<tr><td class="tengah">${i + 1}</td>${kolum.map(([h]) =>
+    `<td>${esc(h === "NOKP" ? topengIc(r[h]) : (r[h] || "—"))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function cetakSekolah() {
+  const s = senaraiSekolah().find(x => x.kod === state.kodTerpilih);
+  if (!s) return;
+  const p = s.pengesahan;
+  cetak(`
+    ${kepalaLaporan("Laporan Data PPKI Sekolah", s.nama + " · " + s.kod + " · Sekolah " + (s.peringkat === "RENDAH" ? "Rendah" : "Menengah"))}
+    <div class="ringkasan">
+      <div class="kotak"><b>${s.murid}</b>Murid</div>
+      <div class="kotak"><b>${s.kelas}</b>Anggaran Kelas</div>
+      <div class="kotak"><b>${s.guru} / ${s.guruPerlu}</b>Guru Ada / Perlu</div>
+      <div class="kotak"><b>${s.nisbahGuru === null ? "—" : "1:" + s.nisbahGuru.toFixed(1)}</b>Nisbah Guru:Murid</div>
+      <div class="kotak"><b>${s.ppm} / ${s.ppmPerlu}</b>PPM Ada / Layak</div>
+      <div class="kotak"><b>${s.nisbahPpm === null ? "—" : "1:" + s.nisbahPpm.toFixed(1)}</b>Nisbah PPM:Murid</div>
+    </div>
+    <table><thead><tr><th>Perkara</th><th>Keadaan Semasa</th><th>Keperluan / Kelayakan</th><th>Status</th></tr></thead><tbody>
+      <tr><td><b>Murid</b></td><td>${s.murid} murid</td><td>Kapasiti guru semasa ${s.kapasitiGuru} murid; kapasiti PPM semasa ${s.kapasitiPpm === Infinity ? "106+ murid" : s.kapasitiPpm + " murid"}</td>
+      <td>${s.muridMelebihiGuru || s.muridMelebihiPpm ? "Murid melebihi kapasiti semasa" : s.muridKurangKapasiti ? "Murid kurang daripada kapasiti guru" : "Seimbang"}</td></tr>
+      <tr><td><b>Guru</b></td><td>${s.guru} orang (nisbah ${s.nisbahGuru === null ? "—" : "1:" + s.nisbahGuru.toFixed(1)})</td>
+      <td>${s.guruPerlu} orang ikut ${state.asasGuru === "ideal" ? "nisbah ideal 1:6.5" : "norma perjawatan"}; norma 1.5 × ${s.kelas} kelas${s.norma.pkpk ? " + 1 PKPK" : ""} = ${s.norma.orang} orang</td>
+      <td>${esc(s.statusGuru.teks)}</td></tr>
+      <tr><td><b>PPM</b></td><td>${s.ppm} orang (nisbah ${s.nisbahPpm === null ? "—" : "1:" + s.nisbahPpm.toFixed(1)})</td>
+      <td>${s.ppmPerlu} orang ikut jadual PPM ${s.peringkat === "RENDAH" ? "Sekolah Rendah" : "Sekolah Menengah"}</td>
+      <td>${esc(s.statusPpm.teks)}</td></tr>
+      <tr><td><b>Pengesahan</b></td><td colspan="2">${p && p.NAMA_PENGESAH ? esc(p.NAMA_PENGESAH) + " (" + esc(p.JAWATAN_PENGESAH || "") + ") · " + esc(p.TARIKH_SAH || "") : "Belum direkodkan"}</td>
+      <td>${statusSah(s).teks}</td></tr>
+    </tbody></table>
+    <h2>Senarai Guru (${s.guru})</h2>${jadualLaporanRekod("guru", s.kod)}
+    <h2>Senarai PPM (${s.ppm})</h2>${jadualLaporanRekod("ppm", s.kod)}
+    <h2>Senarai Murid (${s.murid})</h2>${jadualLaporanRekod("murid", s.kod)}
+    <p class="nota">No. kad pengenalan murid dipaparkan secara bertopeng dalam laporan cetakan. Kaedah kiraan: Buku Panduan Pengoperasian PPKI, Bahagian Pendidikan Khas, KPM (2015) dan sasaran nisbah ideal KPM 1 guru : 6.5 murid.</p>
+    <div class="tandatangan"><div><div class="garis-ttd">Disediakan oleh</div></div>
+    <div><div class="garis-ttd">Disahkan oleh${p && p.NAMA_PENGESAH ? "<br>" + esc(p.NAMA_PENGESAH) + " (" + esc(p.JAWATAN_PENGESAH || "") + ")" : ""}</div></div></div>`);
+}
+
+/* ================= TINDAKAN & MULA ================= */
+function render() {
+  if (!state.user || state.paparan === "login") renderLogin();
+  else if (state.paparan === "sekolah") renderSekolah();
+  else renderDashboard();
+  try { window.scrollTo({ top: 0 }); } catch (e) {}
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === "tab-login") { state.tabLogin = el.dataset.tab; renderLogin(); }
+  else if (action === "simpan-url") {
+    const url = $("#urlWebApp").value.trim();
+    if (url && !/^https:\/\/script\.google\.com\//.test(url)) { toast("URL tidak sah. URL Web App mesti bermula dengan https://script.google.com/", true); return; }
+    if (url) localStorage.setItem("ppki_web_app_url", url); else localStorage.removeItem("ppki_web_app_url");
+    toast(url ? "URL Web App berjaya disimpan dalam peranti ini." : "URL Web App telah dikosongkan.");
+    renderLogin();
+  }
+  else if (action === "uji-sambungan") {
+    const url = $("#urlWebApp").value.trim() || webAppUrl();
+    if (!url) { toast("Tampal URL Web App dahulu.", true); return; }
+    el.disabled = true; el.textContent = "Menguji…";
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.ralat || "Sambungan gagal.");
+      const ringkas = ["guru", "murid", "ppm"].map(n => n + ": " + (data.sheet[n] && data.sheet[n].ada ? data.sheet[n].baris + " rekod" : "TIADA")).join(" · ");
+      toast("Sambungan berjaya. " + ringkas + (data.kolumIcGuruAda ? " · Kolum KPUTAMA guru: ADA" : " · Kolum KPUTAMA guru: TIADA — guru belum boleh log masuk") + (data.kataLaluanMasterAda ? " · Kata laluan Master (tab password A1): ADA" : " · Kata laluan Master: BELUM ADA — cipta tab password, isi A1"));
+    } catch (err) { toast("Ujian sambungan gagal: " + err.message, true); }
+    el.disabled = false; el.textContent = "Uji Sambungan";
+  }
+  else if (action === "mod-demo") {
+    state.demo = true; demoDB = binaDemoDB();
+    toast("Mod Demo diaktifkan — data contoh rekaan sahaja. Log masuk seperti biasa.");
+    renderLogin();
+  }
+  else if (action === "log-keluar") logKeluar();
+  else if (action === "segar") {
+    el.disabled = true;
+    try { await muatData(); render(); toast("Data terkini berjaya dimuatkan dari Google Sheet."); }
+    catch (err) { toast(err.message, true); if (err.kodRalat === "SESI_TAMAT") logKeluar(); }
+  }
+  else if (action === "buka-sekolah") { state.kodTerpilih = el.dataset.kod; state.tabRekod = "ringkasan"; state.cariRekod = ""; state.paparan = "sekolah"; render(); }
+  else if (action === "kembali") { state.paparan = "dashboard"; render(); }
+  else if (action === "tab-rekod") { state.tabRekod = el.dataset.tab; state.cariRekod = ""; renderSekolah(); }
+  else if (action === "asas-guru") { state.asasGuru = el.dataset.asas; render(); }
+  else if (action === "tambah-rekod") {
+    const s = senaraiSekolah().find(x => x.kod === state.kodTerpilih);
+    modalRekod(el.dataset.jenis, null, state.kodTerpilih, s ? s.nama : "");
+  }
+  else if (action === "tambah-sekolah") modalRekod("guru", null, "", "");
+  else if (action === "edit-rekod") {
+    const rekod = (state.records[el.dataset.jenis] || []).find(r => r._row === Number(el.dataset.row));
+    if (rekod) modalRekod(el.dataset.jenis, { ...rekod });
+  }
+  else if (action === "padam-rekod") modalPadam(el.dataset.jenis, Number(el.dataset.row), el.dataset.nama);
+  else if (action === "buka-sahkan") modalSahkan();
+  else if (action === "cetak-keseluruhan") cetakKeseluruhan();
+  else if (action === "cetak-sekolah") cetakSekolah();
+  else if (action === "tutup-modal") tutupModal();
+  else if (action === "tutup-modal-latar" && e.target === el) tutupModal();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") tutupModal(); });
+
+(async function mula() {
+  const token = sessionStorage.getItem("ppki_token");
+  const userJson = sessionStorage.getItem("ppki_user");
+  if (token && userJson) {
+    try {
+      state.token = token;
+      state.user = JSON.parse(userJson);
+      state.demo = sessionStorage.getItem("ppki_demo") === "1";
+      if (state.demo && !demoDB) demoDB = binaDemoDB();
+      $("#app").innerHTML = `<div class="memuat"><div class="putaran"></div>Memuatkan data dari Google Sheet…</div>`;
+      await muatData();
+      if (state.user.role === "guru") { state.kodTerpilih = state.user.kod; state.paparan = "sekolah"; }
+      else state.paparan = "dashboard";
+    } catch (e) {
+      state.user = null; state.token = ""; state.demo = false; state.paparan = "login";
+    }
+  }
+  render();
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
