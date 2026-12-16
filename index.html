@@ -2,8 +2,8 @@
 <html lang="ms">
 <head>
 <script>
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwlKVB7VWsdrES4Z0qXPjY-Pqk3zzAu6_w3pAQECdyjIbO3qvHY5w5x3ALPcmPw8q_GIg/exec"; // URL sambungan data — semua data merujuk URL ini sahaja (baris ke-5)
-const APP_VERSION = "1.28";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRn5pMhQkEzej3E8mqdU0GUKwnTwCCJx3zzahgwCKZs0teB9kn-2RWWhm8UA-vqs_KdQ/exec"; // URL sambungan data — semua data merujuk URL ini sahaja (baris ke-5)
+const APP_VERSION = "1.29";
 const WHATSAPP_ADMIN = "60124856642"; // 012-485 6642
 const PAUTAN_APP = "https://milokopi01.github.io/data-pemberatan-murid-guru-ppm/";
 </script>
@@ -871,6 +871,22 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
   }
 }
 
+
+/* ===== MAKLUMAT REKOD KEMAS BERLABEL ===== */
+@media screen{
+  .rekod-baris .nama{font-family:'Plus Jakarta Sans',"Segoe UI",Arial,sans-serif;font-size:1.02rem;font-weight:800;color:#0f2a5c;letter-spacing:.1px}
+  .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;margin-top:9px}
+  .detail-item{display:flex;flex-direction:column;gap:2px;min-width:0;
+    background:rgba(248,250,252,.85);border:1px solid #e2e8f0;border-radius:12px;padding:7px 10px;
+    box-shadow:inset 0 1px 0 #fff}
+  .detail-label{font-size:.68rem;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#64748b}
+  .detail-nilai{font-size:.92rem;font-weight:700;color:#1e293b;line-height:1.35;word-break:break-word}
+  .detail-nilai.no-kp{font-family:"Consolas","SF Mono",ui-monospace,monospace;font-size:.98rem;font-weight:800;
+    letter-spacing:.6px;color:#0f2a5c}
+  .detail-nilai.nilai-hijau{color:#0d6b4b}
+  @media (max-width:720px){.detail-grid{grid-template-columns:1fr 1fr}}
+}
+
 </style>
 </head>
 <body>
@@ -1432,6 +1448,11 @@ function kaedahHtml() {
 
 /* ================= PAPARAN: BUTIRAN SEKOLAH ================= */
 const LABEL_JENIS = { murid: "Murid", guru: "Guru", ppm: "PPM" };
+function formatKpPenuh(v) {
+  const d = digits(v);
+  if (d.length === 12) return d.slice(0, 6) + "-" + d.slice(6, 8) + "-" + d.slice(8);
+  return v ? String(v) : "—";
+}
 function topengIc(v) {
   const d = digits(v);
   if (d.length < 8) return v ? "••••" : "—";
@@ -1479,33 +1500,34 @@ function kelasSebenar(kod) {
     .map(nama => ({ nama, murid: kira[nama] })), belum };
 }
 function detailRekod(jenis, r) {
-  const bahagian = [];
+  const item = [];
+  const tambah = (label, nilai, kelas) => item.push({ label, nilai, kelas: kelas || "" });
   if (jenis === "murid") {
-    bahagian.push("Kelas: " + (String(r.KELAS || "").trim() || "Belum ditetapkan"));
+    tambah("Kelas", String(r.KELAS || "").trim() || "Belum ditetapkan");
     const umur = umurDariKP(r.NOKP);
-    bahagian.push(umur ? "Umur: " + umur.teks + " (lahir " + umur.tarikhLahir + ")" : "Umur: tidak dapat dikira dari No. KP");
-    bahagian.push(layakPapr(r) ? "PAPR: Layak ✓" : "PAPR: Tidak ditag");
-    bahagian.push("No. KP: " + topengIc(r.NOKP));
-    if (r.NO_OKU) bahagian.push("No. OKU: " + r.NO_OKU);
-    if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
+    tambah("Umur", umur ? umur.teks + " (lahir " + umur.tarikhLahir + ")" : "Tidak dapat dikira");
+    tambah("PAPR", layakPapr(r) ? "Layak ✓" : "Tidak ditag", layakPapr(r) ? "nilai-hijau" : "");
+    tambah("No. KP", formatKpPenuh(r.NOKP), "no-kp");
+    if (r.NO_OKU) tambah("No. OKU", r.NO_OKU, "no-kp");
+    if (r.JANTINA) tambah("Jantina", r.JANTINA === "L" ? "Lelaki" : r.JANTINA === "P" ? "Perempuan" : r.JANTINA);
   } else if (jenis === "guru") {
-    if (r.JAWATAN) bahagian.push(r.JAWATAN);
-    if (r.KPUTAMA || r.NOKP) bahagian.push("No. KP: " + topengIc(r.KPUTAMA || r.NOKP));
-    if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
-    if (r.TELEFON) bahagian.push("Tel: " + r.TELEFON);
-    if (r.OPSYEN_DOMINAN) bahagian.push("Opsyen: " + r.OPSYEN_DOMINAN);
+    if (r.JAWATAN) tambah("Jawatan", r.JAWATAN);
+    if (r.KPUTAMA || r.NOKP) tambah("No. KP", topengIc(r.KPUTAMA || r.NOKP), "no-kp");
+    if (r.JANTINA) tambah("Jantina", r.JANTINA);
+    if (r.TELEFON) tambah("Telefon", r.TELEFON, "no-kp");
+    if (r.OPSYEN_DOMINAN) tambah("Opsyen", r.OPSYEN_DOMINAN);
   } else {
-    if (r.JAWATAN) bahagian.push(r.JAWATAN);
-    if (r.TARAF_JAWATAN) bahagian.push(r.TARAF_JAWATAN);
-    if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
-    if (r.TELEFON) bahagian.push("Tel: " + r.TELEFON);
+    if (r.JAWATAN) tambah("Jawatan", r.JAWATAN);
+    if (r.TARAF_JAWATAN) tambah("Taraf Jawatan", r.TARAF_JAWATAN);
+    if (r.JANTINA) tambah("Jantina", r.JANTINA);
+    if (r.TELEFON) tambah("Telefon", r.TELEFON, "no-kp");
   }
-  // Medan tambahan lain dalam data tetap dipaparkan (kecuali yang sudah ditunjuk)
   const sudah = ["BIL", "NAMA", "NAMA_SEKOLAH", "KODSEKOLAH", "KOD_SEKOLAH", "KPUTAMA", "NOKP", "NO_OKU", "JANTINA", "JAWATAN", "TELEFON", "OPSYEN_DOMINAN", "TARAF_JAWATAN", "KELAS", "PAPR"];
   (state.headers[jenis] || []).forEach(h => {
-    if (!sudah.includes(h) && r[h]) bahagian.push(labelMedan(h) + ": " + r[h]);
+    if (!sudah.includes(h) && r[h]) tambah(labelMedan(h), r[h]);
   });
-  return bahagian.join(" · ");
+  return `<div class="detail-grid">${item.map(i =>
+    `<div class="detail-item"><span class="detail-label">${esc(i.label)}</span><span class="detail-nilai ${i.kelas}">${esc(i.nilai)}</span></div>`).join("")}</div>`;
 }
 function renderSekolah() {
   const semua = senaraiSekolah();
@@ -1589,7 +1611,7 @@ function renderSekolah() {
         <div class="rekod-baris">
           <div class="utama">
             <div class="nama">${esc(r.NAMA || "(Tiada nama)")}</div>
-            <div class="detail">${esc(detailRekod(jenis, r))}</div>
+            <div class="detail">${detailRekod(jenis, r)}</div>
           </div>
           <div class="tindakan">
             ${jenis === "murid" ? `<button class="btn btn-kecil ${layakPapr(r) ? "btn-hijau" : ""}" type="button" data-action="tag-papr" data-row="${r._row}" title="Tag murid ini layak menduduki ujian PAPR">${layakPapr(r) ? "✓ PAPR" : "Tag PAPR"}</button>` : ""}
@@ -2183,7 +2205,7 @@ function jadualLaporanRekod(jenis, kod) {
       : [["NAMA", "Nama PPM"], ["JAWATAN", "Jawatan"], ["TARAF_JAWATAN", "Taraf Jawatan"], ["JANTINA", "Jantina"], ["TELEFON", "No. Telefon"]];
   return `<table><thead><tr><th class="tengah">Bil.</th>${kolum.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead>
   <tbody>${senarai.map((r, i) => `<tr><td class="tengah">${i + 1}</td>${kolum.map(([h]) =>
-    `<td>${esc(h === "NOKP" ? topengIc(r[h]) : h === "PAPR" ? (layakPapr(r) ? "Layak ✓" : "—") : h === "UMUR" ? ((umurDariKP(r.NOKP) || {}).teks || "—") : (r[h] || "—"))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    `<td>${esc(h === "NOKP" ? formatKpPenuh(r[h]) : h === "PAPR" ? (layakPapr(r) ? "Layak ✓" : "—") : h === "UMUR" ? ((umurDariKP(r.NOKP) || {}).teks || "—") : (r[h] || "—"))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 function cetakSekolah() {
   const s = senaraiSekolah().find(x => x.kod === state.kodTerpilih);
