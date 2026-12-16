@@ -1,4 +1,4 @@
-SISTEM PENGURUSAN DATA PPKI v1.9 — PANDUAN PASANG
+SISTEM PENGURUSAN DATA PPKI v1.11 — PANDUAN PASANG
 ==================================================
 
 FAIL DALAM ZIP INI
@@ -169,8 +169,8 @@ KESELAMATAN — BACA INI
 
 SEMAKAN SELEPAS PASANG (UJI DI TELEFON & KOMPUTER)
 --------------------------------------------------
-1. Buka app, tekan "Uji Sambungan" — pastikan guru/murid/ppm dikesan
-   "Kolum KPUTAMA guru: ADA" dan "Kata laluan Master: ADA".
+1. Buka app dan log masuk Master Admin — pastikan bilangan sekolah,
+   murid, guru dan PPM yang dipaparkan sama dengan Google Sheet.
 2. Log masuk Master Admin (kata laluan dalam tab password sel A1) — semak jumlah sekolah, murid,
    guru, PPM sama dengan Google Sheet.
 3. Tapis "Kurang guru" dan "Kurang PPM" — semak senarai sekolah.
@@ -220,3 +220,31 @@ asas kiraan guru — berasingan untuk Sekolah Rendah dan Menengah.
 Tetapan disimpan dalam tab "tetapan" Google Sheet (JSON sel A1,
 dicipta automatik). Peringkat sekolah dikesan automatik daripada
 nama sekolah. Code.gs v1.9 mesti deploy New version dahulu.
+
+
+NOTA v1.10
+----------
+Pembetulan paparan sahaja: nota kaedah kiraan dalam Laporan
+Keseluruhan dan Laporan Sekolah, label asas PPM (jadual KPM atau
+nisbah tetap) dan label kapasiti PPM Sekolah Menengah (141+ murid)
+kini mengikut Tetapan Nisbah Master Admin semasa. Code.gs TIDAK
+berubah daripada v1.9 — jika Code.gs v1.9 sudah deploy, TIDAK perlu
+deploy semula; cukup ganti index.html dan sw.js v1.10 dalam repo
+dan buat hard refresh. Jika Code.gs v1.9 belum deploy, tampal
+Code.gs dalam zip ini dan deploy New version dahulu.
+
+
+MURID PAPR DAN TETAPAN KELAS SEKOLAH (v1.11)
+-------------------------------------------
+- Guru tag murid layak menduduki ujian PAPR dengan butang
+  "Tag PAPR" dalam senarai murid, atau medan Layak PAPR semasa
+  edit murid. Kolum PAPR ditambah automatik dalam sheet murid.
+- Jumlah murid PAPR dipaparkan pada dashboard (jumlah keseluruhan
+  dan setiap sekolah), kepala sekolah, Ringkasan Nisbah, Laporan
+  Keseluruhan dan Laporan Sekolah.
+- Butang "Tetapan Kelas Sekolah" dalam halaman sekolah: sekolah
+  tetapkan nama kelas sendiri (satu nama setiap baris), disimpan
+  dalam tab tetapan_kelas. Guru hanya boleh ubah sekolah sendiri,
+  Master Admin semua sekolah. Nama itu jadi pilihan medan Kelas
+  semasa edit murid.
+- Code.gs v1.11 mesti deploy New version dahulu.

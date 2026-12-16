@@ -1,5 +1,5 @@
 /**
- * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.9
+ * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.11
  * Backend Google Apps Script untuk index.html.
  */
 var SPREADSHEET_ID = '1WSp4h3kuT1pRTvPn5dNX5mm4bbuIQqpJsIkcDsACfjw'; // ID Google Sheet data (baris ke-5)
@@ -32,6 +32,7 @@ var SHEET_MURID = 'murid';
 var SHEET_PPM = 'ppm';
 var SHEET_PENGESAHAN = 'pengesahan'; // dicipta automatik oleh app
 var SHEET_TETAPAN = 'tetapan'; // tetapan nisbah Master Admin, dicipta automatik
+var SHEET_TETAPAN_KELAS = 'tetapan_kelas'; // nama kelas setiap sekolah, dicipta automatik
 var TOKEN_JAM = 12; // tempoh sah sesi log masuk (jam)
 
 var IC_ALIASES = ['KPUTAMA', 'NOKP', 'NO_KP', 'NO_IC', 'IC', 'KAD_PENGENALAN', 'NO_KAD_PENGENALAN', 'MYKAD'];
@@ -72,6 +73,7 @@ function doPost(e) {
     else if (action === 'deleteRecord') { lock.waitLock(30000); hasil = deleteRecord_(body); }
     else if (action === 'sahkan') { lock.waitLock(30000); hasil = sahkan_(body); }
     else if (action === 'simpanTetapan') { lock.waitLock(30000); hasil = simpanTetapan_(body); }
+    else if (action === 'simpanTetapanKelas') { lock.waitLock(30000); hasil = simpanTetapanKelas_(body); }
     else hasil = { ok: false, ralat: 'Tindakan tidak dikenali: ' + action };
     return jsonOut_(hasil);
   } catch (err) {
@@ -182,6 +184,7 @@ function getData_(body) {
   }
   hasil.pengesahan = pengesahan;
   hasil.tetapan = bacaTetapan_(ss);
+  hasil.tetapanKelas = bacaTetapanKelas_(ss, user);
   return hasil;
 }
 
@@ -517,4 +520,54 @@ function simpanTetapan_(body) {
   if (!sh) sh = ss.insertSheet(SHEET_TETAPAN);
   sh.getRange('A1').setValue(JSON.stringify(t));
   return { ok: true, mesej: 'Tetapan nisbah berjaya disimpan dalam Google Sheet.' };
+}
+
+
+// ===== TETAPAN KELAS SETIAP SEKOLAH =====
+// Tab "tetapan_kelas": KODSEKOLAH | NAMA_KELAS (JSON senarai nama).
+// Guru hanya boleh ubah tetapan kelas sekolah sendiri; Master semua.
+function ensureTetapanKelasSheet_(ss) {
+  var sh = findSheet_(ss, SHEET_TETAPAN_KELAS);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_TETAPAN_KELAS);
+    sh.getRange(1, 1, 1, 2).setValues([['KODSEKOLAH', 'NAMA_KELAS']]);
+  }
+  return sh;
+}
+function bacaTetapanKelas_(ss, user) {
+  var sh = findSheet_(ss, SHEET_TETAPAN_KELAS);
+  var hasil = {};
+  if (!sh) return hasil;
+  var headers = readHeaders_(sh);
+  readRecords_(sh, headers).forEach(function (r) {
+    var kod = normalizeKod_(r.KODSEKOLAH);
+    if (!kod) return;
+    if (user && user.role === 'guru' && kod !== user.kod) return;
+    try {
+      var senarai = JSON.parse(String(r.NAMA_KELAS || '[]'));
+      if (Array.isArray(senarai)) hasil[kod] = senarai.map(String).filter(Boolean);
+    } catch (e) { hasil[kod] = []; }
+  });
+  return hasil;
+}
+function simpanTetapanKelas_(body) {
+  var user = sahkanToken_(body.token);
+  if (!user) return { ok: false, kodRalat: 'SESI_TAMAT', ralat: 'Sesi log masuk sudah tamat. Sila log masuk semula.' };
+  var kod = user.role === 'guru' ? user.kod : normalizeKod_(body.kod);
+  if (!kod) return { ok: false, ralat: 'Kod Sekolah tidak dinyatakan.' };
+  var namaKelas = Array.isArray(body.namaKelas) ? body.namaKelas : [];
+  var bersih = [];
+  namaKelas.forEach(function (n) {
+    var teks = String(n || '').trim();
+    if (teks && bersih.indexOf(teks) === -1) bersih.push(teks);
+  });
+  var ss = getSpreadsheet_();
+  var sh = ensureTetapanKelasSheet_(ss);
+  var headers = readHeaders_(sh);
+  var rekod = readRecords_(sh, headers);
+  var sediaAda = null;
+  rekod.forEach(function (r) { if (normalizeKod_(r.KODSEKOLAH) === kod) sediaAda = r; });
+  var nilai = { KODSEKOLAH: kod, NAMA_KELAS: JSON.stringify(bersih) };
+  tulisBaris_(sh, headers, sediaAda ? sediaAda._row : sh.getLastRow() + 1, nilai);
+  return { ok: true, mesej: 'Tetapan kelas sekolah ' + kod + ' berjaya disimpan (' + bersih.length + ' nama kelas).' };
 }
