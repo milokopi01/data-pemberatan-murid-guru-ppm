@@ -1,4 +1,4 @@
-SISTEM PENGURUSAN DATA PPKI v1.20 — PANDUAN PASANG
+SISTEM PENGURUSAN DATA PPKI v1.25 — PANDUAN PASANG
 ==================================================
 
 FAIL DALAM ZIP INI
@@ -266,9 +266,9 @@ report siap ditaip, kemudian tekan butang hantar dalam WhatsApp.
 TAG PROGRAM PENDIDIKAN KHAS + BAHAGIAN SEKOLAH (v1.16)
 -----------------------------------------------------
 Dashboard diasingkan: Sekolah Rendah, Sekolah Menengah, dan di
-bawah sekali Sekolah Buka Program Pendidikan Khas (PPKI).
-Master Admin tekan "Tag Buka Program PPKI" pada sekolah yang
-membuka program; sekolah itu turun ke bahagian bawah sekali.
+bawah sekali Sekolah Bukan Program Pendidikan Khas.
+Master Admin tekan "Tag Bukan Program PPKI" pada sekolah yang
+bukan Program Pendidikan Khas; sekolah itu turun ke bahagian bawah sekali.
 Tag disimpan dalam tab tetapan Google Sheet. Tekan "Buang Tag
 Program" untuk kembalikan sekolah ke bahagian Rendah/Menengah.
 Code.gs v1.16 perlu deploy New version.
@@ -284,3 +284,16 @@ pautan WhatsApp setiap guru dikemas kini serta-merta.
 Tekan butang WhatsApp pada setiap guru untuk hantar (WhatsApp
 dibuka dengan mesej siap ditaip, tekan hantar dalam WhatsApp).
 Guru tanpa nombor telefon disenaraikan sebagai amaran.
+
+TAG BUKAN PROGRAM PENDIDIKAN KHAS KEKAL (v1.24)
+----------------------------------------------
+- Sekolah yang ditag Bukan Program PPKI kekal bertag walaupun
+  Master Admin menyimpan Tetapan Nisbah (sebelum ini tag boleh
+  hilang bila Tetapan Nisbah disimpan). Code.gs v1.24 mesti
+  deploy New version dahulu; index.html dan sw.js v1.24 ganti
+  dalam repo dan hard refresh.
+- Laporan Keseluruhan kini senaraikan sekolah Bukan Program
+  Pendidikan Khas di bawah sekali dengan labelnya, dan nota
+  laporan nyatakan bilangan sekolah Program PPKI dan bukan
+  program. Kad Sekolah di dashboard dan bar Ringkasan Status
+  turut tunjuk bilangan bukan program.

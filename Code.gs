@@ -515,14 +515,23 @@ function simpanTetapan_(body) {
     t[peringkat[i]] = p;
   }
   t.asasGuru = t.asasGuru === 'norma' ? 'norma' : 'ideal';
+  var ss = getSpreadsheet_();
   var programBersih = {};
-  if (t.program && typeof t.program === 'object') {
-    Object.keys(t.program).forEach(function (kod) {
-      if (t.program[kod] === true) programBersih[String(kod).trim().toUpperCase()] = true;
+  // Jika medan program tidak dihantar (contoh: simpan Tetapan Nisbah dari
+  // versi app lama), kekalkan tag Bukan Program PPKI sedia ada supaya
+  // tag sekolah tidak hilang. Jika program dihantar (termasuk {} bila
+  // tag terakhir dibuang), nilai yang dihantar itu yang dipakai.
+  var programSumber = t.program;
+  if (!Object.prototype.hasOwnProperty.call(t, 'program')) {
+    var tetapanSediaAda = bacaTetapan_(ss);
+    programSumber = tetapanSediaAda && tetapanSediaAda.program;
+  }
+  if (programSumber && typeof programSumber === 'object') {
+    Object.keys(programSumber).forEach(function (kod) {
+      if (programSumber[kod] === true) programBersih[String(kod).trim().toUpperCase()] = true;
     });
   }
   t.program = programBersih;
-  var ss = getSpreadsheet_();
   var sh = findSheet_(ss, SHEET_TETAPAN);
   if (!sh) sh = ss.insertSheet(SHEET_TETAPAN);
   sh.getRange('A1').setValue(JSON.stringify(t));
