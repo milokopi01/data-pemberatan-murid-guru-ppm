@@ -1,5 +1,5 @@
 /**
- * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.2
+ * SISTEM PENGURUSAN DATA PPKI — Code.gs v1.9
  * Backend Google Apps Script untuk index.html.
  */
 var SPREADSHEET_ID = '1WSp4h3kuT1pRTvPn5dNX5mm4bbuIQqpJsIkcDsACfjw'; // ID Google Sheet data (baris ke-5)
@@ -31,6 +31,7 @@ var SHEET_GURU = 'guru';
 var SHEET_MURID = 'murid';
 var SHEET_PPM = 'ppm';
 var SHEET_PENGESAHAN = 'pengesahan'; // dicipta automatik oleh app
+var SHEET_TETAPAN = 'tetapan'; // tetapan nisbah Master Admin, dicipta automatik
 var TOKEN_JAM = 12; // tempoh sah sesi log masuk (jam)
 
 var IC_ALIASES = ['KPUTAMA', 'NOKP', 'NO_KP', 'NO_IC', 'IC', 'KAD_PENGENALAN', 'NO_KAD_PENGENALAN', 'MYKAD'];
@@ -70,6 +71,7 @@ function doPost(e) {
     else if (action === 'saveRecord') { lock.waitLock(30000); hasil = saveRecord_(body); }
     else if (action === 'deleteRecord') { lock.waitLock(30000); hasil = deleteRecord_(body); }
     else if (action === 'sahkan') { lock.waitLock(30000); hasil = sahkan_(body); }
+    else if (action === 'simpanTetapan') { lock.waitLock(30000); hasil = simpanTetapan_(body); }
     else hasil = { ok: false, ralat: 'Tindakan tidak dikenali: ' + action };
     return jsonOut_(hasil);
   } catch (err) {
@@ -179,6 +181,7 @@ function getData_(body) {
     pengesahan = pengesahan.filter(function (r) { return normalizeKod_(r['KODSEKOLAH']) === user.kod; });
   }
   hasil.pengesahan = pengesahan;
+  hasil.tetapan = bacaTetapan_(ss);
   return hasil;
 }
 
@@ -193,6 +196,14 @@ function saveRecord_(body) {
   var sh = findSheet_(ss, peta[kunci]);
   if (!sh) return { ok: false, ralat: 'Sheet "' + peta[kunci] + '" tidak dijumpai.' };
   var headers = readHeaders_(sh);
+  // Kolum baharu yang dihantar app (cth KELAS untuk murid) ditambah automatik
+  // di hujung sheet jika belum wujud.
+  Object.keys(rekod).forEach(function (k) {
+    if (k.charAt(0) !== '_' && headers.indexOf(k) === -1) {
+      sh.getRange(1, headers.length + 1).setValue(k);
+      headers.push(k);
+    }
+  });
   var kodCol = findColumn_(headers, KOD_ALIASES);
   var namaCol = findColumn_(headers, NAMA_ALIASES);
   if (!kodCol) return { ok: false, ralat: 'Kolum KODSEKOLAH tidak dijumpai dalam sheet "' + peta[kunci] + '".' };
@@ -256,6 +267,10 @@ function sahkan_(body) {
   if (!kod) return { ok: false, ralat: 'Kod Sekolah tidak dinyatakan.' };
   if (!nama || !jawatan) return { ok: false, ralat: 'Sila taip Nama dan Jawatan pengesah.' };
   var ss = getSpreadsheet_();
+  var belumKelas = kiraMuridBelumKelas_(ss, kod);
+  if (belumKelas > 0) {
+    return { ok: false, ralat: belumKelas + ' murid belum ada nama kelas. Guru perlu isi kelas setiap murid dahulu sebelum sahkan data.' };
+  }
   var kiraan = kiraSekolah_(ss, kod);
   var sekarang = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'dd/MM/yyyy HH:mm:ss');
   upsertPengesahan_(ss, {
@@ -272,6 +287,19 @@ function sahkan_(body) {
     TARIKH_KEMASKINI: sekarang
   });
   return { ok: true, mesej: 'Data sekolah ' + kod + ' berjaya disahkan oleh ' + nama + '.' };
+}
+
+function kiraMuridBelumKelas_(ss, kod) {
+  var sh = findSheet_(ss, SHEET_MURID);
+  if (!sh) return 0;
+  var headers = readHeaders_(sh);
+  var kodCol = findColumn_(headers, KOD_ALIASES);
+  if (!kodCol) return 0;
+  var belum = 0;
+  readRecords_(sh, headers).forEach(function (r) {
+    if (normalizeKod_(r[kodCol]) === kod && !String(r.KELAS || '').trim()) belum++;
+  });
+  return belum;
 }
 
 function tandaPerluSah_(ss, kod, user) {
@@ -450,4 +478,43 @@ function normalizeKod_(v) { return String(v || '').trim().toUpperCase().replace(
 function digitsOnly_(v) { return String(v || '').replace(/\D/g, ''); }
 function jsonOut_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+
+
+// ===== TETAPAN NISBAH (Master Admin sahaja boleh ubah) =====
+// Disimpan dalam tab "tetapan" sebagai JSON dalam sel A1.
+function bacaTetapan_(ss) {
+  var sh = findSheet_(ss, SHEET_TETAPAN);
+  if (!sh) return null;
+  var teks = String(sh.getRange('A1').getValue() || '').trim();
+  if (!teks) return null;
+  try { return JSON.parse(teks); } catch (e) { return null; }
+}
+function simpanTetapan_(body) {
+  var user = sahkanToken_(body.token);
+  if (!user) return { ok: false, kodRalat: 'SESI_TAMAT', ralat: 'Sesi log masuk sudah tamat. Sila log masuk semula.' };
+  if (user.role !== 'master') return { ok: false, ralat: 'Hanya Master Admin boleh ubah tetapan nisbah.' };
+  var t = body.tetapan || {};
+  var peringkat = ['RENDAH', 'MENENGAH'];
+  var medanNombor = ['muridPerKelas', 'muridPerGuru', 'guruPerKelas', 'pkpkKelas', 'muridPerPpm'];
+  for (var i = 0; i < peringkat.length; i++) {
+    var p = t[peringkat[i]] || {};
+    for (var j = 0; j < medanNombor.length; j++) {
+      var nilai = Number(p[medanNombor[j]]);
+      if (!isFinite(nilai) || nilai <= 0) {
+        return { ok: false, ralat: 'Nilai tetapan ' + peringkat[i] + ' (' + medanNombor[j] + ') mesti nombor lebih daripada 0.' };
+      }
+      p[medanNombor[j]] = nilai;
+    }
+    p.modPpm = p.modPpm === 'nisbah' ? 'nisbah' : 'jadual';
+    t[peringkat[i]] = p;
+  }
+  t.asasGuru = t.asasGuru === 'norma' ? 'norma' : 'ideal';
+  var ss = getSpreadsheet_();
+  var sh = findSheet_(ss, SHEET_TETAPAN);
+  if (!sh) sh = ss.insertSheet(SHEET_TETAPAN);
+  sh.getRange('A1').setValue(JSON.stringify(t));
+  return { ok: true, mesej: 'Tetapan nisbah berjaya disimpan dalam Google Sheet.' };
 }

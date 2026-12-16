@@ -1,4 +1,4 @@
-SISTEM PENGURUSAN DATA PPKI v1.2 — PANDUAN PASANG
+SISTEM PENGURUSAN DATA PPKI v1.9 — PANDUAN PASANG
 ==================================================
 
 FAIL DALAM ZIP INI
@@ -184,3 +184,39 @@ SEMAKAN SELEPAS PASANG (UJI DI TELEFON & KOMPUTER)
 7. Cetak Laporan Keseluruhan dan Laporan satu sekolah (Save as PDF).
 8. Di telefon: buka app dalam Chrome > menu > "Add to Home screen"
    untuk pasang sebagai PWA.
+
+UMUR MURID DAN KELAS (v1.5)
+--------------------------
+- Umur setiap murid dipaparkan automatik pada tarikh semasa, dikira
+  dari 6 digit pertama No. KP (tarikh lahir). Tiada medan umur perlu
+  diisi. Jika No. KP tidak lengkap/rosak, app papar umur tidak dapat
+  dikira.
+- Bilangan kelas sepatutnya dibuka dikira ikut asas KPM 6.5 murid =
+  1 kelas (1-6 murid: 1 kelas, 7-13: 2, 14-20: 3, 21-27: 4,
+  28-34: 5, dan seterusnya). Nama kelas cadangan: PPKI 1, PPKI 2...
+  beserta agihan murid sekata, dipaparkan dalam ringkasan sekolah.
+- Nama kelas sebenar setiap murid diisi pada medan Kelas semasa
+  edit/tambah murid. Kolum KELAS akan ditambah automatik di hujung
+  sheet murid pada simpanan pertama (Code.gs v1.5 mesti deploy
+  New version dahulu). Guru/Master Admin boleh taip nama kelas
+  sebenar sekolah, contoh PPKI 1 atau nama kelas yang digunakan.
+
+KELAS MURID DAN PENGESAHAN (v1.7)
+--------------------------------
+Nama kelas setiap murid diisi oleh guru sekolah berkenaan sendiri
+(edit murid, isi medan Kelas, contoh PPKI 1). App TIDAK tag kelas
+secara automatik. Data sekolah TIDAK boleh disahkan selagi ada
+murid belum ada nama kelas — app akan senaraikan murid yang belum
+berkelas dan sekat pengesahan sehingga semuanya lengkap.
+Code.gs v1.7 mesti deploy New version dahulu.
+
+
+TETAPAN NISBAH MASTER ADMIN (v1.9)
+----------------------------------
+Butang "Tetapan Nisbah" di dashboard Master Admin. Master Admin
+sahaja boleh ubah: nisbah murid:kelas, murid:guru, murid:PPM
+(jadual KPM atau nisbah tetap), norma guru/kelas, ambang PKPK dan
+asas kiraan guru — berasingan untuk Sekolah Rendah dan Menengah.
+Tetapan disimpan dalam tab "tetapan" Google Sheet (JSON sel A1,
+dicipta automatik). Peringkat sekolah dikesan automatik daripada
+nama sekolah. Code.gs v1.9 mesti deploy New version dahulu.

@@ -2,8 +2,8 @@
 <html lang="ms">
 <head>
 <script>
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwO8speKRZ2vg_xVFsS8GzwY99e2iahi0MNt_-WQpruOQIsEa2SgAMFT90ALzo_MAXPZA/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
-const APP_VERSION = "1.2";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRn5pMhQkEzej3E8mqdU0GUKwnTwCCJx3zzahgwCKZs0teB9kn-2RWWhm8UA-vqs_KdQ/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
+const APP_VERSION = "1.9";
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -111,14 +111,21 @@ label.lbl{display:block;font-weight:700;font-size:.86rem;color:var(--navy);margi
 .asas-toggle{display:inline-flex;background:var(--kelabu-bg);border:1px solid var(--garis);border-radius:12px;padding:4px;box-shadow:inset 0 2px 6px rgba(11,42,91,.08)}
 .asas-toggle button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-weight:800;color:var(--muted);cursor:pointer;font-size:.87rem}
 .asas-toggle button.aktif{background:linear-gradient(180deg,#fff,#eef3fa);color:var(--navy);box-shadow:0 3px 8px rgba(11,42,91,.14)}
-.jadual-balut{overflow-x:auto;border:1px solid var(--garis);border-radius:14px;box-shadow:inset 0 2px 6px rgba(11,42,91,.05);background:#fff}
-table.jadual{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:.92rem}
-table.jadual th{background:linear-gradient(180deg,#123a7a,#0b2a5b);color:#fff;text-align:left;padding:11px 12px;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;white-space:nowrap}
-table.jadual td{padding:11px 12px;border-top:1px solid #e7edf5;vertical-align:top}
+.jadual-balut{overflow:visible;border:1px solid var(--garis);border-radius:14px;box-shadow:inset 0 2px 6px rgba(11,42,91,.05);background:#fff}
+table.jadual{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.92rem}
+table.jadual th{background:linear-gradient(180deg,#123a7a,#0b2a5b);color:#fff;text-align:left;padding:11px 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;white-space:normal;word-break:break-word}
+table.jadual td{padding:11px 10px;border-top:1px solid #e7edf5;vertical-align:top;word-break:break-word}
+table.jadual .lencana{white-space:normal;text-align:center;line-height:1.3}
+table.jadual col.k-sekolah{width:27%} table.jadual col.k-murid{width:13%} table.jadual col.k-guru{width:20%}
+table.jadual col.k-ppm{width:20%} table.jadual col.k-sah{width:13%} table.jadual col.k-buka{width:7%}
+.sel-angka{font-size:1.05rem;font-weight:900;color:var(--navy)}
+.sel-sub{font-size:.82rem;color:var(--muted);line-height:1.45;margin-top:2px}
 table.jadual tbody tr:nth-child(even){background:#f7faff}
 table.jadual tbody tr:hover{background:#eef4fd}
 table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center}
 .nama-sekolah{font-weight:800;color:var(--navy);line-height:1.35}
+.pautan-sekolah{background:none;border:0;padding:0;margin:0;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--emas);text-decoration-thickness:2px;text-underline-offset:3px}
+.pautan-sekolah:hover{color:var(--biru)}
 .kod-sekolah{font-size:.82rem;color:var(--muted);font-weight:700}
 .bar-status{display:grid;gap:9px;margin-top:6px}
 .bar-baris{display:grid;grid-template-columns:190px 1fr 44px;gap:10px;align-items:center;font-size:.9rem}
@@ -138,6 +145,17 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
 .nisbah-kad h3{font-size:1rem;margin-bottom:10px}
 .nisbah-besar{font-size:1.7rem;font-weight:900;color:var(--navy);line-height:1.1}
 .nisbah-kad p{margin:7px 0 0;color:var(--muted);font-size:.89rem;line-height:1.55}
+.baris-info{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px dashed #e2eaf4;font-size:.9rem}
+.baris-info:last-of-type{border-bottom:0}
+.baris-info .label{color:var(--muted);flex:0 0 46%}
+.baris-info .nilai{font-weight:800;color:var(--navy);text-align:right;line-height:1.45}
+.baris-info .nilai .kecil{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.nisbah-sub{color:var(--muted);font-size:.85rem;margin-top:3px}
+.kad-status{margin-top:12px}
+.kaedah-jadual{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.kaedah-jadual .baris-info .label{flex:0 0 38%;font-weight:800;color:var(--navy)}
+.kaedah-jadual .baris-info .nilai{font-weight:600;color:var(--teks)}
+@media (max-width:820px){.kaedah-jadual{grid-template-columns:1fr}}
 .tab-rekod{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 .tab-rekod button{border:1px solid var(--garis);background:linear-gradient(180deg,#fff,#eef3fa);padding:11px 17px;border-radius:13px 13px 0 0;font-weight:800;color:var(--muted);cursor:pointer;box-shadow:inset 0 1px 0 #fff}
 .tab-rekod button.aktif{background:#fff;color:var(--navy);border-bottom-color:#fff;box-shadow:0 -6px 14px rgba(11,42,91,.08)}
@@ -197,6 +215,14 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
   @page{margin:12mm}
 }
 @media (max-width:720px){
+  table.jadual,table.jadual tbody,table.jadual tr,table.jadual td{display:block;width:100%}
+  table.jadual thead{display:none}
+  table.jadual tbody tr{border-top:1px solid #e7edf5;padding:8px 4px}
+  table.jadual td{border-top:0;padding:5px 12px;display:flex;gap:12px;align-items:flex-start}
+  table.jadual td:before{content:attr(data-label);flex:0 0 104px;font-weight:800;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.4px;padding-top:3px}
+  table.jadual td.sel-sekolah:before{display:none}
+  table.jadual td.sel-sekolah{display:block;padding-top:9px}
+  table.jadual td .btn{width:100%}
   .wrap{padding:12px 10px 44px}
   .panel{padding:16px 14px}
   .grid-borang{grid-template-columns:1fr}
@@ -229,7 +255,8 @@ const state = {
   tabLogin: "guru",           // guru | master
   kodTerpilih: "", tabRekod: "ringkasan",
   cari: "", tapisStatus: "semua", tapisPeringkat: "semua", susun: "kod",
-  cariRekod: "", asasGuru: "ideal", // ideal (1:6.5) | norma (1.5 x kelas + PKPK)
+  cariRekod: "",
+  tetapan: null, // tetapan nisbah dari Google Sheet (Master Admin sahaja boleh ubah)
   memuat: false
 };
 const $ = (s, el) => (el || document).querySelector(s);
@@ -259,24 +286,38 @@ function toast(mesej, ralat) {
                       81–100:6, 101–120:7, 121–140:8, 141+:9
    - Sasaran nisbah ideal KPM: 1 guru : 6.5 murid MBPK.
    ==================================================== */
+const TETAPAN_LALAI = {
+  asasGuru: "ideal", // ideal | norma
+  RENDAH:   { muridPerKelas: 6.5, muridPerGuru: 6.5, guruPerKelas: 1.5, pkpkKelas: 4, modPpm: "jadual", muridPerPpm: 10 },
+  MENENGAH: { muridPerKelas: 6.5, muridPerGuru: 6.5, guruPerKelas: 1.5, pkpkKelas: 5, modPpm: "jadual", muridPerPpm: 15 }
+};
+function tetapan() {
+  const t = state.tetapan || {};
+  const gabung = p => ({ ...TETAPAN_LALAI[p], ...(t[p] || {}) });
+  return { asasGuru: t.asasGuru === "norma" ? "norma" : "ideal", RENDAH: gabung("RENDAH"), MENENGAH: gabung("MENENGAH") };
+}
 function peringkatSekolah(kod, nama) {
   const n = String(nama || "").toUpperCase();
-  if (/MENENGAH|KOLEJ|MAKTAB|\bSMA\b|TINGKATAN ENAM|VOKASIONAL/.test(n)) return "MENENGAH";
-  if (/KEBANGSAAN|JENIS KEBANGSAAN|RENDAH/.test(n)) return "RENDAH";
+  if (/MENENGAH|KOLEJ|MAKTAB|VOKASIONAL|TINGKATAN ENAM|\bSMK\b|\bSMA\b|\bSM\b|\bSBP\b|\bMRSM\b/.test(n)) return "MENENGAH";
+  if (/RENDAH|KEBANGSAAN|\bSK\b|\bSJK\b|\bSJKT\b|\bSJKC\b/.test(n)) return "RENDAH";
   const k = kodNorm(kod);
   if (/^[A-Z]E/.test(k) || /^[A-Z]F/.test(k) || /^[A-Z]H/.test(k)) return "MENENGAH";
   return "RENDAH";
 }
-function bilanganKelas(murid) {
+function bilanganKelas(murid, peringkat) {
   if (!murid || murid <= 0) return 0;
-  return Math.ceil((murid + 0.5) / 7); // 1–6:1, 7–13:2, 14–20:3, 21–27:4 ...
+  const r = tetapan()[peringkat || "RENDAH"].muridPerKelas;
+  return Math.ceil((murid + 0.5) / (r + 0.5)); // lalai 6.5: 1–6:1, 7–13:2, 14–20:3, 21–27:4 ...
 }
-function guruPerluIdeal(murid) { return murid > 0 ? Math.ceil(murid / 6.5) : 0; }
+function guruPerluIdeal(murid, peringkat) {
+  return murid > 0 ? Math.ceil(murid / tetapan()[peringkat || "RENDAH"].muridPerGuru) : 0;
+}
 function guruPerluNorma(murid, peringkat) {
-  const kelas = bilanganKelas(murid);
+  const t = tetapan()[peringkat || "RENDAH"];
+  const kelas = bilanganKelas(murid, peringkat);
   if (!kelas) return { kelas: 0, norma: 0, pkpk: 0, orang: 0 };
-  const norma = 1.5 * kelas;
-  const pkpk = (peringkat === "RENDAH" && kelas >= 4) || (peringkat === "MENENGAH" && kelas >= 5) ? 1 : 0;
+  const norma = t.guruPerKelas * kelas;
+  const pkpk = kelas >= t.pkpkKelas ? 1 : 0;
   return { kelas, norma, pkpk, orang: Math.ceil(norma) + pkpk };
 }
 const HAD_PPM = {
@@ -285,12 +326,16 @@ const HAD_PPM = {
 };
 function ppmPerlu(murid, peringkat) {
   if (!murid || murid <= 0) return 0;
+  const t = tetapan()[peringkat || "RENDAH"];
+  if (t.modPpm === "nisbah") return Math.ceil(murid / t.muridPerPpm);
   const had = HAD_PPM[peringkat] || HAD_PPM.RENDAH;
   for (let i = 0; i < had.length; i++) if (murid <= had[i]) return i + 1;
   return 9;
 }
 function kapasitiPpm(ppm, peringkat) {
   if (!ppm || ppm <= 0) return 0;
+  const t = tetapan()[peringkat || "RENDAH"];
+  if (t.modPpm === "nisbah") return Math.floor(ppm * t.muridPerPpm);
   if (ppm >= 9) return Infinity;
   return (HAD_PPM[peringkat] || HAD_PPM.RENDAH)[ppm - 1];
 }
@@ -304,9 +349,9 @@ function statusBeza(ada, perlu, label) {
 function kiraSekolah(s) {
   const peringkat = peringkatSekolah(s.kod, s.nama);
   const norma = guruPerluNorma(s.murid, peringkat);
-  const guruPerlu = state.asasGuru === "norma" ? norma.orang : guruPerluIdeal(s.murid);
+  const guruPerlu = tetapan().asasGuru === "norma" ? norma.orang : guruPerluIdeal(s.murid, peringkat);
   const ppmP = ppmPerlu(s.murid, peringkat);
-  const kapGuru = Math.floor(s.guru * 6.5);
+  const kapGuru = Math.floor(s.guru * tetapan()[peringkat].muridPerGuru);
   const kapPpm = kapasitiPpm(s.ppm, peringkat);
   return {
     ...s, peringkat, kelas: norma.kelas, norma, guruPerlu, ppmPerlu: ppmP,
@@ -317,7 +362,7 @@ function kiraSekolah(s) {
     kapasitiGuru: kapGuru, kapasitiPpm: kapPpm,
     muridMelebihiGuru: s.murid > kapGuru,
     muridMelebihiPpm: s.murid > kapPpm,
-    muridKurangKapasiti: s.murid > 0 && s.guru > 0 && s.murid <= Math.floor((s.guru - 1) * 6.5)
+    muridKurangKapasiti: s.murid > 0 && s.guru > 0 && s.murid <= Math.floor((s.guru - 1) * tetapan()[peringkat].muridPerGuru)
   };
 }
 
@@ -352,7 +397,9 @@ async function api(action, payload) {
 async function muatData() {
   const data = await api("getData", {});
   state.headers = data.headers || { guru: [], murid: [], ppm: [] };
+  if (state.headers.murid && !state.headers.murid.includes("KELAS")) state.headers.murid.push("KELAS");
   state.records = data.records || { guru: [], murid: [], ppm: [] };
+  state.tetapan = data.tetapan || null;
   state.pengesahan = data.pengesahan || [];
   state.amaran = data.amaran || [];
   if (data.user) state.user = data.user;
@@ -404,7 +451,7 @@ let demoDB = null;
 function binaDemoDB() {
   const headers = {
     guru: ["BIL", "NAMA_SEKOLAH", "KPUTAMA", "KODSEKOLAH", "NAMA", "JANTINA", "TELEFON", "JAWATAN", "OPSYEN_DOMINAN"],
-    murid: ["BIL", "NAMA_SEKOLAH", "KODSEKOLAH", "NAMA", "NOKP", "JANTINA", "NO_OKU"],
+    murid: ["BIL", "NAMA_SEKOLAH", "KODSEKOLAH", "NAMA", "NOKP", "JANTINA", "NO_OKU", "KELAS"],
     ppm: ["BIL", "NAMA_SEKOLAH", "KODSEKOLAH", "NAMA", "JANTINA", "JAWATAN", "TARAF_JAWATAN", "TELEFON"]
   };
   const sekolah = [
@@ -415,7 +462,7 @@ function binaDemoDB() {
   ];
   const records = { guru: [], murid: [], ppm: [] };
   sekolah.forEach(s => {
-    for (let i = 1; i <= s.murid; i++) records.murid.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "MURID CONTOH " + s.kod + "-" + i, NOKP: "150101020" + String(100 + i), JANTINA: i % 3 ? "L" : "P", NO_OKU: "LD020000000" + String(100 + i) });
+    for (let i = 1; i <= s.murid; i++) records.murid.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "MURID CONTOH " + s.kod + "-" + i, NOKP: "150101020" + String(100 + i), JANTINA: i % 3 ? "L" : "P", NO_OKU: "LD020000000" + String(100 + i), KELAS: "PPKI " + (1 + Math.floor((i - 1) / 7)) });
     for (let i = 1; i <= s.guru; i++) records.guru.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "GURU CONTOH " + s.kod + "-" + i, KPUTAMA: i === 1 ? "800101025555" : "8502020266" + String(10 + i), JANTINA: i % 2 ? "P" : "L", JAWATAN: i === 1 ? "PENOLONG KANAN PENDIDIKAN KHAS" : "GURU PEND KHAS INTEGRASI (PEMBELAJARAN)", OPSYEN_DOMINAN: "GURU PENDIDIKAN KHAS (KELAS INTEGRASI)", TELEFON: "01234567" + String(10 + i) });
     for (let i = 1; i <= s.ppm; i++) records.ppm.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "PPM CONTOH " + s.kod + "-" + i, JANTINA: "P", JAWATAN: "PEMBANTU PENGURUSAN MURID (INTEGRASI)", TARAF_JAWATAN: "TETAP DAN BERPENCEN", TELEFON: "01345678" + String(10 + i) });
   });
@@ -452,7 +499,12 @@ async function demoApi(action, p) {
   if (action === "getData") {
     const tapis = j => user.role === "guru" ? demoDB.records[j].filter(r => r.KODSEKOLAH === user.kod) : demoDB.records[j];
     return { ok: true, user, headers: demoDB.headers, records: { guru: tapis("guru"), murid: tapis("murid"), ppm: tapis("ppm") },
-      pengesahan: user.role === "guru" ? demoDB.pengesahan.filter(x => x.KODSEKOLAH === user.kod) : demoDB.pengesahan, amaran: [] };
+      pengesahan: user.role === "guru" ? demoDB.pengesahan.filter(x => x.KODSEKOLAH === user.kod) : demoDB.pengesahan, tetapan: demoDB.tetapan || null, amaran: [] };
+  }
+  if (action === "simpanTetapan") {
+    if (user.role !== "master") gagal("Hanya Master Admin boleh ubah tetapan nisbah.");
+    demoDB.tetapan = p.tetapan;
+    return { ok: true, mesej: "Tetapan nisbah berjaya disimpan (Demo)." };
   }
   if (action === "saveRecord") {
     const senarai = demoDB.records[p.sheet];
@@ -642,7 +694,7 @@ function renderDashboard() {
 
     <section class="kad panel">
       <h2>Ringkasan Status Semua Sekolah</h2>
-      <p class="huraian">Asas kiraan guru semasa: <b>${state.asasGuru === "ideal" ? "Nisbah ideal KPM 1 guru : 6.5 murid" : "Norma perjawatan 1.5 × bilangan kelas + PKPK"}</b>. PPM ikut jadual kelayakan KPM mengikut peringkat sekolah.</p>
+      <p class="huraian">Asas kiraan guru semasa: <b>${tetapan().asasGuru === "ideal" ? "Nisbah murid : guru" : "Norma guru bagi 1 kelas + PKPK"}</b> — nilai nisbah Rendah dan Menengah ditetapkan oleh Master Admin dalam Tetapan Nisbah.</p>
       <div class="bar-status">
         ${bar("Kurang guru", kira(s => s.statusGuru.kod === "kurang"), "merah")}
         ${bar("Guru cukup", kira(s => s.statusGuru.kod === "cukup"), "hijau")}
@@ -677,39 +729,28 @@ function renderDashboard() {
           </select></div>
       </div>
       <div class="barisan-alat" style="align-items:center">
-        <div>
-          <div class="lbl">Asas kiraan keperluan guru</div>
-          <div class="asas-toggle">
-            <button type="button" data-action="asas-guru" data-asas="ideal" class="${state.asasGuru === "ideal" ? "aktif" : ""}">Nisbah Ideal 1:6.5</button>
-            <button type="button" data-action="asas-guru" data-asas="norma" class="${state.asasGuru === "norma" ? "aktif" : ""}">Norma 1.5×Kelas+PKPK</button>
-          </div>
-        </div>
         <div class="ruang" style="flex:1"></div>
         <button class="btn" type="button" data-action="cetak-keseluruhan">🖨️ Cetak Laporan Keseluruhan</button>
+        <button class="btn" type="button" data-action="tetapan-nisbah">⚙️ Tetapan Nisbah</button>
         <button class="btn btn-utama" type="button" data-action="tambah-sekolah">＋ Tambah Rekod Sekolah Baharu</button>
       </div>
       <p class="bantuan">Menunjukkan <b>${senarai.length}</b> daripada ${semua.length} sekolah.</p>
       ${senarai.length ? `
       <div class="jadual-balut"><table class="jadual">
+        <colgroup><col class="k-sekolah"><col class="k-murid"><col class="k-guru"><col class="k-ppm"><col class="k-sah"><col class="k-buka"></colgroup>
         <thead><tr>
-          <th>Sekolah</th><th class="tengah">Murid</th><th class="tengah">Kelas<br>Anggaran</th>
-          <th class="tengah">Guru<br>Ada / Perlu</th><th class="tengah">Nisbah<br>Guru:Murid</th><th>Status Guru</th>
-          <th class="tengah">PPM<br>Ada / Perlu</th><th class="tengah">Nisbah<br>PPM:Murid</th><th>Status PPM</th>
-          <th>Pengesahan</th><th></th>
+          <th>Sekolah</th><th class="tengah">Murid &amp; Kelas</th>
+          <th class="tengah">Guru Ada / Perlu</th><th class="tengah">PPM Ada / Perlu</th>
+          <th class="tengah">Pengesahan</th><th></th>
         </tr></thead>
         <tbody>${senarai.map(s => { const sah = statusSah(s); return `
           <tr>
-            <td><div class="nama-sekolah">${esc(s.nama)}</div><div class="kod-sekolah">${esc(s.kod)} · ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"}</div></td>
-            <td class="tengah"><b>${s.murid}</b>${s.muridMelebihiGuru || s.muridMelebihiPpm ? '<br><span class="lencana l-merah">Melebihi kapasiti</span>' : ""}</td>
-            <td class="tengah">${s.kelas}</td>
-            <td class="tengah"><b>${s.guru}</b> / ${s.guruPerlu}</td>
-            <td class="tengah">${s.nisbahGuru === null ? "—" : "1 : " + s.nisbahGuru.toFixed(1)}</td>
-            <td><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></td>
-            <td class="tengah"><b>${s.ppm}</b> / ${s.ppmPerlu}</td>
-            <td class="tengah">${s.nisbahPpm === null ? "—" : "1 : " + s.nisbahPpm.toFixed(1)}</td>
-            <td><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></td>
-            <td><span class="lencana ${sah.kelas}">${sah.teks}</span>${s.pengesahan && s.pengesahan.NAMA_PENGESAH ? `<div class="kod-sekolah" style="margin-top:4px">${esc(s.pengesahan.NAMA_PENGESAH)}<br>${esc(s.pengesahan.TARIKH_SAH || "")}</div>` : ""}</td>
-            <td><button class="btn btn-kecil btn-utama" type="button" data-action="buka-sekolah" data-kod="${esc(s.kod)}">Buka</button></td>
+            <td class="sel-sekolah" data-label="Sekolah"><button type="button" class="nama-sekolah pautan-sekolah" data-action="buka-sekolah" data-kod="${esc(s.kod)}" title="Buka dan kemaskini data sekolah ini">${esc(s.nama)}</button><div class="kod-sekolah">${esc(s.kod)} · ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"}</div></td>
+            <td class="tengah" data-label="Murid & Kelas"><div class="sel-angka">${s.murid} murid</div><div class="sel-sub">${s.kelas} kelas sepatutnya dibuka</div>${s.muridMelebihiGuru || s.muridMelebihiPpm ? '<div style="margin-top:5px"><span class="lencana l-merah">Melebihi kapasiti</span></div>' : ""}</td>
+            <td class="tengah" data-label="Guru"><div class="sel-angka">${s.guru} / ${s.guruPerlu}</div><div class="sel-sub">Nisbah ${s.nisbahGuru === null ? "—" : "1 : " + s.nisbahGuru.toFixed(1)}</div><div style="margin-top:5px"><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></div></td>
+            <td class="tengah" data-label="PPM"><div class="sel-angka">${s.ppm} / ${s.ppmPerlu}</div><div class="sel-sub">Nisbah ${s.nisbahPpm === null ? "—" : "1 : " + s.nisbahPpm.toFixed(1)}</div><div style="margin-top:5px"><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></div></td>
+            <td class="tengah" data-label="Pengesahan"><span class="lencana ${sah.kelas}">${sah.teks}</span>${s.pengesahan && s.pengesahan.NAMA_PENGESAH ? `<div class="sel-sub" style="margin-top:5px">${esc(s.pengesahan.NAMA_PENGESAH)}<br>${esc(s.pengesahan.TARIKH_SAH || "")}</div>` : ""}</td>
+            <td data-label=""><button class="btn btn-kecil btn-utama" type="button" data-action="buka-sekolah" data-kod="${esc(s.kod)}">Buka</button></td>
           </tr>`; }).join("")}
         </tbody></table></div>` : `<div class="kosong"><span class="ikon">🔍</span>Tiada sekolah sepadan dengan carian / tapisan ini.</div>`}
     </section>
@@ -722,18 +763,29 @@ function renderDashboard() {
   $("#susunSekolah").addEventListener("change", e => { state.susun = e.target.value; renderDashboard(); });
 }
 function kaedahHtml() {
+  const t = tetapan();
+  const ppmTeks = p => t[p].modPpm === "nisbah"
+    ? "Nisbah tetap 1 PPM : " + t[p].muridPerPpm + " murid"
+    : (p === "RENDAH"
+      ? "Jadual KPM — 1–10 murid: 1 · 11–20: 2 · 21–30: 3 · 31–45: 4<br>46–60: 5 · 61–75: 6 · 76–90: 7 · 91–105: 8 · 106+: 9"
+      : "Jadual KPM — 1–15 murid: 1 · 16–30: 2 · 31–45: 3 · 46–60: 4<br>61–80: 5 · 81–100: 6 · 101–120: 7 · 121–140: 8 · 141+: 9");
+  const baris = [
+    ["Sekolah Rendah — kelas", t.RENDAH.muridPerKelas + " murid = 1 kelas"],
+    ["Sekolah Menengah — kelas", t.MENENGAH.muridPerKelas + " murid = 1 kelas"],
+    ["Sekolah Rendah — guru", "1 guru : " + t.RENDAH.muridPerGuru + " murid · norma " + t.RENDAH.guruPerKelas + " guru/kelas · PKPK pada " + t.RENDAH.pkpkKelas + " kelas"],
+    ["Sekolah Menengah — guru", "1 guru : " + t.MENENGAH.muridPerGuru + " murid · norma " + t.MENENGAH.guruPerKelas + " guru/kelas · PKPK pada " + t.MENENGAH.pkpkKelas + " kelas"],
+    ["Sekolah Rendah — PPM", ppmTeks("RENDAH")],
+    ["Sekolah Menengah — PPM", ppmTeks("MENENGAH")],
+    ["Asas kiraan guru", t.asasGuru === "ideal" ? "Nisbah murid : guru" : "Norma guru bagi 1 kelas + PKPK"],
+    ["Murid melebihi kapasiti", "Murid melebihi kapasiti guru semasa<br>atau kapasiti PPM semasa"]
+  ];
   return `
   <section class="kad panel kaedah">
-    <h2>Kaedah Kiraan Nisbah (Rujukan KPM)</h2>
-    <ul>
-      <li><b>Bilangan kelas PPKI:</b> 1 kelas = 6.5 murid. 1–6 murid = 1 kelas, 7–13 = 2 kelas, 14–20 = 3 kelas, 21–27 = 4 kelas dan seterusnya.</li>
-      <li><b>Guru — Nisbah Ideal:</b> sasaran KPM ialah <b>1 guru : 6.5 murid</b> MBPK. Guru diperlukan = murid ÷ 6.5, dibundarkan ke atas.</li>
-      <li><b>Guru — Norma Perjawatan:</b> <b>1.5 × bilangan kelas</b>, ditambah <b>1 Penolong Kanan Pendidikan Khas (PKPK)</b> luar norma apabila Rendah mencapai 4 kelas atau Menengah mencapai 5 kelas.</li>
-      <li><b>PPM Sekolah Rendah:</b> 1–10 murid = 1, 11–20 = 2, 21–30 = 3, 31–45 = 4, 46–60 = 5, 61–75 = 6, 76–90 = 7, 91–105 = 8, 106 ke atas = 9.</li>
-      <li><b>PPM Sekolah Menengah:</b> 1–15 murid = 1, 16–30 = 2, 31–45 = 3, 46–60 = 4, 61–80 = 5, 81–100 = 6, 101–120 = 7, 121–140 = 8, 141 ke atas = 9.</li>
-      <li><b>Murid melebihi kapasiti:</b> bilangan murid melebihi kapasiti guru semasa (guru × 6.5) atau kapasiti PPM semasa mengikut jadual di atas — maksudnya sekolah itu sama ada terlebih murid atau kurang guru/PPM.</li>
-    </ul>
-    <p class="bantuan">Sumber: Buku Panduan Pengoperasian Program Pendidikan Khas Integrasi (PPKI), Bahagian Pendidikan Khas, Kementerian Pendidikan Malaysia (2015) dan sasaran nisbah ideal KPM 1:6.5. Peringkat Rendah/Menengah dikesan automatik daripada nama dan kod sekolah. Sekolah yang hanya ada murid inklusif (PPI) tanpa kelas PPKI akan nampak "tiada guru/PPM" — semak sama ada data guru/PPM sekolah itu memang belum dimasukkan.</p>
+    <h2>Kaedah Kiraan Nisbah (Tetapan Master Admin)</h2>
+    <div class="kaedah-jadual">
+      ${baris.map(([label, nilai]) => `<div class="baris-info"><span class="label">${label}</span><span class="nilai">${nilai}</span></div>`).join("")}
+    </div>
+    <p class="bantuan" style="margin-top:12px">Nilai lalai ikut Buku Panduan Pengoperasian PPKI, Bahagian Pendidikan Khas, KPM (2015) dan sasaran nisbah ideal KPM 1:6.5; Master Admin boleh ubah dalam Tetapan Nisbah. Peringkat Rendah/Menengah dikesan automatik daripada nama sekolah. Sekolah murid inklusif (PPI) tanpa kelas PPKI akan nampak “tiada guru/PPM” — semak sama ada data guru/PPM memang belum dimasukkan.</p>
   </section>`;
 }
 
@@ -744,9 +796,53 @@ function topengIc(v) {
   if (d.length < 8) return v ? "••••" : "—";
   return d.slice(0, 6) + "-••-" + d.slice(-4);
 }
+function tarikhLahirDariKP(kp) {
+  const d = digits(kp);
+  if (d.length !== 12) return null;
+  const yy = +d.slice(0, 2), mm = +d.slice(2, 4), dd = +d.slice(4, 6);
+  const tahunSemasa = new Date().getFullYear();
+  const tahun = (2000 + yy <= tahunSemasa) ? 2000 + yy : 1900 + yy;
+  const t = new Date(tahun, mm - 1, dd);
+  if (t.getFullYear() !== tahun || t.getMonth() !== mm - 1 || t.getDate() !== dd || t > new Date()) return null;
+  return t;
+}
+function umurDariKP(kp, padaTarikh) {
+  const lahir = tarikhLahirDariKP(kp);
+  if (!lahir) return null;
+  const kini = padaTarikh ? new Date(padaTarikh) : new Date();
+  let tahun = kini.getFullYear() - lahir.getFullYear();
+  let bulan = kini.getMonth() - lahir.getMonth();
+  if (kini.getDate() < lahir.getDate()) bulan--;
+  if (bulan < 0) { tahun--; bulan += 12; }
+  if (tahun < 0) return null;
+  return { tahun, bulan, lahir,
+    teks: tahun + " tahun" + (bulan ? " " + bulan + " bulan" : ""),
+    tarikhLahir: lahir.toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" }) };
+}
+function namaKelasCadangan(bilKelas) {
+  return Array.from({ length: bilKelas }, (_, i) => "PPKI " + (i + 1));
+}
+function agihanKelasCadangan(murid, bilKelas) {
+  if (!bilKelas) return [];
+  const asas = Math.floor(murid / bilKelas), lebih = murid % bilKelas;
+  return namaKelasCadangan(bilKelas).map((nama, i) => ({ nama, murid: asas + (i < lebih ? 1 : 0) }));
+}
+function kelasSebenar(kod) {
+  const kira = {};
+  let belum = 0;
+  rekodSekolah("murid", kod).forEach(r => {
+    const k = String(r.KELAS || "").trim();
+    if (k) kira[k] = (kira[k] || 0) + 1; else belum++;
+  });
+  return { senarai: Object.keys(kira).sort((a, b) => a.localeCompare(b, "ms", { numeric: true }))
+    .map(nama => ({ nama, murid: kira[nama] })), belum };
+}
 function detailRekod(jenis, r) {
   const bahagian = [];
   if (jenis === "murid") {
+    bahagian.push("Kelas: " + (String(r.KELAS || "").trim() || "Belum ditetapkan"));
+    const umur = umurDariKP(r.NOKP);
+    bahagian.push(umur ? "Umur: " + umur.teks + " (lahir " + umur.tarikhLahir + ")" : "Umur: tidak dapat dikira dari No. KP");
     bahagian.push("No. KP: " + topengIc(r.NOKP));
     if (r.NO_OKU) bahagian.push("No. OKU: " + r.NO_OKU);
     if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
@@ -763,7 +859,7 @@ function detailRekod(jenis, r) {
     if (r.TELEFON) bahagian.push("Tel: " + r.TELEFON);
   }
   // Medan tambahan lain dalam sheet tetap dipaparkan (kecuali yang sudah ditunjuk)
-  const sudah = ["BIL", "NAMA", "NAMA_SEKOLAH", "KODSEKOLAH", "KOD_SEKOLAH", "KPUTAMA", "NOKP", "NO_OKU", "JANTINA", "JAWATAN", "TELEFON", "OPSYEN_DOMINAN", "TARAF_JAWATAN"];
+  const sudah = ["BIL", "NAMA", "NAMA_SEKOLAH", "KODSEKOLAH", "KOD_SEKOLAH", "KPUTAMA", "NOKP", "NO_OKU", "JANTINA", "JAWATAN", "TELEFON", "OPSYEN_DOMINAN", "TARAF_JAWATAN", "KELAS"];
   (state.headers[jenis] || []).forEach(h => {
     if (!sudah.includes(h) && r[h]) bahagian.push(labelMedan(h) + ": " + r[h]);
   });
@@ -782,35 +878,54 @@ function renderSekolah() {
   const tab = state.tabRekod;
   let kandunganTab = "";
   if (tab === "ringkasan") {
+    const ks = kelasSebenar(s.kod);
+    const baris = (label, nilai) => `<div class="baris-info"><span class="label">${label}</span><span class="nilai">${nilai}</span></div>`;
     kandunganTab = `
     <div class="grid-nisbah">
       <div class="kad nisbah-kad"><h3>👧 Murid &amp; Kelas</h3>
         <div class="nisbah-besar">${s.murid} murid</div>
-        <p>Anggaran <b>${s.kelas} kelas PPKI</b> (1 kelas = 6.5 murid).<br>
-        Kapasiti guru semasa: <b>${s.kapasitiGuru} murid</b> · Kapasiti PPM semasa: <b>${s.kapasitiPpm === Infinity ? "106+ murid" : s.kapasitiPpm + " murid"}</b>.</p>
-        <p>${s.muridMelebihiGuru || s.muridMelebihiPpm
+        <div class="nisbah-sub">${s.kelas} kelas sepatutnya dibuka</div>
+        <div style="margin-top:8px">
+          ${baris("Nama kelas cadangan", s.kelas ? namaKelasCadangan(s.kelas).join(", ") : "—")}
+          ${baris("Agihan sekata cadangan", s.kelas ? agihanKelasCadangan(s.murid, s.kelas).map(k => k.nama + ": " + k.murid + " murid").join("<br>") : "—")}
+          ${baris("Kelas semasa dalam data", ks.senarai.length ? ks.senarai.map(k => esc(k.nama) + ": " + k.murid + " murid").join("<br>") : "Belum diisi guru")}
+          ${baris("Murid belum ada kelas", ks.belum ? ks.belum + " murid" : "Tiada — semua berkelas")}
+          ${baris("Kapasiti guru semasa", s.kapasitiGuru + " murid")}
+          ${baris("Kapasiti PPM semasa", s.kapasitiPpm === Infinity ? "106+ murid" : s.kapasitiPpm + " murid")}
+        </div>
+        <p class="kad-status">${s.muridMelebihiGuru || s.muridMelebihiPpm
           ? '<span class="lencana l-merah">Murid melebihi kapasiti semasa</span>'
           : s.muridKurangKapasiti ? '<span class="lencana l-amber">Murid kurang daripada kapasiti guru</span>'
           : '<span class="lencana l-hijau">Bilangan murid seimbang</span>'}</p>
       </div>
       <div class="kad nisbah-kad"><h3>👩‍🏫 Guru Pendidikan Khas</h3>
         <div class="nisbah-besar">${s.nisbahGuru === null ? "Tiada guru" : "1 : " + s.nisbahGuru.toFixed(1)}</div>
-        <p>Nisbah semasa guru : murid (sasaran ideal <b>1 : 6.5</b>).<br>
-        Ada <b>${s.guru}</b> guru · Perlu <b>${s.guruPerlu}</b> ikut ${state.asasGuru === "ideal" ? "nisbah ideal" : "norma perjawatan"}.<br>
-        Norma perjawatan: 1.5 × ${s.kelas} kelas = ${s.norma.norma}${s.norma.pkpk ? " + 1 PKPK" : ""} → <b>${s.norma.orang} orang</b>.</p>
-        <p><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></p>
+        <div class="nisbah-sub">Nisbah guru : murid · tetapan Sekolah ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"} 1 : ${tetapan()[s.peringkat].muridPerGuru}</div>
+        <div style="margin-top:8px">
+          ${baris("Guru ada", s.guru + " orang")}
+          ${baris("Guru perlu", s.guruPerlu + " orang" + `<span class="kecil">ikut ${tetapan().asasGuru === "ideal" ? "nisbah murid:guru 1:" + tetapan()[s.peringkat].muridPerGuru : "norma perjawatan"}</span>`)}
+          ${baris("Norma perjawatan", tetapan()[s.peringkat].guruPerKelas + " × " + s.kelas + " kelas = " + s.norma.norma + (s.norma.pkpk ? " + 1 PKPK" : "") + `<span class="kecil">= ${s.norma.orang} orang</span>`)}
+        </div>
+        <p class="kad-status"><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></p>
       </div>
       <div class="kad nisbah-kad"><h3>🧑‍🤝‍🧑 PPM</h3>
         <div class="nisbah-besar">${s.nisbahPpm === null ? "Tiada PPM" : "1 : " + s.nisbahPpm.toFixed(1)}</div>
-        <p>Nisbah semasa PPM : murid.<br>
-        Ada <b>${s.ppm}</b> PPM · Layak <b>${s.ppmPerlu}</b> ikut jadual PPM ${s.peringkat === "RENDAH" ? "Sekolah Rendah" : "Sekolah Menengah"} bagi ${s.murid} murid.</p>
-        <p><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></p>
+        <div class="nisbah-sub">Nisbah PPM : murid</div>
+        <div style="margin-top:8px">
+          ${baris("PPM ada", s.ppm + " orang")}
+          ${baris("PPM layak", s.ppmPerlu + " orang" + `<span class="kecil">jadual PPM Sekolah ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"} bagi ${s.murid} murid</span>`)}
+        </div>
+        <p class="kad-status"><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></p>
       </div>
       <div class="kad nisbah-kad"><h3>✅ Pengesahan Data</h3>
-        <div class="nisbah-besar" style="font-size:1.25rem">${sah.teks}</div>
-        <p>${p && p.NAMA_PENGESAH ? `Disahkan oleh <b>${esc(p.NAMA_PENGESAH)}</b> (${esc(p.JAWATAN_PENGESAH || "")})<br>pada ${esc(p.TARIKH_SAH || "—")}.` : "Belum ada pengesahan direkodkan untuk sekolah ini."}
-        ${p && p.DIKEMASKINI_OLEH ? `<br>Kemaskini terakhir: ${esc(p.DIKEMASKINI_OLEH)} · ${esc(p.TARIKH_KEMASKINI || "")}` : ""}</p>
-        <p><button class="btn btn-hijau btn-kecil" type="button" data-action="buka-sahkan">✅ Sahkan Data Sekolah Ini</button></p>
+        <div class="nisbah-besar" style="font-size:1.3rem">${sah.teks}</div>
+        <div class="nisbah-sub">${ks.belum ? ks.belum + " murid belum ada kelas — belum boleh sahkan" : "Semua murid sudah ada kelas"}</div>
+        <div style="margin-top:8px">
+          ${baris("Disahkan oleh", p && p.NAMA_PENGESAH ? esc(p.NAMA_PENGESAH) + `<span class="kecil">${esc(p.JAWATAN_PENGESAH || "")}</span>` : "—")}
+          ${baris("Tarikh sah", p && p.TARIKH_SAH ? esc(p.TARIKH_SAH) : "—")}
+          ${baris("Kemaskini terakhir", p && p.DIKEMASKINI_OLEH ? esc(p.DIKEMASKINI_OLEH) + `<span class="kecil">${esc(p.TARIKH_KEMASKINI || "")}</span>` : "—")}
+        </div>
+        <p class="kad-status"><button class="btn btn-hijau btn-kecil" type="button" data-action="buka-sahkan">✅ Sahkan Data Sekolah Ini</button></p>
       </div>
     </div>
     ${kaedahHtml()}`;
@@ -847,24 +962,18 @@ function renderSekolah() {
     <section class="kad kepala-sekolah">
       <h2>${esc(s.nama)}</h2>
       <p class="bantuan" style="font-size:.95rem">Kod Sekolah: <b>${esc(s.kod)}</b> · Sekolah ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"} ·
-      ${s.murid} murid · ${s.guru} guru · ${s.ppm} PPM · Anggaran ${s.kelas} kelas</p>
+      ${s.murid} murid · ${s.guru} guru · ${s.ppm} PPM · ${s.kelas} kelas sepatutnya dibuka</p>
       <p style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0">
         <span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span>
         <span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span>
         ${s.muridMelebihiGuru || s.muridMelebihiPpm ? '<span class="lencana l-merah">Murid melebihi kapasiti</span>' : ""}
         <span class="lencana ${sah.kelas}">${sah.teks}</span>
       </p>
+      ${state.user.role === "master" ? `<div class="amaran" style="margin-bottom:0;background:linear-gradient(180deg,#eaf2ff,#dbe9fd);border-color:#b9d2f5;color:var(--navy)">👑 <b>Mod Master Admin</b> — anda boleh kemaskini data sekolah ini: tambah, edit dan padam rekod <b>murid, guru dan PPM</b> melalui tab di bawah, kemudian sahkan data dengan nama dan jawatan.</div>` : ""}
       ${sah.kod !== "sah" ? `<div class="amaran amaran-amber" style="margin-bottom:0">⚠️ Data sekolah ini <b>${sah.kod === "semula" ? "telah diubah selepas pengesahan terakhir dan perlu disahkan semula" : "belum disahkan"}</b>. Selepas semak / edit maklumat murid, guru dan PPM, tekan butang <b>Sahkan Data</b> dan taip nama serta jawatan pengesah supaya Master Admin dapat lihat statusnya.</div>` : ""}
       <div class="barisan-alat" style="margin-bottom:0">
         <button class="btn btn-hijau" type="button" data-action="buka-sahkan">✅ Sahkan Data</button>
         <button class="btn" type="button" data-action="cetak-sekolah">🖨️ Cetak Laporan Sekolah</button>
-        <div>
-          <div class="lbl">Asas kiraan guru</div>
-          <div class="asas-toggle">
-            <button type="button" data-action="asas-guru" data-asas="ideal" class="${state.asasGuru === "ideal" ? "aktif" : ""}">Nisbah Ideal 1:6.5</button>
-            <button type="button" data-action="asas-guru" data-asas="norma" class="${state.asasGuru === "norma" ? "aktif" : ""}">Norma 1.5×Kelas+PKPK</button>
-          </div>
-        </div>
       </div>
     </section>
     <nav class="tab-rekod">
@@ -907,6 +1016,12 @@ function modalRekod(jenis, rekod, kodPilihan, namaSekolahPilihan) {
       input = `<select name="${h}"><option value="">— Pilih —</option>
         <option value="L" ${v === "L" ? "selected" : ""}>Lelaki (L)</option>
         <option value="P" ${v === "P" ? "selected" : ""}>Perempuan (P)</option></select>`;
+    } else if (h === "KELAS" && jenis === "murid") {
+      const kodSek = kodNorm(nilai[kc] || state.kodTerpilih || "");
+      const sek = senaraiSekolah().find(x => x.kod === kodSek);
+      const cadangan = namaKelasCadangan(Math.max(sek ? sek.kelas : 0, 6));
+      input = `<input type="text" name="${h}" value="${esc(v)}" list="senaraiKelas" placeholder="Contoh: PPKI 1">
+        <datalist id="senaraiKelas">${cadangan.map(p => `<option value="${p}">`).join("")}</datalist>`;
     } else if (h === "JAWATAN" && jenis === "guru") {
       const pilihan = ["GURU PEND KHAS INTEGRASI (PEMBELAJARAN)", "GURU PEND KHAS INTEGRASI (PENDENGARAN)", "GURU PEND KHAS INTEGRASI (PENGLIHATAN)", "PENOLONG KANAN PENDIDIKAN KHAS", "GURU PENDIDIKAN ISLAM PPKI"];
       input = `<input type="text" name="${h}" value="${esc(v)}" list="senaraiJawatanGuru">
@@ -916,7 +1031,9 @@ function modalRekod(jenis, rekod, kodPilihan, namaSekolahPilihan) {
       const mode = ["KPUTAMA", "NOKP", "NO_KP", "TELEFON"].includes(h) ? 'inputmode="numeric"' : "";
       input = `<input type="${jenisInput}" name="${h}" value="${esc(v)}" ${mode} ${kunci} ${h === "NAMA" || h === kc ? "required" : ""}>`;
     }
-    const bantuan = (h === "KPUTAMA" || h === "NOKP") && jenis === "guru" ? `<div class="bantuan">IC ini digunakan untuk log masuk guru sekolah ini.</div>`
+    const bantuan = h === "KELAS" && jenis === "murid" ? `<div class="bantuan">Nama kelas murid ini. Cadangan ikut bilangan kelas sepatutnya dibuka; boleh taip nama kelas sebenar sekolah.</div>`
+      : h === "NOKP" && jenis === "murid" ? `<div class="bantuan">Umur murid dikira automatik dari No. KP ini pada tarikh semasa.</div>`
+      : (h === "KPUTAMA" || h === "NOKP") && jenis === "guru" ? `<div class="bantuan">IC ini digunakan untuk log masuk guru sekolah ini.</div>`
       : h === kc && state.user.role === "guru" ? `<div class="bantuan">Anda hanya boleh simpan rekod sekolah anda sendiri.</div>` : "";
     return `<div class="medan${penuh}"><label class="lbl">${labelMedan(h)}${h === "NAMA" || h === kc ? " *" : ""}</label>${input}${bantuan}</div>`;
   }).join("");
@@ -959,6 +1076,25 @@ function modalRekod(jenis, rekod, kodPilihan, namaSekolahPilihan) {
 function modalSahkan() {
   const s = senaraiSekolah().find(x => x.kod === state.kodTerpilih);
   if (!s) return;
+  const belumKelas = rekodSekolah("murid", s.kod).filter(r => !String(r.KELAS || "").trim());
+  if (belumKelas.length) {
+    bukaModal(`
+    <div class="kad modal" role="dialog" aria-modal="true" style="max-width:520px">
+      <div class="modal-kepala"><h2>⚠️ Belum Boleh Sahkan Data</h2>
+        <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
+      <div class="modal-badan">
+        <p style="line-height:1.65;margin:0 0 10px">Masih ada <b>${belumKelas.length} daripada ${s.murid} murid</b> di <b>${esc(s.nama)}</b> yang belum ada nama kelas.</p>
+        <p style="line-height:1.65;margin:0">Guru sekolah ini perlu pastikan <b>semua murid sudah ada kelas masing-masing</b> dahulu — edit setiap murid dan isi medan <b>Kelas</b> — barulah data boleh disahkan.</p>
+        <p style="line-height:1.8;margin:12px 0 0">${belumKelas.slice(0, 10).map(r => "• " + esc(r.NAMA || "(Tiada nama)")).join("<br>")}${belumKelas.length > 10 ? "<br>• dan " + (belumKelas.length - 10) + " murid lagi…" : ""}</p>
+      </div>
+      <div class="modal-kaki">
+        <button class="btn" type="button" data-action="tutup-modal">Tutup</button>
+        <button class="btn btn-utama" type="button" id="btnPergiMurid">Pergi ke Senarai Murid</button>
+      </div>
+    </div>`);
+    $("#btnPergiMurid").addEventListener("click", () => { tutupModal(); state.tabRekod = "murid"; render(); });
+    return;
+  }
   bukaModal(`
   <div class="kad modal" role="dialog" aria-modal="true">
     <div class="modal-kepala"><h2>✅ Pengesahan Data Sekolah</h2>
@@ -995,6 +1131,74 @@ function modalSahkan() {
     }
   });
 }
+function modalTetapanNisbah() {
+  if (!state.user || state.user.role !== "master") { toast("Hanya Master Admin boleh ubah tetapan nisbah.", true); return; }
+  const t = tetapan();
+  const medanPeringkat = (peringkat, tajuk) => `
+    <h3 style="margin:16px 0 8px;color:var(--navy)">${tajuk}</h3>
+    <div class="grid-borang">
+      <div class="medan"><label class="lbl">Nisbah murid : kelas (murid bagi 1 kelas)</label>
+        <input type="number" step="0.5" min="1" name="${peringkat}_muridPerKelas" value="${t[peringkat].muridPerKelas}" required></div>
+      <div class="medan"><label class="lbl">Nisbah murid : guru (murid bagi 1 guru)</label>
+        <input type="number" step="0.5" min="1" name="${peringkat}_muridPerGuru" value="${t[peringkat].muridPerGuru}" required></div>
+      <div class="medan"><label class="lbl">Norma guru bagi 1 kelas</label>
+        <input type="number" step="0.5" min="0.5" name="${peringkat}_guruPerKelas" value="${t[peringkat].guruPerKelas}" required></div>
+      <div class="medan"><label class="lbl">PKPK luar norma bila kelas mencapai</label>
+        <input type="number" step="1" min="1" name="${peringkat}_pkpkKelas" value="${t[peringkat].pkpkKelas}" required></div>
+      <div class="medan"><label class="lbl">Cara kira PPM</label>
+        <select name="${peringkat}_modPpm">
+          <option value="jadual" ${t[peringkat].modPpm === "jadual" ? "selected" : ""}>Jadual kelayakan KPM (lalai)</option>
+          <option value="nisbah" ${t[peringkat].modPpm === "nisbah" ? "selected" : ""}>Nisbah tetap murid : PPM</option>
+        </select></div>
+      <div class="medan"><label class="lbl">Nisbah murid : PPM (jika nisbah tetap)</label>
+        <input type="number" step="0.5" min="1" name="${peringkat}_muridPerPpm" value="${t[peringkat].muridPerPpm}" required></div>
+    </div>`;
+  bukaModal(`
+  <div class="kad modal" role="dialog" aria-modal="true">
+    <div class="modal-kepala"><h2>⚙️ Tetapan Nisbah (Master Admin)</h2>
+      <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
+    <form id="formTetapan">
+      <div class="modal-badan">
+        <p style="line-height:1.65;margin:0">Tetapan ini disimpan dalam Google Sheet (tab <b>tetapan</b>) dan digunakan untuk semua sekolah.
+        Peringkat Rendah/Menengah dikesan automatik daripada <b>nama sekolah</b>. Guru biasa tidak boleh ubah tetapan ini.</p>
+        <div class="medan" style="margin-top:14px"><label class="lbl">Asas kiraan keperluan guru</label>
+          <select name="asasGuru">
+            <option value="ideal" ${t.asasGuru === "ideal" ? "selected" : ""}>Nisbah murid : guru (ideal)</option>
+            <option value="norma" ${t.asasGuru === "norma" ? "selected" : ""}>Norma guru bagi 1 kelas + PKPK</option>
+          </select></div>
+        ${medanPeringkat("RENDAH", "🏫 Sekolah Rendah")}
+        ${medanPeringkat("MENENGAH", "🏫 Sekolah Menengah")}
+        <div class="bantuan" style="margin-top:10px">Nilai lalai KPM: murid:kelas 6.5, murid:guru 6.5, norma 1.5 guru/kelas, PKPK Rendah 4 kelas / Menengah 5 kelas, PPM ikut jadual KPM.</div>
+      </div>
+      <div class="modal-kaki">
+        <button class="btn" type="button" data-action="tutup-modal">Batal</button>
+        <button class="btn btn-utama" type="submit">💾 Simpan Tetapan</button>
+      </div>
+    </form>
+  </div>`);
+  $("#formTetapan").addEventListener("submit", async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const ambil = peringkat => ({
+      muridPerKelas: Number(fd.get(peringkat + "_muridPerKelas")),
+      muridPerGuru: Number(fd.get(peringkat + "_muridPerGuru")),
+      guruPerKelas: Number(fd.get(peringkat + "_guruPerKelas")),
+      pkpkKelas: Number(fd.get(peringkat + "_pkpkKelas")),
+      modPpm: String(fd.get(peringkat + "_modPpm")),
+      muridPerPpm: Number(fd.get(peringkat + "_muridPerPpm"))
+    });
+    const baharu = { asasGuru: String(fd.get("asasGuru")), RENDAH: ambil("RENDAH"), MENENGAH: ambil("MENENGAH") };
+    const butang = e.target.querySelector("button[type=submit]");
+    butang.disabled = true; butang.textContent = "Menyimpan…";
+    try {
+      const hasil = await api("simpanTetapan", { tetapan: baharu });
+      tutupModal();
+      await muatData();
+      render();
+      toast(hasil.mesej);
+    } catch (err) { toast(err.message, true); butang.disabled = false; butang.textContent = "💾 Simpan Tetapan"; }
+  });
+}
 function modalPadam(jenis, row, nama) {
   bukaModal(`
   <div class="kad modal" role="dialog" aria-modal="true" style="max-width:460px">
@@ -1027,7 +1231,7 @@ function cetak(html) {
 }
 function kepalaLaporan(tajuk, sub) {
   return `<div class="laporan-kepala"><h1>${esc(tajuk)}</h1><div class="sub">${esc(sub)}</div>
-  <div class="sub">Tarikh laporan: ${tarikhHariIni()} · Asas kiraan guru: ${state.asasGuru === "ideal" ? "Nisbah ideal KPM 1:6.5" : "Norma perjawatan 1.5 × kelas + PKPK"} · PPM ikut jadual kelayakan KPM</div></div>`;
+  <div class="sub">Tarikh laporan: ${tarikhHariIni()} · Asas kiraan guru: ${tetapan().asasGuru === "ideal" ? "Nisbah murid:guru" : "Norma guru/kelas + PKPK"} · nisbah Rendah/Menengah ikut Tetapan Nisbah Master Admin</div></div>`;
 }
 function cetakKeseluruhan() {
   const senarai = tapisSekolah(senaraiSekolah());
@@ -1043,7 +1247,7 @@ function cetakKeseluruhan() {
       <div class="kotak"><b>${sudahSah}/${senarai.length}</b>Data Disahkan</div>
     </div>
     <table><thead><tr>
-      <th>Bil.</th><th>Sekolah</th><th class="tengah">Murid</th><th class="tengah">Kelas</th>
+      <th>Bil.</th><th>Sekolah</th><th class="tengah">Murid</th><th class="tengah">Kelas Sepatutnya Dibuka</th>
       <th class="tengah">Guru Ada/Perlu</th><th class="tengah">Nisbah Guru</th><th>Status Guru</th>
       <th class="tengah">PPM Ada/Perlu</th><th class="tengah">Nisbah PPM</th><th>Status PPM</th><th>Pengesahan</th>
     </tr></thead><tbody>
@@ -1061,7 +1265,7 @@ function cetakKeseluruhan() {
       <td>${statusSah(s).teks}${s.pengesahan && s.pengesahan.NAMA_PENGESAH ? "<br>" + esc(s.pengesahan.NAMA_PENGESAH) + "<br>" + esc(s.pengesahan.TARIKH_SAH || "") : ""}</td>
     </tr>`).join("")}
     </tbody></table>
-    <p class="nota"><b>Kaedah kiraan:</b> 1 kelas PPKI = 6.5 murid. Guru ikut nisbah ideal KPM 1:6.5 atau norma perjawatan 1.5 × bilangan kelas + 1 PKPK (Rendah 4 kelas / Menengah 5 kelas), mengikut pilihan pada skrin. PPM Rendah: 1–10:1, 11–20:2, 21–30:3, 31–45:4, 46–60:5, 61–75:6, 76–90:7, 91–105:8, 106+:9. PPM Menengah: 1–15:1, 16–30:2, 31–45:3, 46–60:4, 61–80:5, 81–100:6, 101–120:7, 121–140:8, 141+:9. Sumber: Buku Panduan Pengoperasian PPKI, Bahagian Pendidikan Khas, KPM (2015).</p>
+    <p class="nota"><b>Kaedah kiraan:</b> Bilangan kelas sepatutnya dibuka ikut asas KPM 6.5 murid = 1 kelas (1–6 murid: 1 kelas, 7–13: 2, 14–20: 3, 21–27: 4, dan seterusnya). Guru ikut nisbah ideal KPM 1:6.5 atau norma perjawatan 1.5 × bilangan kelas + 1 PKPK (Rendah 4 kelas / Menengah 5 kelas), mengikut pilihan pada skrin. PPM Rendah: 1–10:1, 11–20:2, 21–30:3, 31–45:4, 46–60:5, 61–75:6, 76–90:7, 91–105:8, 106+:9. PPM Menengah: 1–15:1, 16–30:2, 31–45:3, 46–60:4, 61–80:5, 81–100:6, 101–120:7, 121–140:8, 141+:9. Sumber: Buku Panduan Pengoperasian PPKI, Bahagian Pendidikan Khas, KPM (2015).</p>
     <div class="tandatangan"><div><div class="garis-ttd">Disediakan oleh (Master Admin)</div></div>
     <div><div class="garis-ttd">Disemak oleh</div></div></div>`);
 }
@@ -1069,13 +1273,13 @@ function jadualLaporanRekod(jenis, kod) {
   const senarai = [...rekodSekolah(jenis, kod)].sort((a, b) => String(a.NAMA || "").localeCompare(String(b.NAMA || "")));
   if (!senarai.length) return `<p class="nota">Tiada rekod ${LABEL_JENIS[jenis]}.</p>`;
   const kolum = jenis === "murid"
-    ? [["NAMA", "Nama Murid"], ["NOKP", "No. KP"], ["JANTINA", "Jantina"], ["NO_OKU", "No. OKU"]]
+    ? [["NAMA", "Nama Murid"], ["KELAS", "Kelas"], ["UMUR", "Umur (tarikh semasa)"], ["NOKP", "No. KP"], ["JANTINA", "Jantina"], ["NO_OKU", "No. OKU"]]
     : jenis === "guru"
       ? [["NAMA", "Nama Guru"], ["JAWATAN", "Jawatan"], ["JANTINA", "Jantina"], ["TELEFON", "No. Telefon"]]
       : [["NAMA", "Nama PPM"], ["JAWATAN", "Jawatan"], ["TARAF_JAWATAN", "Taraf Jawatan"], ["JANTINA", "Jantina"], ["TELEFON", "No. Telefon"]];
   return `<table><thead><tr><th class="tengah">Bil.</th>${kolum.map(([, t]) => `<th>${t}</th>`).join("")}</tr></thead>
   <tbody>${senarai.map((r, i) => `<tr><td class="tengah">${i + 1}</td>${kolum.map(([h]) =>
-    `<td>${esc(h === "NOKP" ? topengIc(r[h]) : (r[h] || "—"))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    `<td>${esc(h === "NOKP" ? topengIc(r[h]) : h === "UMUR" ? ((umurDariKP(r.NOKP) || {}).teks || "—") : (r[h] || "—"))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 function cetakSekolah() {
   const s = senaraiSekolah().find(x => x.kod === state.kodTerpilih);
@@ -1095,7 +1299,7 @@ function cetakSekolah() {
       <tr><td><b>Murid</b></td><td>${s.murid} murid</td><td>Kapasiti guru semasa ${s.kapasitiGuru} murid; kapasiti PPM semasa ${s.kapasitiPpm === Infinity ? "106+ murid" : s.kapasitiPpm + " murid"}</td>
       <td>${s.muridMelebihiGuru || s.muridMelebihiPpm ? "Murid melebihi kapasiti semasa" : s.muridKurangKapasiti ? "Murid kurang daripada kapasiti guru" : "Seimbang"}</td></tr>
       <tr><td><b>Guru</b></td><td>${s.guru} orang (nisbah ${s.nisbahGuru === null ? "—" : "1:" + s.nisbahGuru.toFixed(1)})</td>
-      <td>${s.guruPerlu} orang ikut ${state.asasGuru === "ideal" ? "nisbah ideal 1:6.5" : "norma perjawatan"}; norma 1.5 × ${s.kelas} kelas${s.norma.pkpk ? " + 1 PKPK" : ""} = ${s.norma.orang} orang</td>
+      <td>${s.guruPerlu} orang ikut ${tetapan().asasGuru === "ideal" ? "nisbah murid:guru 1:" + tetapan()[s.peringkat].muridPerGuru : "norma perjawatan"}; norma ${tetapan()[s.peringkat].guruPerKelas} × ${s.kelas} kelas${s.norma.pkpk ? " + 1 PKPK" : ""} = ${s.norma.orang} orang</td>
       <td>${esc(s.statusGuru.teks)}</td></tr>
       <tr><td><b>PPM</b></td><td>${s.ppm} orang (nisbah ${s.nisbahPpm === null ? "—" : "1:" + s.nisbahPpm.toFixed(1)})</td>
       <td>${s.ppmPerlu} orang ikut jadual PPM ${s.peringkat === "RENDAH" ? "Sekolah Rendah" : "Sekolah Menengah"}</td>
@@ -1137,7 +1341,6 @@ document.addEventListener("click", async e => {
   else if (action === "buka-sekolah") { state.kodTerpilih = el.dataset.kod; state.tabRekod = "ringkasan"; state.cariRekod = ""; state.paparan = "sekolah"; render(); }
   else if (action === "kembali") { state.paparan = "dashboard"; render(); }
   else if (action === "tab-rekod") { state.tabRekod = el.dataset.tab; state.cariRekod = ""; renderSekolah(); }
-  else if (action === "asas-guru") { state.asasGuru = el.dataset.asas; render(); }
   else if (action === "tambah-rekod") {
     const s = senaraiSekolah().find(x => x.kod === state.kodTerpilih);
     modalRekod(el.dataset.jenis, null, state.kodTerpilih, s ? s.nama : "");
@@ -1149,6 +1352,7 @@ document.addEventListener("click", async e => {
   }
   else if (action === "padam-rekod") modalPadam(el.dataset.jenis, Number(el.dataset.row), el.dataset.nama);
   else if (action === "buka-sahkan") modalSahkan();
+  else if (action === "tetapan-nisbah") modalTetapanNisbah();
   else if (action === "cetak-keseluruhan") cetakKeseluruhan();
   else if (action === "cetak-sekolah") cetakSekolah();
   else if (action === "tutup-modal") tutupModal();
