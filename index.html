@@ -2,8 +2,9 @@
 <html lang="ms">
 <head>
 <script>
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzaEaApPDFMfAyElV2n4zqJ3VbffDu7TBxLW2sVvL_y4S450A6kQNqCLsvLInmo60MPeA/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
-const APP_VERSION = "1.11";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRn5pMhQkEzej3E8mqdU0GUKwnTwCCJx3zzahgwCKZs0teB9kn-2RWWhm8UA-vqs_KdQ/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
+const APP_VERSION = "1.14";
+const WHATSAPP_ADMIN = "60124856642"; // 012-485 6642
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -79,7 +80,7 @@ label.lbl{display:block;font-weight:700;font-size:.86rem;color:var(--navy);margi
 .tab-login{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--kelabu-bg);border:1px solid var(--garis);border-radius:14px;padding:6px;margin-bottom:18px;box-shadow:inset 0 2px 6px rgba(11,42,91,.08)}
 .tab-login button{border:0;background:transparent;padding:11px 8px;border-radius:10px;font-weight:800;color:var(--muted);cursor:pointer}
 .tab-login button.aktif{background:linear-gradient(180deg,#fff,#eef3fa);color:var(--navy);box-shadow:0 4px 10px rgba(11,42,91,.14),inset 0 1px 0 #fff}
-.demo-nota{text-align:center;margin-top:14px;font-size:.87rem;color:var(--muted);line-height:1.5}
+.bantuan-login{text-align:center;margin-top:14px;font-size:.87rem;color:var(--muted);line-height:1.5}
 
 /* ---------- Kepala app ---------- */
 .kepala{position:sticky;top:0;z-index:40;background:linear-gradient(120deg,#0b2a5b,#123a7a 60%,#1b6ac9);color:#fff;box-shadow:0 10px 28px rgba(11,42,91,.30)}
@@ -235,6 +236,139 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
   .login-badan{padding:18px}
   .stat .angka{font-size:1.65rem}
 }
+
+/* ===== DESIGN v2: 3D TIMBUL KORPORAT NAVY · BIRU · EMAS ===== */
+@media screen{
+  :root{--navy:#0a2450;--navy2:#123a7a;--biru:#1763c4;--cyan:#12a5c9;--emas:#c9a227;--emas2:#eed27a;
+    --latar:#e8eef7;--teks:#14243e;--muted:#5a6d88;--garis:#d3deee;--radius:20px;
+    --bayang:0 1px 2px rgba(10,36,80,.07),0 10px 28px rgba(10,36,80,.10),inset 0 1px 0 #fff;
+    --bayang-timbul:0 2px 4px rgba(10,36,80,.09),0 18px 40px rgba(10,36,80,.15),inset 0 1px 0 #fff,inset 0 -4px 0 rgba(10,36,80,.05)}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--teks);
+    background:
+      radial-gradient(1200px 560px at 88% -12%,rgba(18,165,201,.24),transparent 62%),
+      radial-gradient(950px 520px at -12% -4%,rgba(201,162,39,.20),transparent 56%),
+      radial-gradient(800px 600px at 50% 115%,rgba(23,99,196,.13),transparent 60%),
+      linear-gradient(180deg,#f8fbff 0%,#eef3fa 320px,#e4ebf5 100%)}
+  h1,h2,h3{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--navy);letter-spacing:-.2px}
+  h2{font-size:1.22rem;font-weight:850}
+  h3{font-weight:800}
+  .wrap{max-width:1260px;padding:22px 16px 60px}
+  .kad{background:linear-gradient(180deg,#ffffff 0%,#fcfdff 55%,#f4f8fd 100%);border:1px solid #dbe5f2;
+    border-radius:var(--radius);box-shadow:var(--bayang-timbul)}
+  .panel{padding:22px 22px 18px;position:relative}
+  .panel>h2{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid #e3ebf6}
+  .panel>h2:before{content:"";width:6px;height:24px;border-radius:4px;background:linear-gradient(180deg,var(--emas2),var(--emas));
+    box-shadow:0 3px 8px rgba(201,162,39,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+  .huraian{color:var(--muted);line-height:1.6}
+  /* Kepala app */
+  .kepala{background:linear-gradient(115deg,#071a3d 0%,#0a2450 38%,#123a7a 72%,#1763c4 100%);
+    border-bottom:3px solid var(--emas);box-shadow:0 14px 34px rgba(7,26,61,.38)}
+  .kepala h1{color:#fff;font-weight:850;letter-spacing:.1px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .kepala .sub{color:#c9dcf5}
+  .kepala-logo{background:linear-gradient(160deg,#ffffff,#dbe9fb);border:1px solid rgba(255,255,255,.65);
+    box-shadow:0 8px 18px rgba(0,0,0,.30),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(10,36,80,.14)}
+  .pengguna-chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.18);backdrop-filter:blur(4px)}
+  .btn-keluar{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.4);color:#fff;
+    box-shadow:0 3px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+  /* Butang 3D */
+  .btn{border-radius:13px;font-weight:750;letter-spacing:.1px;
+    box-shadow:0 4px 0 rgba(10,36,80,.20),0 12px 22px rgba(10,36,80,.13),inset 0 1px 0 #fff}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(10,36,80,.20),inset 0 1px 0 #fff}
+  .btn-utama{background:linear-gradient(180deg,#2270d6,#0a2c63);border-color:#0a2c63;color:#fff;
+    box-shadow:0 5px 0 #061a3d,0 16px 28px rgba(10,44,99,.34),inset 0 1px 0 rgba(255,255,255,.4)}
+  .btn-emas{background:linear-gradient(180deg,#f4dc8a,#c9a227);color:#3d2f00;border-color:#a9871f;
+    box-shadow:0 5px 0 #8a6d14,0 16px 28px rgba(201,162,39,.34),inset 0 1px 0 rgba(255,255,255,.65)}
+  .btn-hijau{background:linear-gradient(180deg,#20b183,#0d6b4b);border-color:#0d6b4b;color:#fff;
+    box-shadow:0 5px 0 #08452f,0 16px 28px rgba(13,107,75,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+  /* Medan */
+  input[type=text],input[type=password],input[type=tel],input[type=search],input[type=number],select,textarea{
+    border:1.5px solid #cfddf0;border-radius:13px;background:linear-gradient(180deg,#fbfdff,#ffffff);color:var(--teks);
+    box-shadow:inset 0 3px 7px rgba(10,36,80,.08),0 1px 0 #fff}
+  input:focus,select:focus,textarea:focus{border-color:var(--biru);
+    box-shadow:inset 0 3px 7px rgba(10,36,80,.05),0 0 0 4px rgba(23,99,196,.18)}
+  label.lbl{color:var(--navy);font-weight:800}
+  /* Kad statistik */
+  .grid-stat{gap:16px}
+  .stat{padding:20px 18px 16px;position:relative;overflow:hidden}
+  .stat:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;
+    background:linear-gradient(90deg,var(--navy2),var(--biru),var(--cyan))}
+  .stat.emas:before{background:linear-gradient(90deg,#8a6d14,var(--emas),var(--emas2))}
+  .stat.hijau:before{background:linear-gradient(90deg,#0d6b4b,#20b183,#7fe0bd)}
+  .stat .angka{font-size:2.15rem;font-weight:900;color:var(--navy);letter-spacing:-.6px;line-height:1.05}
+  .stat .label{font-weight:850;color:var(--navy2);text-transform:uppercase;letter-spacing:.7px;font-size:.78rem;margin-top:4px}
+  .stat .nota{color:var(--muted);line-height:1.5}
+  /* Bar status */
+  .bar-landasan{background:#e6edf7;box-shadow:inset 0 2px 5px rgba(10,36,80,.14);border-radius:999px}
+  .bar-isi{border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 8px rgba(10,36,80,.18)}
+  /* Jadual dashboard */
+  .jadual-balut{border:1px solid #d3deee;border-radius:16px;box-shadow:inset 0 2px 8px rgba(10,36,80,.05),0 10px 24px rgba(10,36,80,.07)}
+  table.jadual th{background:linear-gradient(180deg,#16407f,#0a2450);color:#fff;letter-spacing:.6px;
+    border-bottom:3px solid var(--emas);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  table.jadual tbody tr{transition:background .12s}
+  table.jadual tbody tr:nth-child(even){background:#f5f9ff}
+  table.jadual tbody tr:hover{background:#eaf2fd}
+  .nama-sekolah{color:var(--navy);font-weight:850}
+  .kod-sekolah{color:var(--muted)}
+  .sel-angka{color:var(--navy);font-weight:900}
+  /* Lencana */
+  .lencana{font-weight:850;box-shadow:0 3px 8px rgba(10,36,80,.10),inset 0 1px 0 rgba(255,255,255,.75)}
+  /* Kepala sekolah + tab */
+  .kepala-sekolah{padding:24px;position:relative;overflow:hidden}
+  .kepala-sekolah:before{content:"";position:absolute;inset:0 auto 0 0;width:7px;
+    background:linear-gradient(180deg,var(--emas2),var(--emas),#8a6d14)}
+  .kepala-sekolah h2{font-size:1.45rem;font-weight:900}
+  .tab-rekod{gap:8px}
+  .tab-rekod button{border:1px solid #d3deee;background:linear-gradient(180deg,#fff,#edf3fb);color:var(--muted);
+    border-radius:14px 14px 0 0;font-weight:800;box-shadow:0 4px 0 rgba(10,36,80,.12),inset 0 1px 0 #fff}
+  .tab-rekod button.aktif{background:linear-gradient(180deg,#2270d6,#0a2c63);color:#fff;border-color:#0a2c63;
+    box-shadow:0 5px 0 #061a3d,0 12px 22px rgba(10,44,99,.30),inset 0 1px 0 rgba(255,255,255,.4)}
+  /* Kad nisbah */
+  .nisbah-kad{padding:20px;position:relative;overflow:hidden}
+  .nisbah-kad:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;
+    background:linear-gradient(90deg,var(--navy2),var(--cyan))}
+  .nisbah-kad h3{font-size:.98rem;font-weight:850;color:var(--navy2)}
+  .nisbah-besar{font-size:1.95rem;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+  .baris-info{border-bottom:1px dashed #dbe5f2}
+  .baris-info .label{color:var(--muted);font-weight:650}
+  .baris-info .nilai{color:var(--navy);font-weight:850}
+  /* Senarai rekod */
+  .rekod-baris{background:linear-gradient(180deg,#ffffff,#f7faff);border:1px solid #dbe5f2;border-radius:16px;
+    box-shadow:0 6px 16px rgba(10,36,80,.07),inset 0 1px 0 #fff;transition:transform .12s,box-shadow .12s}
+  .rekod-baris:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(10,36,80,.13),inset 0 1px 0 #fff}
+  .rekod-baris .nama{font-weight:850;color:var(--navy)}
+  .rekod-baris .detail{color:var(--muted);line-height:1.55}
+  /* Log masuk */
+  .login-kad{border-radius:26px;overflow:hidden;border:1px solid #c9d9f0;
+    box-shadow:0 30px 70px rgba(7,26,61,.30),0 6px 18px rgba(7,26,61,.18),inset 0 1px 0 #fff}
+  .login-kepala{background:linear-gradient(130deg,#071a3d,#0a2450 45%,#1763c4);border-bottom:4px solid var(--emas)}
+  .login-kepala h1{color:#fff;font-weight:900;letter-spacing:-.3px;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+  .login-kepala p{color:#c9dcf5;line-height:1.6}
+  .login-logo{background:linear-gradient(160deg,#ffffff,#dbe9fb);border-radius:20px;
+    box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 1px 0 #fff,inset 0 -4px 0 rgba(10,36,80,.15)}
+  .tab-login{background:#e6edf7;border:1px solid #d3deee;box-shadow:inset 0 3px 8px rgba(10,36,80,.12)}
+  .tab-login button{font-weight:850;color:var(--muted)}
+  .tab-login button.aktif{background:linear-gradient(180deg,#ffffff,#e8f1fc);color:var(--navy);
+    box-shadow:0 6px 14px rgba(10,36,80,.16),inset 0 1px 0 #fff}
+  /* Modal + amaran + toast */
+  .modal{border-radius:24px;border:1px solid #c9d9f0;
+    box-shadow:0 34px 80px rgba(7,26,61,.38),inset 0 1px 0 #fff}
+  .modal-kepala{background:linear-gradient(180deg,#f2f7fe,#e6eefa);border-bottom:1px solid #d3deee}
+  .modal-kepala h2{font-weight:900}
+  .amaran{border-radius:16px;box-shadow:0 8px 20px rgba(10,36,80,.08),inset 0 1px 0 rgba(255,255,255,.7);line-height:1.6}
+  #toast{background:linear-gradient(180deg,#123a7a,#0a2450);color:#fff;border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 18px 40px rgba(7,26,61,.40),inset 0 1px 0 rgba(255,255,255,.3)}
+  .kaki{color:var(--muted)}
+  @media (max-width:720px){
+    .wrap{padding:14px 10px 48px}
+    .panel{padding:17px 15px 14px}
+    .kepala-sekolah{padding:19px 16px 17px 21px}
+    .stat .angka{font-size:1.8rem}
+    .nisbah-besar{font-size:1.65rem}
+  }
+}
+
 </style>
 </head>
 <body>
@@ -247,7 +381,7 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
 "use strict";
 /* ================= KEADAAN APP ================= */
 const state = {
-  user: null, token: "", demo: false,
+  user: null, token: "",
   headers: { guru: [], murid: [], ppm: [] },
   records: { guru: [], murid: [], ppm: [] },
   pengesahan: [], amaran: [],
@@ -395,7 +529,6 @@ function webAppUrl() {
   return WEB_APP_URL; // tertanam pada baris ke-5 — satu-satunya sumber data
 }
 async function api(action, payload) {
-  if (state.demo) return demoApi(action, payload || {});
   const url = webAppUrl();
   if (!url) throw new Error("Sambungan data belum ditetapkan dalam app. Hubungi Master Admin.");
   let res;
@@ -479,103 +612,6 @@ function rekodSekolah(jenis, kod) {
   return (state.records[jenis] || []).filter(r => kodNorm(r[kc]) === kodNorm(kod));
 }
 
-/* ================= MOD DEMO (data contoh rekaan) ================= */
-let demoDB = null;
-function binaDemoDB() {
-  const headers = {
-    guru: ["BIL", "NAMA_SEKOLAH", "KPUTAMA", "KODSEKOLAH", "NAMA", "JANTINA", "TELEFON", "JAWATAN", "OPSYEN_DOMINAN"],
-    murid: ["BIL", "NAMA_SEKOLAH", "KODSEKOLAH", "NAMA", "NOKP", "JANTINA", "NO_OKU", "KELAS", "PAPR"],
-    ppm: ["BIL", "NAMA_SEKOLAH", "KODSEKOLAH", "NAMA", "JANTINA", "JAWATAN", "TARAF_JAWATAN", "TELEFON"]
-  };
-  const sekolah = [
-    { kod: "DEMO01", nama: "SEKOLAH KEBANGSAAN CONTOH A (DEMO)", murid: 26, guru: 5, ppm: 2 },
-    { kod: "DEMO02", nama: "SEKOLAH MENENGAH KEBANGSAAN CONTOH B (DEMO)", murid: 52, guru: 9, ppm: 3 },
-    { kod: "DEMO03", nama: "SEKOLAH KEBANGSAAN CONTOH C (DEMO)", murid: 8, guru: 3, ppm: 1 },
-    { kod: "DEMO04", nama: "SEKOLAH KEBANGSAAN CONTOH D (DEMO)", murid: 39, guru: 4, ppm: 1 }
-  ];
-  const records = { guru: [], murid: [], ppm: [] };
-  sekolah.forEach(s => {
-    for (let i = 1; i <= s.murid; i++) records.murid.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "MURID CONTOH " + s.kod + "-" + i, NOKP: "150101020" + String(100 + i), JANTINA: i % 3 ? "L" : "P", NO_OKU: "LD020000000" + String(100 + i), KELAS: "PPKI " + (1 + Math.floor((i - 1) / 7)) });
-    for (let i = 1; i <= s.guru; i++) records.guru.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "GURU CONTOH " + s.kod + "-" + i, KPUTAMA: i === 1 ? "800101025555" : "8502020266" + String(10 + i), JANTINA: i % 2 ? "P" : "L", JAWATAN: i === 1 ? "PENOLONG KANAN PENDIDIKAN KHAS" : "GURU PEND KHAS INTEGRASI (PEMBELAJARAN)", OPSYEN_DOMINAN: "GURU PENDIDIKAN KHAS (KELAS INTEGRASI)", TELEFON: "01234567" + String(10 + i) });
-    for (let i = 1; i <= s.ppm; i++) records.ppm.push({ NAMA_SEKOLAH: s.nama, KODSEKOLAH: s.kod, NAMA: "PPM CONTOH " + s.kod + "-" + i, JANTINA: "P", JAWATAN: "PEMBANTU PENGURUSAN MURID (INTEGRASI)", TARAF_JAWATAN: "TETAP DAN BERPENCEN", TELEFON: "01345678" + String(10 + i) });
-  });
-  ["guru", "murid", "ppm"].forEach(j => records[j].forEach((r, i) => { r.BIL = String(i + 1); r._row = i + 2; }));
-  return { headers, records, pengesahan: [
-    { KODSEKOLAH: "DEMO02", NAMA_SEKOLAH: sekolah[1].nama, STATUS: "DISAHKAN", NAMA_PENGESAH: "GURU CONTOH DEMO02-1", JAWATAN_PENGESAH: "PENOLONG KANAN PENDIDIKAN KHAS", TARIKH_SAH: "16/12/2026 08:00:00", JUMLAH_MURID: "52", JUMLAH_GURU: "9", JUMLAH_PPM: "3", DIKEMASKINI_OLEH: "GURU CONTOH DEMO02-1", TARIKH_KEMASKINI: "16/12/2026 08:00:00" }
-  ] };
-}
-function demoTandaPerluSah(kod, user) {
-  const s = demoDB.pengesahan.find(p => p.KODSEKOLAH === kod);
-  const kira = j => demoDB.records[j].filter(r => r.KODSEKOLAH === kod).length;
-  const namaSekolah = (demoDB.records.murid.find(r => r.KODSEKOLAH === kod) || demoDB.records.guru.find(r => r.KODSEKOLAH === kod) || {}).NAMA_SEKOLAH || kod;
-  const nilai = { KODSEKOLAH: kod, NAMA_SEKOLAH: namaSekolah, STATUS: s && s.STATUS === "DISAHKAN" ? "PERLU_SAHKAN_SEMULA" : "BELUM_DISAHKAN",
-    NAMA_PENGESAH: s ? s.NAMA_PENGESAH : "", JAWATAN_PENGESAH: s ? s.JAWATAN_PENGESAH : "", TARIKH_SAH: s ? s.TARIKH_SAH : "",
-    JUMLAH_MURID: String(kira("murid")), JUMLAH_GURU: String(kira("guru")), JUMLAH_PPM: String(kira("ppm")),
-    DIKEMASKINI_OLEH: user.nama, TARIKH_KEMASKINI: new Date().toLocaleString("ms-MY") };
-  if (s) Object.assign(s, nilai); else demoDB.pengesahan.push(nilai);
-}
-async function demoApi(action, p) {
-  await new Promise(r => setTimeout(r, 120));
-  if (!demoDB) demoDB = binaDemoDB();
-  const gagal = mesej => { throw new Error(mesej); };
-  if (action === "loginMaster") {
-    if (String(p.password) !== "demo") gagal("Kata laluan demo tidak tepat. Untuk Mod Demo, kata laluan Master ialah: demo");
-    return { ok: true, token: "demo-master", user: { role: "master", kod: "", nama: "Master Admin", jawatan: "Master Admin" } };
-  }
-  if (action === "loginGuru") {
-    const g = demoDB.records.guru.find(r => kodNorm(r.KODSEKOLAH) === kodNorm(p.kod) && digits(r.KPUTAMA || r.NOKP) === digits(p.ic));
-    if (!g) gagal("Kod Sekolah atau No. Kad Pengenalan tidak tepat. (Demo: kod DEMO01, IC 800101025555)");
-    return { ok: true, token: "demo-guru-" + g.KODSEKOLAH, user: { role: "guru", kod: g.KODSEKOLAH, nama: g.NAMA, jawatan: g.JAWATAN } };
-  }
-  const user = state.user;
-  if (!user) gagal("Sesi log masuk sudah tamat. Sila log masuk semula.");
-  if (action === "getData") {
-    const tapis = j => user.role === "guru" ? demoDB.records[j].filter(r => r.KODSEKOLAH === user.kod) : demoDB.records[j];
-    return { ok: true, user, headers: demoDB.headers, records: { guru: tapis("guru"), murid: tapis("murid"), ppm: tapis("ppm") },
-      pengesahan: user.role === "guru" ? demoDB.pengesahan.filter(x => x.KODSEKOLAH === user.kod) : demoDB.pengesahan, tetapan: demoDB.tetapan || null, tetapanKelas: demoDB.tetapanKelas || {}, amaran: [] };
-  }
-  if (action === "simpanTetapan") {
-    if (user.role !== "master") gagal("Hanya Master Admin boleh ubah tetapan nisbah.");
-    demoDB.tetapan = p.tetapan;
-    return { ok: true, mesej: "Tetapan nisbah berjaya disimpan (Demo)." };
-  }
-  if (action === "simpanTetapanKelas") {
-    const kod = user.role === "guru" ? user.kod : kodNorm(p.kod);
-    demoDB.tetapanKelas = demoDB.tetapanKelas || {};
-    demoDB.tetapanKelas[kod] = p.namaKelas || [];
-    return { ok: true, mesej: "Tetapan kelas sekolah berjaya disimpan (Demo)." };
-  }
-  if (action === "saveRecord") {
-    const senarai = demoDB.records[p.sheet];
-    const rekod = { ...p.record };
-    if (user.role === "guru") rekod.KODSEKOLAH = user.kod;
-    const idx = senarai.findIndex(r => r._row === Number(rekod._row));
-    if (idx >= 0) senarai[idx] = { ...senarai[idx], ...rekod };
-    else { rekod._row = Math.max(1, ...senarai.map(r => r._row)) + 1; senarai.push(rekod); }
-    senarai.forEach((r, i) => r.BIL = String(i + 1));
-    demoTandaPerluSah(kodNorm(rekod.KODSEKOLAH), user);
-    return { ok: true, mesej: "Rekod berjaya disimpan (Demo)." };
-  }
-  if (action === "deleteRecord") {
-    const senarai = demoDB.records[p.sheet];
-    const idx = senarai.findIndex(r => r._row === Number(p.row));
-    if (idx < 0) gagal("Rekod tidak dijumpai.");
-    const kod = senarai[idx].KODSEKOLAH;
-    senarai.splice(idx, 1);
-    senarai.forEach((r, i) => r.BIL = String(i + 1));
-    demoTandaPerluSah(kod, user);
-    return { ok: true, mesej: "Rekod berjaya dipadam (Demo)." };
-  }
-  if (action === "sahkan") {
-    const kod = user.role === "guru" ? user.kod : kodNorm(p.kod);
-    demoTandaPerluSah(kod, user);
-    const s = demoDB.pengesahan.find(x => x.KODSEKOLAH === kod);
-    Object.assign(s, { STATUS: "DISAHKAN", NAMA_PENGESAH: p.nama, JAWATAN_PENGESAH: p.jawatan, TARIKH_SAH: new Date().toLocaleString("ms-MY") });
-    return { ok: true, mesej: "Data sekolah " + kod + " berjaya disahkan oleh " + p.nama + " (Demo)." };
-  }
-  gagal("Tindakan tidak dikenali.");
-}
-
 /* ================= PAPARAN: LOG MASUK ================= */
 function renderLogin() {
   $("#app").innerHTML = `
@@ -612,10 +648,11 @@ function renderLogin() {
           </div>
           <button class="btn btn-emas btn-blok" type="submit" ${state.memuat ? "disabled" : ""}>${state.memuat ? "Menyemak…" : "Log Masuk Master Admin"}</button>
         </form>`}
-        <p class="demo-nota">Belum deploy Google Sheet?<br>
-          <button class="btn btn-kecil" type="button" data-action="mod-demo" style="margin-top:8px">▶ Cuba Mod Demo (data contoh rekaan)</button><br>
-          <span style="font-size:.8rem">Demo guru: kod <b>DEMO01</b>, IC <b>800101025555</b> · Demo Master: kata laluan <b>demo</b></span>
-        </p>
+        <div class="bantuan-login" style="background:#e7f8ef;border:1px solid #b7e4c7;border-radius:14px;padding:14px;margin-top:18px">
+          <b style="color:#075e35">Tidak boleh log masuk?</b><br>
+          Sila WhatsApp Admin untuk bantuan.<br>
+          <a class="btn btn-hijau" style="margin-top:10px;text-decoration:none" href="https://wa.me/60124856642?text=Assalamualaikum%20Admin%2C%20saya%20tidak%20boleh%20log%20masuk%20Sistem%20Pengurusan%20Data%20PPKI.%20Kod%20sekolah%20saya%3A%20" target="_blank" rel="noopener">💬 WhatsApp Admin: 012-485 6642</a>
+        </div>
       </div>
     </div>
   </div>`;
@@ -628,7 +665,6 @@ async function selepasLogin(hasil) {
   state.user = hasil.user;
   sessionStorage.setItem("ppki_token", hasil.token);
   sessionStorage.setItem("ppki_user", JSON.stringify(hasil.user));
-  sessionStorage.setItem("ppki_demo", state.demo ? "1" : "");
   await muatData();
   if (state.user.role === "guru") { state.kodTerpilih = state.user.kod; state.paparan = "sekolah"; }
   else state.paparan = "dashboard";
@@ -641,7 +677,7 @@ async function loginMaster() {
     const hasil = await api("loginMaster", { password: kataLaluan });
     await selepasLogin(hasil);
     toast("Selamat datang, Master Admin.");
-  } catch (e) { toast(e.message, true); }
+  } catch (e) { toast(e.message + " Jika masih tidak boleh log masuk, WhatsApp Admin 012-485 6642.", true); }
   state.memuat = false;
   if (state.paparan === "login") renderLogin();
 }
@@ -652,15 +688,15 @@ async function loginGuru() {
     const hasil = await api("loginGuru", { kod, ic });
     await selepasLogin(hasil);
     toast("Selamat datang, " + state.user.nama + ".");
-  } catch (e) { toast(e.message, true); }
+  } catch (e) { toast(e.message + " Jika masih tidak boleh log masuk, WhatsApp Admin 012-485 6642.", true); }
   state.memuat = false;
   if (state.paparan === "login") renderLogin();
 }
 function logKeluar() {
-  state.user = null; state.token = ""; state.demo = false; demoDB = null;
+  state.user = null; state.token = "";
   state.records = { guru: [], murid: [], ppm: [] }; state.pengesahan = []; state.amaran = [];
   state.paparan = "login"; state.kodTerpilih = ""; state.tabLogin = "guru";
-  sessionStorage.removeItem("ppki_token"); sessionStorage.removeItem("ppki_user"); sessionStorage.removeItem("ppki_demo");
+  sessionStorage.removeItem("ppki_token"); sessionStorage.removeItem("ppki_user");
   render();
 }
 
@@ -671,7 +707,7 @@ function kepalaApp() {
   <header class="kepala"><div class="kepala-dalam">
     <div class="kepala-logo" aria-hidden="true">🎓</div>
     <div><h1>Sistem Pengurusan Data PPKI</h1>
-    <div class="sub">${state.demo ? "MOD DEMO — data contoh rekaan, bukan data sebenar" : "Data terus dari Google Sheet (guru · murid · ppm)"}</div></div>
+    <div class="sub">Data terus dari Google Sheet (guru · murid · ppm)</div></div>
     <div class="ruang"></div>
     <span class="pengguna-chip">${u.role === "master" ? "👑 Master Admin" : "👩‍🏫 " + esc(u.nama) + " · " + esc(u.kod)}</span>
     <button class="btn-keluar" type="button" data-action="segar">↻ Segar</button>
@@ -1177,11 +1213,14 @@ function modalSahkan() {
     const butang = e.target.querySelector("button[type=submit]");
     butang.disabled = true; butang.textContent = "Mengesahkan…";
     try {
-      const hasil = await api("sahkan", { kod: s.kod, nama: $("#namaPengesah").value.trim(), jawatan: $("#jawatanPengesah").value.trim() });
+      const namaPengesah = $("#namaPengesah").value.trim();
+      const jawatanPengesah = $("#jawatanPengesah").value.trim();
+      const hasil = await api("sahkan", { kod: s.kod, nama: namaPengesah, jawatan: jawatanPengesah });
       tutupModal();
       await muatData();
       render();
       toast(hasil.mesej);
+      modalReportSah(s.kod, namaPengesah, jawatanPengesah);
     } catch (err) {
       toast(err.message, true);
       butang.disabled = false; butang.textContent = "✅ Sahkan Sekarang";
@@ -1305,6 +1344,53 @@ function modalTetapanKelas() {
       toast(hasil.mesej);
     } catch (err) { toast(err.message, true); butang.disabled = false; butang.textContent = "💾 Simpan Tetapan Kelas"; }
   });
+}
+function reportPengesahanWhatsApp(s, namaPengesah, jawatanPengesah) {
+  const ks = kelasSebenar(s.kod);
+  const kelasTeks = ks.senarai.length
+    ? ks.senarai.map(k => k.nama + " (" + k.murid + " murid)").join(", ")
+    : namaKelasCadangan(s.kelas).join(", ");
+  const masa = new Date().toLocaleString("ms-MY", { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" });
+  return [
+    "Assalamualaikum dan salam sejahtera, Tuan/Puan Admin.",
+    "",
+    "*LAPORAN PENGESAHAN DATA PPKI*",
+    "",
+    "Dengan hormatnya dimaklumkan bahawa data sekolah berikut telah disemak dan disahkan:",
+    "",
+    "*Sekolah:* " + s.nama + " (" + s.kod + ")",
+    "*Peringkat:* Sekolah " + (s.peringkat === "RENDAH" ? "Rendah" : "Menengah"),
+    "*Murid:* " + s.murid + " orang",
+    "*Kelas:* " + s.kelas + " kelas — " + kelasTeks,
+    "*Murid layak PAPR:* " + s.papr + " orang",
+    "*Guru:* " + s.guru + " orang (perlu " + s.guruPerlu + " orang) — " + s.statusGuru.teks,
+    "*PPM:* " + s.ppm + " orang (layak " + s.ppmPerlu + " orang) — " + s.statusPpm.teks,
+    "*Nisbah guru : murid:* " + (s.nisbahGuru === null ? "tiada guru" : "1 : " + s.nisbahGuru.toFixed(1)),
+    "",
+    "*Disahkan oleh:* " + namaPengesah + " (" + jawatanPengesah + ")",
+    "*Tarikh dan masa:* " + masa,
+    "",
+    "Sekian, terima kasih atas perhatian dan kerjasama Tuan/Puan."
+  ].join("\n");
+}
+function modalReportSah(kod, namaPengesah, jawatanPengesah) {
+  const s = senaraiSekolah().find(x => x.kod === kod);
+  if (!s) return;
+  const report = reportPengesahanWhatsApp(s, namaPengesah, jawatanPengesah);
+  const pautan = "https://wa.me/" + WHATSAPP_ADMIN + "?text=" + encodeURIComponent(report);
+  bukaModal(`
+  <div class="kad modal" role="dialog" aria-modal="true" style="max-width:560px">
+    <div class="modal-kepala"><h2>✅ Data Berjaya Disahkan</h2>
+      <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
+    <div class="modal-badan">
+      <p style="line-height:1.65;margin:0 0 12px">Report terkini sekolah ini sudah dikarang. Tekan butang di bawah untuk hantar report ini kepada <b>WhatsApp Admin 012-485 6642</b>.</p>
+      <pre style="white-space:pre-wrap;font-family:inherit;font-size:.92rem;line-height:1.6;background:#f4f8ff;border:1px solid var(--garis);border-radius:14px;padding:14px 16px;margin:0">${esc(report)}</pre>
+    </div>
+    <div class="modal-kaki">
+      <button class="btn" type="button" data-action="tutup-modal">Tutup</button>
+      <a class="btn btn-hijau" style="text-decoration:none" href="${pautan}" target="_blank" rel="noopener">💬 Hantar Report ke WhatsApp Admin</a>
+    </div>
+  </div>`);
 }
 function modalPadam(jenis, row, nama) {
   bukaModal(`
@@ -1436,11 +1522,6 @@ document.addEventListener("click", async e => {
   if (!el) return;
   const action = el.dataset.action;
   if (action === "tab-login") { state.tabLogin = el.dataset.tab; renderLogin(); }
-  else if (action === "mod-demo") {
-    state.demo = true; demoDB = binaDemoDB();
-    toast("Mod Demo diaktifkan — data contoh rekaan sahaja. Log masuk seperti biasa.");
-    renderLogin();
-  }
   else if (action === "log-keluar") logKeluar();
   else if (action === "segar") {
     el.disabled = true;
@@ -1478,14 +1559,12 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") tutupModal()
     try {
       state.token = token;
       state.user = JSON.parse(userJson);
-      state.demo = sessionStorage.getItem("ppki_demo") === "1";
-      if (state.demo && !demoDB) demoDB = binaDemoDB();
       $("#app").innerHTML = `<div class="memuat"><div class="putaran"></div>Memuatkan data dari Google Sheet…</div>`;
       await muatData();
       if (state.user.role === "guru") { state.kodTerpilih = state.user.kod; state.paparan = "sekolah"; }
       else state.paparan = "dashboard";
     } catch (e) {
-      state.user = null; state.token = ""; state.demo = false; state.paparan = "login";
+      state.user = null; state.token = ""; state.paparan = "login";
     }
   }
   render();

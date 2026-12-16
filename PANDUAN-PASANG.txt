@@ -1,4 +1,4 @@
-SISTEM PENGURUSAN DATA PPKI v1.11 — PANDUAN PASANG
+SISTEM PENGURUSAN DATA PPKI v1.14 — PANDUAN PASANG
 ==================================================
 
 FAIL DALAM ZIP INI
@@ -94,10 +94,6 @@ CARA LOG MASUK
                  (mesti sama dengan kolum KPUTAMA dalam tab "guru").
                  Guru hanya boleh buka, edit dan sahkan data sekolah
                  sendiri sahaja.
-- Mod Demo     : untuk cuba app sebelum deploy. Data contoh rekaan.
-                 Demo guru: kod DEMO01, IC 800101025555.
-                 Demo Master: kata laluan "demo" (kata laluan sebenar hanya ada dalam Code.gs).
-                 Data demo tidak menyentuh Google Sheet anda.
 
 
 ALIRAN KERJA SEKOLAH
@@ -248,3 +244,20 @@ MURID PAPR DAN TETAPAN KELAS SEKOLAH (v1.11)
   Master Admin semua sekolah. Nama itu jadi pilihan medan Kelas
   semasa edit murid.
 - Code.gs v1.11 mesti deploy New version dahulu.
+
+
+LOG MASUK DAN BANTUAN (v1.12)
+----------------------------
+Mod Demo telah dibuang. Pengguna log masuk dengan data sebenar
+sahaja. Jika tidak boleh log masuk, skrin log masuk ada butang
+WhatsApp Admin 012-485 6642 untuk minta bantuan.
+
+
+REPORT WHATSAPP SELEPAS PENGESAHAN (v1.13)
+-----------------------------------------
+Nombor WhatsApp Admin: 012-485 6642. Selepas data sekolah
+disahkan, app karang report ringkas dan padat dengan ayat sopan
+(sekolah, peringkat, murid, kelas, murid PAPR, guru, PPM, nisbah,
+status, nama/jawatan pengesah, tarikh) dan paparkan pratonton.
+Tekan "Hantar Report ke WhatsApp Admin" — WhatsApp dibuka dengan
+report siap ditaip, kemudian tekan butang hantar dalam WhatsApp.
