@@ -1,4 +1,4 @@
-SISTEM PENGURUSAN DATA PPKI v1.26 — PANDUAN PASANG
+SISTEM PENGURUSAN DATA PPKI v1.28 — PANDUAN PASANG
 ==================================================
 
 FAIL DALAM ZIP INI
@@ -297,3 +297,13 @@ TAG BUKAN PROGRAM PENDIDIKAN KHAS KEKAL (v1.24)
   laporan nyatakan bilangan sekolah Program PPKI dan bukan
   program. Kad Sekolah di dashboard dan bar Ringkasan Status
   turut tunjuk bilangan bukan program.
+
+DATABASE TIDAK DIDEDAHKAN SEPENUHNYA (v1.27)
+-------------------------------------------
+- Mesej ralat yang sebelum ini menyebut nama sheet kini ayat
+  neutral ("data belum lengkap dalam sistem", "hubungi Admin").
+- Modal pengesahan tidak lagi menyebut sheet pengesahan.
+- Semakan kesihatan backend (buka URL Web App) kini hanya
+  lapor app + versi; struktur data tidak lagi didedahkan.
+- Code.gs v1.27 mesti deploy New version; index.html dan
+  sw.js v1.27 ganti dalam repo dan hard refresh.

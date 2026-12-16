@@ -42,20 +42,13 @@ var NAMA_ALIASES = ['NAMA', 'NAMA_PENUH'];
 
 // ===== PINTU MASUK =====
 function doGet(e) {
+  // Semakan kesihatan sahaja: jangan dedah struktur atau kandungan
+  // pangkalan data kepada sesiapa yang membuka URL ini.
   try {
-    var ss = getSpreadsheet_();
-    var status = {};
-    [SHEET_GURU, SHEET_MURID, SHEET_PPM].forEach(function (nama) {
-      var sh = findSheet_(ss, nama);
-      status[nama] = sh ? { ada: true, baris: Math.max(0, sh.getLastRow() - 1), header: readHeaders_(sh) } : { ada: false };
-    });
-    var guruSheet = findSheet_(ss, SHEET_GURU);
-    var icAda = guruSheet ? !!findColumn_(readHeaders_(guruSheet), IC_ALIASES) : false;
-    var passwordAda = false;
-    try { passwordAda = kataLaluanMaster_() !== null; } catch (x) {}
-    return jsonOut_({ ok: true, app: 'Sistem Pengurusan Data PPKI', versi: '1.0', sheet: status, kolumIcGuruAda: icAda, kataLaluanMasterAda: passwordAda });
+    getSpreadsheet_();
+    return jsonOut_({ ok: true, app: 'Sistem Pengurusan Data PPKI', versi: '1.27' });
   } catch (err) {
-    return jsonOut_({ ok: false, ralat: String(err && err.message || err) });
+    return jsonOut_({ ok: false, ralat: 'Sistem tidak dapat dicapai buat masa ini. Sila hubungi Admin.' });
   }
 }
 
@@ -77,7 +70,7 @@ function doPost(e) {
     else hasil = { ok: false, ralat: 'Tindakan tidak dikenali: ' + action };
     return jsonOut_(hasil);
   } catch (err) {
-    return jsonOut_({ ok: false, ralat: String(err && err.message || err) });
+    return jsonOut_({ ok: false, ralat: 'Ralat sistem. Sila cuba lagi atau hubungi Admin.' });
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
@@ -131,10 +124,10 @@ function loginGuru_(body) {
   var headers = readHeaders_(sh);
   var icCol = findColumn_(headers, IC_ALIASES);
   if (!icCol) {
-    return { ok: false, kodRalat: 'IC_TIADA', ralat: 'Kolum KPUTAMA (no. KP guru) belum ada dalam sheet "guru". Master Admin perlu pastikan kolum KPUTAMA ada (format Teks) dahulu sebelum guru boleh log masuk.' };
+    return { ok: false, kodRalat: 'IC_TIADA', ralat: 'Data guru belum lengkap untuk log masuk. Sila hubungi Admin.' };
   }
   var kodCol = findColumn_(headers, KOD_ALIASES);
-  if (!kodCol) return { ok: false, ralat: 'Kolum KODSEKOLAH tidak dijumpai dalam sheet "guru".' };
+  if (!kodCol) return { ok: false, ralat: 'Data guru belum lengkap untuk log masuk. Sila hubungi Admin.' };
   var data = readRecords_(sh, headers);
   for (var i = 0; i < data.length; i++) {
     var r = data[i];
@@ -145,7 +138,7 @@ function loginGuru_(body) {
     }
   }
   Utilities.sleep(800);
-  return { ok: false, ralat: 'Kod Sekolah atau No. Kad Pengenalan tidak tepat. Pastikan IC itu milik salah seorang guru sekolah berkenaan dalam sheet "guru".' };
+  return { ok: false, ralat: 'Kod Sekolah atau No. Kad Pengenalan tidak tepat. Pastikan IC itu milik salah seorang guru sekolah berkenaan dalam sistem.' };
 }
 
 // ===== DATA =====
@@ -197,7 +190,7 @@ function saveRecord_(body) {
   var rekod = body.record || {};
   var ss = getSpreadsheet_();
   var sh = findSheet_(ss, peta[kunci]);
-  if (!sh) return { ok: false, ralat: 'Sheet "' + peta[kunci] + '" tidak dijumpai.' };
+  if (!sh) return { ok: false, ralat: 'Data tidak dijumpai dalam sistem. Sila hubungi Admin.' };
   var headers = readHeaders_(sh);
   // Kolum baharu yang dihantar app (cth KELAS untuk murid) ditambah automatik
   // di hujung sheet jika belum wujud.
@@ -209,7 +202,7 @@ function saveRecord_(body) {
   });
   var kodCol = findColumn_(headers, KOD_ALIASES);
   var namaCol = findColumn_(headers, NAMA_ALIASES);
-  if (!kodCol) return { ok: false, ralat: 'Kolum KODSEKOLAH tidak dijumpai dalam sheet "' + peta[kunci] + '".' };
+  if (!kodCol) return { ok: false, ralat: 'Data belum lengkap dalam sistem. Sila hubungi Admin.' };
 
   var kodBaharu = normalizeKod_(rekod[kodCol]);
   if (user.role === 'guru') kodBaharu = user.kod; // guru hanya boleh simpan untuk sekolah sendiri
@@ -246,7 +239,7 @@ function deleteRecord_(body) {
   if (!peta[kunci]) return { ok: false, ralat: 'Jenis rekod tidak sah.' };
   var ss = getSpreadsheet_();
   var sh = findSheet_(ss, peta[kunci]);
-  if (!sh) return { ok: false, ralat: 'Sheet "' + peta[kunci] + '" tidak dijumpai.' };
+  if (!sh) return { ok: false, ralat: 'Data tidak dijumpai dalam sistem. Sila hubungi Admin.' };
   var headers = readHeaders_(sh);
   var kodCol = findColumn_(headers, KOD_ALIASES);
   var row = parseInt(body.row, 10);
@@ -403,7 +396,7 @@ function tandatangan_(teks) {
 function getSpreadsheet_() {
   if (SPREADSHEET_ID) return SpreadsheetApp.openById(SPREADSHEET_ID);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) throw new Error('Google Sheet tidak dijumpai. Buka Apps Script dari Google Sheet data (Extensions > Apps Script) atau isi SPREADSHEET_ID dalam Code.gs.');
+  if (!ss) throw new Error('Pangkalan data tidak dijumpai. Sila hubungi Admin sistem.');
   return ss;
 }
 function findSheet_(ss, nama) {

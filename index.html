@@ -2,8 +2,8 @@
 <html lang="ms">
 <head>
 <script>
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz1s0Prvn_j4VV0XWB2jJzbX-ZGSafkt-jmb-dEXUDdpsRLZHg53HJLiZOREGunalTRRw/exec"; // URL sambungan data — semua data merujuk URL ini sahaja (baris ke-5)
-const APP_VERSION = "1.26";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRn5pMhQkEzej3E8mqdU0GUKwnTwCCJx3zzahgwCKZs0teB9kn-2RWWhm8UA-vqs_KdQ/exec"; // URL sambungan data — semua data merujuk URL ini sahaja (baris ke-5)
+const APP_VERSION = "1.28";
 const WHATSAPP_ADMIN = "60124856642"; // 012-485 6642
 const PAUTAN_APP = "https://milokopi01.github.io/data-pemberatan-murid-guru-ppm/";
 </script>
@@ -16,6 +16,8 @@ const PAUTAN_APP = "https://milokopi01.github.io/data-pemberatan-murid-guru-ppm/
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
 :root{
   --navy:#0b2a5b; --navy2:#123a7a; --biru:#1b6ac9; --cyan:#19a7ce; --emas:#c9a227; --emas2:#e8c95a;
   --latar:#eef2f8; --kad:#ffffff; --teks:#16233a; --muted:#5b6b84; --garis:#dbe4f0;
@@ -773,6 +775,102 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
   }
 }
 
+
+/* ===== 3D WHITE CRYSTAL & HOLOGRAPHIC TECH ===== */
+@media screen{
+  body{font-family:'Plus Jakarta Sans',"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#0f172a;
+    background:linear-gradient(160deg,#F8FAFC 0%,#eef2f7 45%,#E2E8F0 100%);background-attachment:fixed}
+  body:before{display:block;content:"";position:fixed;inset:-40% -20%;pointer-events:none;z-index:0;opacity:.55;
+    background:
+      linear-gradient(rgba(100,150,220,.16) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(100,150,220,.16) 1px,transparent 1px);
+    background-size:54px 54px;transform:perspective(720px) rotateX(58deg) translateY(24%);
+    transform-origin:center bottom;
+    -webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 55%,transparent 96%);
+    mask-image:linear-gradient(180deg,transparent 8%,#000 55%,transparent 96%);
+    animation:crystalGrid 7s linear infinite}
+  @keyframes crystalGrid{from{background-position:0 0,0 0}to{background-position:0 54px,0 0}}
+  h1,h2,h3,.stat .angka,.nisbah-besar,.sel-angka{font-family:'Plus Jakarta Sans',"Segoe UI",system-ui,Arial,sans-serif}
+  .kad,.panel,.stat,.nisbah-kad,.kepala-sekolah,.rekod-baris,.modal,.login-kad{
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);
+    border:1.5px solid rgba(255,255,255,.95);
+    border-bottom-color:#c3cede;border-right-color:#d3dce9;
+    border-radius:22px;
+    box-shadow:0 25px 50px -12px rgba(15,23,42,.15),0 10px 24px -8px rgba(15,23,42,.10),
+      inset 0 1.5px 0 #ffffff,inset 0 -2px 0 rgba(148,163,184,.28),inset 1.5px 0 0 rgba(255,255,255,.75)}
+  .kad,.rekod-baris{position:relative;transition:transform .18s ease,box-shadow .18s ease}
+  .kad:hover,.rekod-baris:hover{transform:translateY(-3px);
+    box-shadow:0 34px 64px -14px rgba(15,23,42,.20),0 14px 30px -10px rgba(15,23,42,.12),
+      inset 0 1.5px 0 #ffffff,inset 0 -2px 0 rgba(148,163,184,.28),0 0 0 1px rgba(103,232,249,.35)}
+  /* garis imbasan holografik pada bucu kad */
+  .kad:before,.login-kad:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+    background:linear-gradient(130deg,rgba(34,211,238,.85),rgba(167,139,250,.75) 32%,transparent 52%,transparent 68%,rgba(34,211,238,.65));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;
+    background-size:220% 220%;animation:holoShimmer 6s ease-in-out infinite alternate}
+  @keyframes holoShimmer{from{background-position:0% 0%}to{background-position:100% 100%}}
+  .panel>h2:before{background:linear-gradient(180deg,#67e8f9,#a78bfa);box-shadow:0 3px 10px rgba(103,232,249,.55)}
+  .stat:before{background:linear-gradient(90deg,#22d3ee,#818cf8,#a78bfa)}
+  .stat.emas:before{background:linear-gradient(90deg,#f4dc8a,#c9a227,#67e8f9)}
+  .stat.hijau:before{background:linear-gradient(90deg,#34d399,#22d3ee,#818cf8)}
+  .kepala{background:rgba(255,255,255,.82);backdrop-filter:blur(24px) saturate(1.3);
+    -webkit-backdrop-filter:blur(24px) saturate(1.3);
+    border-bottom:1.5px solid rgba(255,255,255,.95);
+    box-shadow:0 18px 40px -14px rgba(15,23,42,.22),inset 0 -2px 0 rgba(148,163,184,.25),0 1px 0 rgba(103,232,249,.45)}
+  .kepala h1{color:#0f2a5c;text-shadow:none}
+  .kepala .sub{color:#5b6b84}
+  .pengguna-chip{background:linear-gradient(180deg,#ffffff,#eef3fb);border:1.5px solid #dbe4f0;color:#0f2a5c;
+    box-shadow:0 8px 18px -8px rgba(15,23,42,.25),inset 0 1px 0 #fff}
+  .btn-keluar{background:linear-gradient(180deg,#ffffff,#eef3fb);border:1.5px solid #dbe4f0;color:#0f2a5c;
+    box-shadow:0 4px 0 rgba(15,23,42,.16),0 10px 20px -8px rgba(15,23,42,.25),inset 0 1px 0 #fff}
+  .btn{border-radius:14px;font-weight:800;
+    box-shadow:0 5px 0 rgba(15,23,42,.18),0 16px 28px -10px rgba(15,23,42,.28),inset 0 1.5px 0 rgba(255,255,255,.85);
+    transition:transform .08s ease,box-shadow .08s ease,filter .15s ease}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+  .btn:active{transform:translateY(2px);
+    box-shadow:0 1px 0 rgba(15,23,42,.18),0 6px 14px -8px rgba(15,23,42,.30),inset 0 2px 6px rgba(15,23,42,.18)}
+  input[type=text],input[type=password],input[type=tel],input[type=search],input[type=number],select,textarea{
+    background:rgba(255,255,255,.9);border:1.5px solid #dbe4f0;border-bottom-color:#b9c7dc;color:#0f172a;
+    box-shadow:inset 0 3px 8px rgba(15,23,42,.07),0 1px 0 #fff}
+  input:focus,select:focus,textarea:focus{border-color:#22d3ee;
+    box-shadow:inset 0 3px 8px rgba(15,23,42,.05),0 0 0 4px rgba(34,211,238,.20),0 0 18px rgba(167,139,250,.25)}
+  .jadual-balut{border:1.5px solid rgba(255,255,255,.95);border-bottom-color:#c3cede;border-radius:20px;
+    box-shadow:0 25px 50px -14px rgba(15,23,42,.16),inset 0 1.5px 0 #fff}
+  table.jadual tbody tr{background:rgba(255,255,255,.72)}
+  table.jadual tbody tr:nth-child(even){background:rgba(241,246,252,.85)}
+  table.jadual tbody tr:hover{background:rgba(224,242,254,.92);box-shadow:inset 3px 0 0 #22d3ee}
+  .tajuk-bahagian{background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1.5px solid rgba(255,255,255,.95);border-left:6px solid #22d3ee;
+    box-shadow:0 18px 36px -14px rgba(15,23,42,.18),inset 0 1.5px 0 #fff}
+  .bahagian-sekolah:last-child .tajuk-bahagian{border-left-color:#c9a227;
+    background:rgba(255,251,235,.88)}
+  .lencana{box-shadow:0 6px 14px -6px rgba(15,23,42,.25),inset 0 1px 0 rgba(255,255,255,.85)}
+  /* Paparan hadapan kristal putih */
+  .login-balut{background:linear-gradient(160deg,#F8FAFC,#eef2f7 48%,#E2E8F0)}
+  .nebula{opacity:.28;filter:blur(72px)}
+  .bintang{opacity:.35}
+  .orbit{border-color:rgba(34,211,238,.35)}
+  .orbit.o2{border-color:rgba(167,139,250,.30)}
+  .grid-angkasa{background:
+      linear-gradient(rgba(100,150,220,.22) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(100,150,220,.22) 1px,transparent 1px);
+    background-size:56px 34px}
+  .login-kad{color:#0f172a}
+  .login-kepala{background:transparent;border-bottom:1.5px solid rgba(219,228,240,.9)}
+  .login-kepala h1{color:#0f2a5c}
+  .login-kepala p{color:#5b6b84}
+  .login-badan label.lbl{color:#0f2a5c}
+  .login-badan .bantuan{color:#5b6b84}
+  .login-badan input[type=text],.login-badan input[type=password]{
+    background:rgba(255,255,255,.92);border:1.5px solid #dbe4f0;border-bottom-color:#b9c7dc;color:#0f172a}
+  .login-badan input::placeholder{color:#94a3b8}
+  .memuat-full{background:linear-gradient(160deg,#F8FAFC,#eef2f7 48%,#E2E8F0)}
+  @media (prefers-reduced-motion:reduce){
+    body:before,.kad:before,.login-kad:before{animation:none!important}
+  }
+}
+
 </style>
 </head>
 <body>
@@ -928,7 +1026,7 @@ function kiraSekolah(s) {
   };
 }
 
-/* ================= SAMBUNGAN GOOGLE SHEET ================= */
+/* ================= SAMBUNGAN PANGKALAN DATA ================= */
 function webAppUrl() {
   return WEB_APP_URL; // tertanam pada baris ke-5 — satu-satunya sumber data
 }
@@ -1402,7 +1500,7 @@ function detailRekod(jenis, r) {
     if (r.JANTINA) bahagian.push("Jantina: " + r.JANTINA);
     if (r.TELEFON) bahagian.push("Tel: " + r.TELEFON);
   }
-  // Medan tambahan lain dalam sheet tetap dipaparkan (kecuali yang sudah ditunjuk)
+  // Medan tambahan lain dalam data tetap dipaparkan (kecuali yang sudah ditunjuk)
   const sudah = ["BIL", "NAMA", "NAMA_SEKOLAH", "KODSEKOLAH", "KOD_SEKOLAH", "KPUTAMA", "NOKP", "NO_OKU", "JANTINA", "JAWATAN", "TELEFON", "OPSYEN_DOMINAN", "TARAF_JAWATAN", "KELAS", "PAPR"];
   (state.headers[jenis] || []).forEach(h => {
     if (!sudah.includes(h) && r[h]) bahagian.push(labelMedan(h) + ": " + r[h]);
@@ -1668,7 +1766,7 @@ function modalSahkan() {
           <input type="text" id="namaPengesah" required placeholder="Taip nama penuh pengesah" value="${state.user.role === "guru" ? esc(state.user.nama) : ""}"></div>
         <div class="medan"><label class="lbl" for="jawatanPengesah">Jawatan Pengesah *</label>
           <input type="text" id="jawatanPengesah" required placeholder="Contoh: Penolong Kanan Pendidikan Khas" value="${state.user.role === "guru" ? esc(state.user.jawatan) : ""}"></div>
-        <div class="bantuan">Nama, jawatan dan masa pengesahan akan direkodkan dalam sheet <b>pengesahan</b> dan boleh dilihat oleh Master Admin. Jika data diedit selepas ini, status akan bertukar kepada "Perlu sahkan semula".</div>
+        <div class="bantuan">Nama, jawatan dan masa pengesahan akan direkodkan dalam sistem dan boleh dilihat oleh Master Admin. Jika data diedit selepas ini, status akan bertukar kepada "Perlu sahkan semula".</div>
       </div>
       <div class="modal-kaki">
         <button class="btn" type="button" data-action="tutup-modal">Batal</button>
