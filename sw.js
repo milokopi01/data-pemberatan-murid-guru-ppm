@@ -1,7 +1,7 @@
-/* Sistem Pengurusan Data PPKI — Service Worker v1.17
+/* Sistem Pengurusan Data PPKI — Service Worker v1.20
    Cache kulit app sahaja. Data Google Sheet TIDAK dicache —
    semua panggilan ke script.google.com sentiasa pergi ke rangkaian. */
-const CACHE = "pengurusan-data-ppki-v1-17";
+const CACHE = "pengurusan-data-ppki-v1-20";
 const FAIL_KULIT = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
