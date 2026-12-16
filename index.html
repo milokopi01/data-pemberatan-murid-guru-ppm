@@ -2,9 +2,10 @@
 <html lang="ms">
 <head>
 <script>
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzaEaApPDFMfAyElV2n4zqJ3VbffDu7TBxLW2sVvL_y4S450A6kQNqCLsvLInmo60MPeA/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
-const APP_VERSION = "1.14";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRn5pMhQkEzej3E8mqdU0GUKwnTwCCJx3zzahgwCKZs0teB9kn-2RWWhm8UA-vqs_KdQ/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
+const APP_VERSION = "1.17";
 const WHATSAPP_ADMIN = "60124856642"; // 012-485 6642
+const PAUTAN_APP = "https://milokopi01.github.io/data-pemberatan-murid-guru-ppm/";
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -369,6 +370,235 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
   }
 }
 
+
+/* ===== PAPARAN HADAPAN ANGKASA LEPAS BERANIMASI ===== */
+@media screen{
+  .login-balut{position:relative;min-height:100vh;overflow:hidden;padding:26px 14px;
+    background:radial-gradient(1200px 700px at 50% -20%,#1b3a7d 0%,#0a1e4a 45%,#040b24 78%,#02061a 100%)}
+  .angkasa{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .nebula{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+  .nebula.n1{width:640px;height:640px;left:-180px;top:-220px;
+    background:radial-gradient(circle at 35% 35%,rgba(56,150,255,.85),rgba(24,80,220,.35) 55%,transparent 72%);
+    animation:nebulaGerak 26s ease-in-out infinite alternate}
+  .nebula.n2{width:720px;height:720px;right:-260px;top:6%;
+    background:radial-gradient(circle at 40% 40%,rgba(150,90,255,.75),rgba(80,40,190,.32) 55%,transparent 72%);
+    animation:nebulaGerak 32s ease-in-out infinite alternate-reverse}
+  .nebula.n3{width:560px;height:560px;left:32%;bottom:-320px;
+    background:radial-gradient(circle at 40% 40%,rgba(20,200,220,.65),rgba(10,110,180,.28) 55%,transparent 72%);
+    animation:nebulaGerak 38s ease-in-out infinite alternate}
+  @keyframes nebulaGerak{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,46px) scale(1.14)}}
+  .bintang{position:absolute;inset:-60px 0;background-repeat:repeat;will-change:transform,opacity}
+  .bintang.b1{background-image:
+    radial-gradient(1.6px 1.6px at 22px 34px,#fff,transparent 60%),
+    radial-gradient(1.2px 1.2px at 130px 90px,#cfe6ff,transparent 60%),
+    radial-gradient(1.8px 1.8px at 210px 40px,#fff,transparent 60%),
+    radial-gradient(1.1px 1.1px at 300px 150px,#ffe9b0,transparent 60%),
+    radial-gradient(1.4px 1.4px at 90px 190px,#fff,transparent 60%),
+    radial-gradient(1.2px 1.2px at 360px 210px,#cfe6ff,transparent 60%);
+    background-size:420px 260px;animation:bintangNaik 70s linear infinite,bintangKelip 3.4s ease-in-out infinite alternate}
+  .bintang.b2{background-image:
+    radial-gradient(2.2px 2.2px at 60px 70px,#fff,transparent 60%),
+    radial-gradient(1.7px 1.7px at 240px 130px,#bfe0ff,transparent 60%),
+    radial-gradient(2px 2px at 390px 60px,#fff,transparent 60%),
+    radial-gradient(1.5px 1.5px at 170px 260px,#ffe9b0,transparent 60%),
+    radial-gradient(1.8px 1.8px at 470px 220px,#fff,transparent 60%);
+    background-size:560px 340px;animation:bintangNaik 110s linear infinite,bintangKelip 4.6s ease-in-out infinite alternate-reverse}
+  .bintang.b3{background-image:
+    radial-gradient(3px 3px at 120px 120px,#fff,transparent 60%),
+    radial-gradient(2.6px 2.6px at 520px 300px,#d6ecff,transparent 60%),
+    radial-gradient(2.8px 2.8px at 760px 110px,#fff,transparent 60%);
+    background-size:900px 460px;animation:bintangNaik 160s linear infinite,bintangKelip 5.8s ease-in-out infinite alternate}
+  @keyframes bintangNaik{from{transform:translateY(0)}to{transform:translateY(-260px)}}
+  @keyframes bintangKelip{from{opacity:.55}to{opacity:1}}
+  .planet{position:absolute;width:190px;height:190px;right:7%;top:9%;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#bfe3ff 0%,#4f9be0 34%,#1c56b8 62%,#0a2c70 100%);
+    box-shadow:0 0 70px rgba(80,170,255,.55),inset -26px -20px 54px rgba(2,10,40,.75),inset 12px 10px 30px rgba(255,255,255,.35);
+    animation:planetApung 9s ease-in-out infinite alternate}
+  .planet .cincin{position:absolute;left:50%;top:50%;width:330px;height:92px;border-radius:50%;
+    border:9px solid rgba(238,210,122,.75);border-top-color:rgba(238,210,122,.22);
+    transform:translate(-50%,-50%) rotate(-16deg);
+    box-shadow:0 0 26px rgba(238,210,122,.45),inset 0 0 18px rgba(238,210,122,.35)}
+  @keyframes planetApung{from{transform:translateY(-12px)}to{transform:translateY(16px)}}
+  .orbit{position:absolute;left:50%;top:50%;border:1px dashed rgba(150,200,255,.30);border-radius:50%;
+    transform:translate(-50%,-50%) rotate(-14deg);will-change:transform}
+  .orbit.o1{width:760px;height:760px;animation:orbitPusing 46s linear infinite}
+  .orbit.o2{width:1040px;height:1040px;border-color:rgba(238,210,122,.20);animation:orbitPusing 78s linear infinite reverse}
+  .orbit span{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff,#54c8ff 60%,#1763c4);
+    box-shadow:0 0 18px rgba(84,200,255,.95),0 0 42px rgba(84,200,255,.55)}
+  .orbit.o2 span{background:radial-gradient(circle at 35% 35%,#fff,#eed27a 60%,#c9a227);
+    box-shadow:0 0 18px rgba(238,210,122,.95),0 0 42px rgba(238,210,122,.55)}
+  @keyframes orbitPusing{from{transform:translate(-50%,-50%) rotate(-14deg)}to{transform:translate(-50%,-50%) rotate(346deg)}}
+  .grid-angkasa{position:absolute;left:-20%;right:-20%;bottom:-6%;height:34%;
+    background:
+      linear-gradient(rgba(84,200,255,.20) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(84,200,255,.20) 1px,transparent 1px);
+    background-size:56px 34px;transform:perspective(520px) rotateX(62deg);transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%);
+    animation:gridGerak 3.2s linear infinite}
+  @keyframes gridGerak{from{background-position:0 0,0 0}to{background-position:0 34px,0 0}}
+  /* Kad kaca teknologi tinggi */
+  .login-kad{position:relative;z-index:2;max-width:480px;border-radius:28px;
+    background:linear-gradient(165deg,rgba(20,48,105,.82),rgba(8,24,60,.88) 55%,rgba(6,18,48,.92));
+    border:1px solid rgba(140,195,255,.45);
+    box-shadow:0 34px 90px rgba(0,0,10,.65),0 0 0 1px rgba(255,255,255,.06) inset,
+      0 0 64px rgba(56,150,255,.28),inset 0 1px 0 rgba(255,255,255,.28);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    animation:kadMasuk .7s cubic-bezier(.2,.9,.25,1.15) both}
+  @keyframes kadMasuk{from{opacity:0;transform:translateY(34px) scale(.965)}to{opacity:1;transform:none}}
+  .login-kepala{background:transparent;border-bottom:1px solid rgba(140,195,255,.28);text-align:left}
+  .login-kepala h1{color:#fff;font-size:1.85rem;line-height:1.18;
+    text-shadow:0 0 22px rgba(84,200,255,.55),0 3px 14px rgba(0,0,0,.5)}
+  .login-kepala p{color:#bcd6f7}
+  .login-logo{background:linear-gradient(160deg,#ffffff,#cfe6ff);border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 0 30px rgba(84,200,255,.65),0 12px 26px rgba(0,0,0,.4),inset 0 -4px 0 rgba(10,36,80,.16);
+    animation:logoApung 4.5s ease-in-out infinite alternate}
+  @keyframes logoApung{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+  .login-badan label.lbl{color:#dceeff}
+  .login-badan .bantuan{color:#9fc0e8}
+  .login-badan .bantuan b{color:#d8ecff}
+  .login-badan input[type=text],.login-badan input[type=password]{
+    background:rgba(6,20,52,.72);border:1.5px solid rgba(140,195,255,.42);color:#fff;
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.08)}
+  .login-badan input::placeholder{color:#7fa3cf}
+  .login-badan input:focus{border-color:#54c8ff;
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.4),0 0 0 4px rgba(84,200,255,.22),0 0 22px rgba(84,200,255,.35)}
+  .tab-login{background:rgba(6,20,52,.66);border:1px solid rgba(140,195,255,.35);
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.45)}
+  .tab-login button{color:#9fc0e8}
+  .tab-login button.aktif{background:linear-gradient(180deg,#2b7fe0,#0d3f8f);color:#fff;
+    box-shadow:0 6px 16px rgba(20,100,220,.5),0 0 18px rgba(84,200,255,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+  .login-badan .btn-utama{background:linear-gradient(180deg,#35a7ff,#0d4fc4 55%,#0a2c70);border-color:#54c8ff;
+    box-shadow:0 5px 0 #061a3d,0 16px 32px rgba(20,110,255,.45),0 0 26px rgba(84,200,255,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+  .login-badan .btn-emas{box-shadow:0 5px 0 #8a6d14,0 16px 32px rgba(201,162,39,.4),0 0 24px rgba(238,210,122,.35),inset 0 1px 0 rgba(255,255,255,.65)}
+  .bantuan-login{background:rgba(10,60,44,.55)!important;border:1px solid rgba(80,230,170,.45)!important;
+    color:#c9f5e2;box-shadow:0 0 24px rgba(32,220,150,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+  .bantuan-login b{color:#8ff2c4!important}
+  @media (max-width:720px){
+    .planet{width:118px;height:118px;right:-34px;top:4%}
+    .planet .cincin{width:205px;height:58px;border-width:6px}
+    .orbit.o1{width:520px;height:520px}.orbit.o2{width:720px;height:720px}
+    .login-kepala h1{font-size:1.55rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .nebula,.bintang,.planet,.orbit,.grid-angkasa,.login-logo,.login-kad{animation:none!important}
+  }
+}
+
+
+/* ===== TEMA TEKNOLOGI TINGGI ANGKASA — KESELURUHAN APP ===== */
+@media screen{
+  body{color:#e6f0ff;background:
+    radial-gradient(1100px 620px at 88% -10%,rgba(56,150,255,.34),transparent 62%),
+    radial-gradient(900px 560px at -12% 8%,rgba(150,90,255,.26),transparent 58%),
+    radial-gradient(820px 620px at 50% 118%,rgba(20,200,220,.18),transparent 62%),
+    linear-gradient(180deg,#0a1e4a 0%,#061638 42%,#030b26 100%);
+    background-attachment:fixed}
+  body:before{content:"";position:fixed;inset:-60px 0;pointer-events:none;z-index:0;opacity:.8;
+    background-image:
+      radial-gradient(1.6px 1.6px at 22px 34px,#fff,transparent 60%),
+      radial-gradient(1.2px 1.2px at 170px 110px,#cfe6ff,transparent 60%),
+      radial-gradient(1.9px 1.9px at 300px 50px,#fff,transparent 60%),
+      radial-gradient(1.2px 1.2px at 420px 190px,#ffe9b0,transparent 60%),
+      radial-gradient(1.5px 1.5px at 90px 260px,#fff,transparent 60%),
+      radial-gradient(1.3px 1.3px at 520px 300px,#cfe6ff,transparent 60%);
+    background-size:620px 380px;animation:bintangNaik 90s linear infinite}
+  .wrap{position:relative;z-index:1}
+  .kepala{position:sticky;z-index:40;background:linear-gradient(115deg,rgba(4,14,40,.94),rgba(10,36,90,.92) 55%,rgba(16,70,160,.9));
+    border-bottom:2px solid rgba(84,200,255,.65);box-shadow:0 16px 40px rgba(0,0,20,.55),0 0 34px rgba(56,150,255,.25);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .kad{background:linear-gradient(165deg,rgba(22,52,112,.78),rgba(9,26,64,.86) 58%,rgba(7,20,52,.9));
+    border:1px solid rgba(140,195,255,.38);color:#e6f0ff;
+    box-shadow:0 24px 54px rgba(0,0,18,.5),0 0 34px rgba(56,150,255,.14),inset 0 1px 0 rgba(255,255,255,.2);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  h1,h2,h3{color:#fff}
+  .panel>h2{border-bottom:1px solid rgba(140,195,255,.28);text-shadow:0 0 18px rgba(84,200,255,.4)}
+  .huraian,.bantuan,.kaki{color:#a9c4e8}
+  .huraian b,.bantuan b{color:#eaf4ff}
+  label.lbl{color:#dceeff}
+  input[type=text],input[type=password],input[type=tel],input[type=search],input[type=number],select,textarea{
+    background:rgba(5,18,48,.78);border:1.5px solid rgba(140,195,255,.4);color:#fff;
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.45)}
+  input::placeholder,textarea::placeholder{color:#7fa3cf}
+  input:focus,select:focus,textarea:focus{border-color:#54c8ff;
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.4),0 0 0 4px rgba(84,200,255,.2),0 0 20px rgba(84,200,255,.32)}
+  select option{color:#14243e}
+  .btn{background:linear-gradient(180deg,rgba(46,96,180,.9),rgba(14,44,102,.95));color:#eaf4ff;
+    border-color:rgba(140,195,255,.5);box-shadow:0 4px 0 rgba(2,8,30,.8),0 12px 24px rgba(0,0,20,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+  .btn-utama{background:linear-gradient(180deg,#35a7ff,#0d4fc4 58%,#0a2c70);border-color:#54c8ff;color:#fff;
+    box-shadow:0 5px 0 #04122e,0 16px 30px rgba(20,110,255,.42),0 0 24px rgba(84,200,255,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-tag{background:linear-gradient(180deg,rgba(120,80,220,.85),rgba(62,34,140,.95));border-color:rgba(190,160,255,.65);color:#f2eaff;
+    box-shadow:0 4px 0 rgba(20,6,50,.85),0 10px 20px rgba(90,50,200,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-merah{background:linear-gradient(180deg,rgba(150,40,40,.85),rgba(96,20,20,.95));color:#ffe9e6;border-color:rgba(255,160,150,.55)}
+  .stat .angka{color:#fff;text-shadow:0 0 20px rgba(84,200,255,.5)}
+  .stat .label{color:#9fd8ff}
+  .stat .nota{color:#a9c4e8}
+  .bar-landasan{background:rgba(5,18,48,.8);box-shadow:inset 0 2px 6px rgba(0,0,0,.55)}
+  .bar-baris span{color:#dceeff}
+  .bar-baris b{color:#fff}
+  /* Bahagian sekolah */
+  .bahagian-sekolah{margin-top:26px}
+  .tajuk-bahagian{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.12rem;font-weight:900;color:#fff;
+    padding:12px 16px;border-radius:15px;margin:0 0 12px;
+    background:linear-gradient(100deg,rgba(23,99,196,.55),rgba(10,36,90,.35) 60%,transparent);
+    border:1px solid rgba(140,195,255,.35);border-left:6px solid #54c8ff;
+    box-shadow:0 10px 26px rgba(0,0,20,.35),inset 0 1px 0 rgba(255,255,255,.18);
+    text-shadow:0 0 16px rgba(84,200,255,.45)}
+  .kira-bahagian{font-size:.8rem;font-weight:850;color:#04122e;background:linear-gradient(180deg,#aee6ff,#54c8ff);
+    padding:3px 11px;border-radius:999px;box-shadow:0 0 16px rgba(84,200,255,.55)}
+  .bahagian-sekolah:last-child .tajuk-bahagian{border-left-color:#eed27a;
+    background:linear-gradient(100deg,rgba(150,110,20,.5),rgba(70,50,8,.32) 60%,transparent)}
+  .bahagian-sekolah:last-child .kira-bahagian{background:linear-gradient(180deg,#f7e6a8,#eed27a);
+    box-shadow:0 0 16px rgba(238,210,122,.55)}
+  /* Jadual kaca bercahaya */
+  .jadual-balut{border:1px solid rgba(140,195,255,.38);border-radius:18px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(0,0,20,.42),0 0 28px rgba(56,150,255,.12)}
+  table.jadual th{background:linear-gradient(180deg,#174a96,#0a2450);color:#cfe9ff;
+    border-bottom:2px solid rgba(84,200,255,.7);letter-spacing:1px}
+  table.jadual td{border-bottom:1px solid rgba(140,195,255,.16);color:#e6f0ff}
+  table.jadual tbody tr{background:rgba(10,30,72,.55)}
+  table.jadual tbody tr:nth-child(even){background:rgba(16,44,102,.55)}
+  table.jadual tbody tr:hover{background:rgba(28,78,168,.62);box-shadow:inset 3px 0 0 #54c8ff}
+  .nama-sekolah{color:#fff;font-weight:850;text-decoration:none}
+  .nama-sekolah:hover{color:#aee6ff;text-shadow:0 0 14px rgba(84,200,255,.6)}
+  .kod-sekolah,.sel-sub{color:#9fc0e8}
+  .sel-angka{color:#fff;font-weight:900;text-shadow:0 0 14px rgba(84,200,255,.4)}
+  .l-program{background:linear-gradient(180deg,#f7e6a8,#eed27a);color:#4a3800;border-color:#c9a227;
+    box-shadow:0 0 16px rgba(238,210,122,.5)}
+  .kosong{color:#a9c4e8;border:1.5px dashed rgba(140,195,255,.4);background:rgba(8,24,60,.5);border-radius:16px}
+  /* Halaman sekolah */
+  .kepala-sekolah h2{color:#fff;text-shadow:0 0 20px rgba(84,200,255,.45)}
+  .kepala-sekolah .huraian{color:#a9c4e8}
+  .nisbah-kad h3{color:#9fd8ff}
+  .nisbah-besar{color:#fff;text-shadow:0 0 18px rgba(84,200,255,.5)}
+  .baris-info{border-bottom:1px dashed rgba(140,195,255,.25)}
+  .baris-info .label{color:#a9c4e8}
+  .baris-info .nilai{color:#fff}
+  .tab-rekod button{background:linear-gradient(180deg,rgba(30,66,138,.9),rgba(12,36,88,.95));color:#a9c4e8;
+    border-color:rgba(140,195,255,.4)}
+  .tab-rekod button.aktif{background:linear-gradient(180deg,#35a7ff,#0d4fc4);color:#fff;border-color:#54c8ff;
+    box-shadow:0 5px 0 #04122e,0 14px 26px rgba(20,110,255,.4),0 0 22px rgba(84,200,255,.38)}
+  .rekod-baris{background:linear-gradient(165deg,rgba(24,56,120,.75),rgba(10,28,68,.88));
+    border:1px solid rgba(140,195,255,.34);box-shadow:0 12px 28px rgba(0,0,20,.42),inset 0 1px 0 rgba(255,255,255,.16)}
+  .rekod-baris:hover{box-shadow:0 18px 36px rgba(0,0,20,.5),0 0 24px rgba(56,150,255,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+  .rekod-baris .nama{color:#fff}
+  .rekod-baris .detail{color:#a9c4e8}
+  .rekod-baris .detail b{color:#eaf4ff}
+  /* Modal gelap */
+  .modal{background:linear-gradient(165deg,rgba(22,52,112,.97),rgba(8,24,60,.98));border:1px solid rgba(140,195,255,.5);
+    color:#e6f0ff;box-shadow:0 36px 90px rgba(0,0,16,.7),0 0 44px rgba(56,150,255,.3)}
+  .modal-kepala{background:linear-gradient(180deg,rgba(40,88,172,.7),rgba(16,44,102,.7));
+    border-bottom:1px solid rgba(140,195,255,.35)}
+  .modal-kepala h2{color:#fff}
+  .modal .bantuan{color:#a9c4e8}
+  .amaran{background:rgba(90,64,8,.55);border:1px solid rgba(238,210,122,.5);color:#ffeec2}
+  .amaran.merah{background:rgba(110,26,26,.55);border-color:rgba(255,160,150,.55);color:#ffd9d4}
+  .amaran.hijau{background:rgba(10,70,50,.55);border-color:rgba(80,230,170,.5);color:#c9f5e2}
+  #toast{background:linear-gradient(180deg,#174a96,#0a2450);border:1px solid rgba(140,195,255,.55);
+    box-shadow:0 18px 44px rgba(0,0,20,.6),0 0 28px rgba(56,150,255,.35)}
+  @media (prefers-reduced-motion:reduce){body:before{animation:none!important}}
+}
+
 </style>
 </head>
 <body>
@@ -616,6 +846,14 @@ function rekodSekolah(jenis, kod) {
 function renderLogin() {
   $("#app").innerHTML = `
   <div class="login-balut">
+    <div class="angkasa" aria-hidden="true">
+      <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+      <div class="bintang b1"></div><div class="bintang b2"></div><div class="bintang b3"></div>
+      <div class="planet"><span class="cincin"></span></div>
+      <div class="orbit o1"><span></span></div>
+      <div class="orbit o2"><span></span></div>
+      <div class="grid-angkasa"></div>
+    </div>
     <div class="kad login-kad">
       <div class="login-kepala">
         <div class="login-logo" aria-hidden="true">🎓</div>
@@ -747,6 +985,51 @@ function tapisSekolah(senarai) {
   };
   return hasil.sort(kunci[state.susun] || kunci.kod);
 }
+function adaProgramPpki(s) {
+  const p = (state.tetapan && state.tetapan.program) || {};
+  return p[kodNorm(s.kod)] === true;
+}
+async function tagProgramPpki(kod) {
+  const semasa = tetapan();
+  const program = Object.assign({}, (state.tetapan && state.tetapan.program) || {});
+  const kunci = kodNorm(kod);
+  if (program[kunci]) delete program[kunci]; else program[kunci] = true;
+  const baharu = { RENDAH: semasa.RENDAH, MENENGAH: semasa.MENENGAH, asasGuru: semasa.asasGuru, program };
+  try {
+    const hasil = await api("simpanTetapan", { tetapan: baharu });
+    state.tetapan = baharu;
+    render();
+    toast(program[kunci]
+      ? "Sekolah ditag Buka Program Pendidikan Khas — kini di bahagian bawah sekali."
+      : "Tag Program Pendidikan Khas dibuang.");
+  } catch (err) { toast(err.message, true); }
+}
+function barisSekolahDashboard(s) {
+  const sah = statusSah(s);
+  const bertag = adaProgramPpki(s);
+  return `
+          <tr>
+            <td class="sel-sekolah" data-label="Sekolah"><button type="button" class="nama-sekolah pautan-sekolah" data-action="buka-sekolah" data-kod="${esc(s.kod)}" title="Buka dan kemaskini data sekolah ini">${esc(s.nama)}</button><div class="kod-sekolah">${esc(s.kod)} · ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"}</div>
+            ${bertag ? '<div style="margin-top:6px"><span class="lencana l-program">🎓 Buka Program PPKI</span></div>' : ""}
+            ${state.user.role === "master" ? `<div style="margin-top:7px"><button class="btn btn-kecil btn-tag" type="button" data-action="tag-program" data-kod="${esc(s.kod)}">${bertag ? "Buang Tag Program" : "🏷️ Tag Buka Program PPKI"}</button>
+            <button class="btn btn-kecil btn-hijau" type="button" data-action="mesej-guru" data-kod="${esc(s.kod)}" style="margin-top:6px">💬 Mesej Guru (WhatsApp)</button></div>` : ""}</td>
+            <td class="tengah" data-label="Murid & Kelas"><div class="sel-angka">${s.murid} murid</div><div class="sel-sub">${s.kelas} kelas sepatutnya dibuka<br>PAPR: <b>${s.papr} murid</b></div>${s.muridMelebihiGuru || s.muridMelebihiPpm ? '<div style="margin-top:5px"><span class="lencana l-merah">Melebihi kapasiti</span></div>' : ""}</td>
+            <td class="tengah" data-label="Guru"><div class="sel-angka">${s.guru} / ${s.guruPerlu}</div><div class="sel-sub">Nisbah ${s.nisbahGuru === null ? "—" : "1 : " + s.nisbahGuru.toFixed(1)}</div><div style="margin-top:5px"><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></div></td>
+            <td class="tengah" data-label="PPM"><div class="sel-angka">${s.ppm} / ${s.ppmPerlu}</div><div class="sel-sub">Nisbah ${s.nisbahPpm === null ? "—" : "1 : " + s.nisbahPpm.toFixed(1)}</div><div style="margin-top:5px"><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></div></td>
+            <td class="tengah" data-label="Pengesahan"><span class="lencana ${sah.kelas}">${sah.teks}</span>${s.pengesahan && s.pengesahan.NAMA_PENGESAH ? `<div class="sel-sub" style="margin-top:5px">${esc(s.pengesahan.NAMA_PENGESAH)}<br>${esc(s.pengesahan.TARIKH_SAH || "")}</div>` : ""}</td>
+            <td data-label=""><button class="btn btn-kecil btn-utama" type="button" data-action="buka-sekolah" data-kod="${esc(s.kod)}">Buka</button></td>
+          </tr>`;
+}
+function jadualSekolahDashboard(senarai) {
+  return `<div class="jadual-balut"><table class="jadual">
+        <colgroup><col class="k-sekolah"><col class="k-murid"><col class="k-guru"><col class="k-ppm"><col class="k-sah"><col class="k-buka"></colgroup>
+        <thead><tr>
+          <th>Sekolah</th><th class="tengah">Murid &amp; Kelas</th>
+          <th class="tengah">Guru Ada / Perlu</th><th class="tengah">PPM Ada / Perlu</th>
+          <th class="tengah">Pengesahan</th><th></th>
+        </tr></thead>
+        <tbody>${senarai.map(barisSekolahDashboard).join("")}</tbody></table></div>`;
+}
 function renderDashboard() {
   const semua = senaraiSekolah();
   const jumlah = semua.reduce((a, s) => ({ murid: a.murid + s.murid, guru: a.guru + s.guru, ppm: a.ppm + s.ppm, papr: a.papr + s.papr }), { murid: 0, guru: 0, ppm: 0, papr: 0 });
@@ -811,25 +1094,21 @@ function renderDashboard() {
         <button class="btn" type="button" data-action="tetapan-nisbah">⚙️ Tetapan Nisbah</button>
         <button class="btn btn-utama" type="button" data-action="tambah-sekolah">＋ Tambah Rekod Sekolah Baharu</button>
       </div>
-      <p class="bantuan">Menunjukkan <b>${senarai.length}</b> daripada ${semua.length} sekolah.</p>
-      ${senarai.length ? `
-      <div class="jadual-balut"><table class="jadual">
-        <colgroup><col class="k-sekolah"><col class="k-murid"><col class="k-guru"><col class="k-ppm"><col class="k-sah"><col class="k-buka"></colgroup>
-        <thead><tr>
-          <th>Sekolah</th><th class="tengah">Murid &amp; Kelas</th>
-          <th class="tengah">Guru Ada / Perlu</th><th class="tengah">PPM Ada / Perlu</th>
-          <th class="tengah">Pengesahan</th><th></th>
-        </tr></thead>
-        <tbody>${senarai.map(s => { const sah = statusSah(s); return `
-          <tr>
-            <td class="sel-sekolah" data-label="Sekolah"><button type="button" class="nama-sekolah pautan-sekolah" data-action="buka-sekolah" data-kod="${esc(s.kod)}" title="Buka dan kemaskini data sekolah ini">${esc(s.nama)}</button><div class="kod-sekolah">${esc(s.kod)} · ${s.peringkat === "RENDAH" ? "Rendah" : "Menengah"}</div></td>
-            <td class="tengah" data-label="Murid & Kelas"><div class="sel-angka">${s.murid} murid</div><div class="sel-sub">${s.kelas} kelas sepatutnya dibuka<br>PAPR: <b>${s.papr} murid</b></div>${s.muridMelebihiGuru || s.muridMelebihiPpm ? '<div style="margin-top:5px"><span class="lencana l-merah">Melebihi kapasiti</span></div>' : ""}</td>
-            <td class="tengah" data-label="Guru"><div class="sel-angka">${s.guru} / ${s.guruPerlu}</div><div class="sel-sub">Nisbah ${s.nisbahGuru === null ? "—" : "1 : " + s.nisbahGuru.toFixed(1)}</div><div style="margin-top:5px"><span class="lencana ${s.statusGuru.kelas}">${esc(s.statusGuru.teks)}</span></div></td>
-            <td class="tengah" data-label="PPM"><div class="sel-angka">${s.ppm} / ${s.ppmPerlu}</div><div class="sel-sub">Nisbah ${s.nisbahPpm === null ? "—" : "1 : " + s.nisbahPpm.toFixed(1)}</div><div style="margin-top:5px"><span class="lencana ${s.statusPpm.kelas}">${esc(s.statusPpm.teks)}</span></div></td>
-            <td class="tengah" data-label="Pengesahan"><span class="lencana ${sah.kelas}">${sah.teks}</span>${s.pengesahan && s.pengesahan.NAMA_PENGESAH ? `<div class="sel-sub" style="margin-top:5px">${esc(s.pengesahan.NAMA_PENGESAH)}<br>${esc(s.pengesahan.TARIKH_SAH || "")}</div>` : ""}</td>
-            <td data-label=""><button class="btn btn-kecil btn-utama" type="button" data-action="buka-sekolah" data-kod="${esc(s.kod)}">Buka</button></td>
-          </tr>`; }).join("")}
-        </tbody></table></div>` : `<div class="kosong"><span class="ikon">🔍</span>Tiada sekolah sepadan dengan carian / tapisan ini.</div>`}
+      <p class="bantuan">Menunjukkan <b>${senarai.length}</b> daripada ${semua.length} sekolah · <b>${semua.filter(adaProgramPpki).length}</b> sekolah ditag Buka Program Pendidikan Khas. Master Admin tekan <b>Tag Buka Program PPKI</b> pada sekolah yang membuka program — sekolah itu turun duduk di bahagian bawah sekali.</p>
+      ${(() => {
+        const belumTag = senarai.filter(x => !adaProgramPpki(x));
+        const bertag = senarai.filter(adaProgramPpki);
+        const bahagian = (tajuk, ikon, isi, nota) => `
+        <div class="bahagian-sekolah">
+          <h3 class="tajuk-bahagian">${ikon} ${tajuk} <span class="kira-bahagian">${isi.length} sekolah</span></h3>
+          ${nota ? `<p class="huraian" style="margin:2px 0 12px">${nota}</p>` : ""}
+          ${isi.length ? jadualSekolahDashboard(isi) : `<div class="kosong"><span class="ikon">🔍</span>Tiada sekolah dalam bahagian ini untuk carian / tapisan semasa.</div>`}
+        </div>`;
+        return bahagian("Sekolah Rendah", "🏫", belumTag.filter(x => x.peringkat === "RENDAH"))
+          + bahagian("Sekolah Menengah", "🎒", belumTag.filter(x => x.peringkat === "MENENGAH"))
+          + bahagian("Sekolah Buka Program Pendidikan Khas (PPKI)", "🎓", bertag,
+              "Sekolah yang ditag oleh Master Admin sebagai membuka Program Pendidikan Khas duduk di bahagian bawah sekali ini — Rendah: " + bertag.filter(x => x.peringkat === "RENDAH").length + " · Menengah: " + bertag.filter(x => x.peringkat === "MENENGAH").length + ".");
+      })()}
     </section>
     ${kaedahHtml()}
     <p class="kaki">Sistem Pengurusan Data PPKI v${APP_VERSION} · Data disimpan dalam Google Sheet anda · ${tarikhHariIni()}</p>
@@ -1055,6 +1334,7 @@ function renderSekolah() {
         <button class="btn btn-hijau" type="button" data-action="buka-sahkan">✅ Sahkan Data</button>
         <button class="btn" type="button" data-action="cetak-sekolah">🖨️ Cetak Laporan Sekolah</button>
         <button class="btn" type="button" data-action="tetapan-kelas">⚙️ Tetapan Kelas Sekolah</button>
+        ${state.user.role === "master" ? `<button class="btn btn-hijau" type="button" data-action="mesej-guru" data-kod="${esc(s.kod)}">💬 Mesej Guru Sekolah Ini (WhatsApp)</button>` : ""}
       </div>
     </section>
     <nav class="tab-rekod">
@@ -1392,6 +1672,60 @@ function modalReportSah(kod, namaPengesah, jawatanPengesah) {
     </div>
   </div>`);
 }
+function noWhatsApp(telefon) {
+  let d = digits(telefon);
+  if (!d) return "";
+  if (d.startsWith("60")) return d;
+  if (d.startsWith("0")) return "60" + d.slice(1);
+  return "60" + d;
+}
+function modalMesejGuru(kod) {
+  const s = senaraiSekolah().find(x => x.kod === kod);
+  if (!s) return;
+  const guru = state.records.guru.filter(r => kodNorm(r.KODSEKOLAH) === kodNorm(kod));
+  const adaTel = guru.filter(r => digits(r.TELEFON).length >= 9);
+  const mesejAsal = [
+    "Assalamualaikum dan salam sejahtera, Cikgu.",
+    "",
+    "Dengan hormatnya dimaklumkan bahawa data murid, guru dan PPM bagi *" + s.nama + " (" + s.kod + ")* dalam Sistem Pengurusan Data PPKI masih belum disahkan.",
+    "",
+    "Mohon jasa baik Cikgu untuk menyemak dan mengemaskini maklumat murid (termasuk nama kelas dan tag murid layak PAPR), guru serta PPM, seterusnya membuat *pengesahan data secepat mungkin* melalui pautan aplikasi berikut:",
+    "",
+    PAUTAN_APP,
+    "",
+    "Log masuk menggunakan Kod Sekolah dan No. Kad Pengenalan Cikgu. Selepas pengesahan dibuat, sila hantar report yang dikarang oleh aplikasi kepada WhatsApp Admin.",
+    "",
+    "Kerjasama dan perhatian Cikgu amat kami hargai. Sekian, terima kasih."
+  ].join("\n");
+  bukaModal(`
+  <div class="kad modal" role="dialog" aria-modal="true" style="max-width:640px">
+    <div class="modal-kepala"><h2>💬 Mesej WhatsApp kepada Guru</h2>
+      <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
+    <div class="modal-badan">
+      <p class="huraian" style="margin-top:0"><b>${esc(s.nama)} (${esc(s.kod)})</b> — ${guru.length} guru, ${adaTel.length} ada nombor telefon. Semak dan ubah ayat mesej di bawah jika perlu, kemudian hantar kepada guru satu demi satu dengan butang WhatsApp setiap guru.</p>
+      <div class="medan"><label class="lbl" for="mesejGuru">Ayat mesej (boleh diubah sebelum hantar)</label>
+        <textarea id="mesejGuru" rows="11">${esc(mesejAsal)}</textarea></div>
+      <div id="senaraiGuruWa"></div>
+      ${guru.length - adaTel.length > 0 ? `<div class="amaran" style="margin-top:12px">⚠️ ${guru.length - adaTel.length} guru tiada nombor telefon dalam data dan tidak dapat dimesej. Kemaskini kolum TELEFON guru berkenaan dahulu.</div>` : ""}
+    </div>
+    <div class="modal-kaki">
+      <button class="btn" type="button" data-action="tutup-modal">Tutup</button>
+    </div>
+  </div>`);
+  const lukisSenarai = () => {
+    const mesej = $("#mesejGuru").value;
+    $("#senaraiGuruWa").innerHTML = adaTel.length ? adaTel.map(r => `
+      <div class="rekod-baris" style="margin-bottom:9px">
+        <div class="rekod-info"><div class="nama">${esc(r.NAMA || "")}</div>
+        <div class="detail">${esc(r.JAWATAN || "Guru")} · ${esc(r.TELEFON || "")}</div></div>
+        <a class="btn btn-kecil btn-hijau" style="text-decoration:none" target="_blank" rel="noopener"
+           href="https://wa.me/${noWhatsApp(r.TELEFON)}?text=${encodeURIComponent(mesej)}">💬 WhatsApp</a>
+      </div>`).join("")
+      : `<div class="kosong"><span class="ikon">📵</span>Tiada guru sekolah ini yang ada nombor telefon dalam data.</div>`;
+  };
+  lukisSenarai();
+  $("#mesejGuru").addEventListener("input", lukisSenarai);
+}
 function modalPadam(jenis, row, nama) {
   bukaModal(`
   <div class="kad modal" role="dialog" aria-modal="true" style="max-width:460px">
@@ -1543,6 +1877,8 @@ document.addEventListener("click", async e => {
   else if (action === "padam-rekod") modalPadam(el.dataset.jenis, Number(el.dataset.row), el.dataset.nama);
   else if (action === "buka-sahkan") modalSahkan();
   else if (action === "tetapan-nisbah") modalTetapanNisbah();
+  else if (action === "tag-program") tagProgramPpki(el.dataset.kod);
+  else if (action === "mesej-guru") modalMesejGuru(el.dataset.kod);
   else if (action === "tetapan-kelas") modalTetapanKelas();
   else if (action === "tag-papr") tagPapr(el);
   else if (action === "cetak-keseluruhan") cetakKeseluruhan();

@@ -1,4 +1,4 @@
-SISTEM PENGURUSAN DATA PPKI v1.14 — PANDUAN PASANG
+SISTEM PENGURUSAN DATA PPKI v1.17 — PANDUAN PASANG
 ==================================================
 
 FAIL DALAM ZIP INI
@@ -261,3 +261,26 @@ disahkan, app karang report ringkas dan padat dengan ayat sopan
 status, nama/jawatan pengesah, tarikh) dan paparkan pratonton.
 Tekan "Hantar Report ke WhatsApp Admin" — WhatsApp dibuka dengan
 report siap ditaip, kemudian tekan butang hantar dalam WhatsApp.
+
+
+TAG PROGRAM PENDIDIKAN KHAS + BAHAGIAN SEKOLAH (v1.16)
+-----------------------------------------------------
+Dashboard diasingkan: Sekolah Rendah, Sekolah Menengah, dan di
+bawah sekali Sekolah Buka Program Pendidikan Khas (PPKI).
+Master Admin tekan "Tag Buka Program PPKI" pada sekolah yang
+membuka program; sekolah itu turun ke bahagian bawah sekali.
+Tag disimpan dalam tab tetapan Google Sheet. Tekan "Buang Tag
+Program" untuk kembalikan sekolah ke bahagian Rendah/Menengah.
+Code.gs v1.16 perlu deploy New version.
+
+
+MESEJ WHATSAPP PUKAL KEPADA GURU (v1.17)
+----------------------------------------
+Master Admin tekan "Mesej Guru (WhatsApp)" pada sekolah di
+dashboard atau halaman sekolah. App karang ayat sopan minta
+pengesahan data secepat mungkin berserta link aplikasi.
+Admin boleh semak dan ubah ayat dalam kotak mesej dahulu;
+pautan WhatsApp setiap guru dikemas kini serta-merta.
+Tekan butang WhatsApp pada setiap guru untuk hantar (WhatsApp
+dibuka dengan mesej siap ditaip, tekan hantar dalam WhatsApp).
+Guru tanpa nombor telefon disenaraikan sebagai amaran.

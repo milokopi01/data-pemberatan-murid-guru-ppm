@@ -515,11 +515,18 @@ function simpanTetapan_(body) {
     t[peringkat[i]] = p;
   }
   t.asasGuru = t.asasGuru === 'norma' ? 'norma' : 'ideal';
+  var programBersih = {};
+  if (t.program && typeof t.program === 'object') {
+    Object.keys(t.program).forEach(function (kod) {
+      if (t.program[kod] === true) programBersih[String(kod).trim().toUpperCase()] = true;
+    });
+  }
+  t.program = programBersih;
   var ss = getSpreadsheet_();
   var sh = findSheet_(ss, SHEET_TETAPAN);
   if (!sh) sh = ss.insertSheet(SHEET_TETAPAN);
   sh.getRange('A1').setValue(JSON.stringify(t));
-  return { ok: true, mesej: 'Tetapan nisbah berjaya disimpan dalam Google Sheet.' };
+  return { ok: true, mesej: 'Tetapan berjaya disimpan dalam Google Sheet.' };
 }
 
 
