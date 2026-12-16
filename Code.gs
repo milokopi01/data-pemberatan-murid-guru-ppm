@@ -111,7 +111,7 @@ function kataLaluanMaster_() {
 function loginMaster_(body) {
   var kataLaluanSebenar = kataLaluanMaster_();
   if (kataLaluanSebenar === null) {
-    return { ok: false, kodRalat: 'PASSWORD_TIADA', ralat: 'Kata laluan Master Admin belum ditetapkan. Cipta tab "password" dalam Google Sheet dan letak kata laluan dalam sel A1.' };
+    return { ok: false, kodRalat: 'PASSWORD_TIADA', ralat: 'Kata laluan Master Admin belum ditetapkan. Sila hubungi Admin sistem.' };
   }
   if (String(body.password || '').trim() !== kataLaluanSebenar) {
     Utilities.sleep(800);
@@ -127,7 +127,7 @@ function loginGuru_(body) {
   if (!kod || !ic) return { ok: false, ralat: 'Sila masukkan Kod Sekolah dan No. Kad Pengenalan.' };
   var ss = getSpreadsheet_();
   var sh = findSheet_(ss, SHEET_GURU);
-  if (!sh) return { ok: false, ralat: 'Sheet "guru" tidak dijumpai dalam Google Sheet.' };
+  if (!sh) return { ok: false, ralat: 'Data guru tidak dijumpai dalam sistem. Sila hubungi Admin.' };
   var headers = readHeaders_(sh);
   var icCol = findColumn_(headers, IC_ALIASES);
   if (!icCol) {
@@ -160,7 +160,7 @@ function getData_(body) {
     if (!sh) {
       hasil.headers[kunci] = [];
       hasil.records[kunci] = [];
-      hasil.amaran.push('Sheet "' + peta[kunci] + '" tidak dijumpai dalam Google Sheet.');
+      hasil.amaran.push('Data ' + kunci + ' tidak dijumpai dalam sistem.');
       return;
     }
     var headers = readHeaders_(sh);
@@ -174,7 +174,7 @@ function getData_(body) {
   });
   var guruHeaders = hasil.headers.guru || [];
   if (guruHeaders.length && !findColumn_(guruHeaders, IC_ALIASES)) {
-    hasil.amaran.push('Kolum KPUTAMA (no. KP) tiada dalam sheet "guru" — guru belum boleh log masuk dengan IC. Pastikan kolum KPUTAMA ada (format Teks) dalam Google Sheet.');
+    hasil.amaran.push('Kolum KPUTAMA (no. KP) tiada dalam data guru — guru belum boleh log masuk dengan IC.');
   }
   var psh = ensurePengesahanSheet_(ss);
   var pHeaders = readHeaders_(psh);
@@ -535,7 +535,7 @@ function simpanTetapan_(body) {
   var sh = findSheet_(ss, SHEET_TETAPAN);
   if (!sh) sh = ss.insertSheet(SHEET_TETAPAN);
   sh.getRange('A1').setValue(JSON.stringify(t));
-  return { ok: true, mesej: 'Tetapan berjaya disimpan dalam Google Sheet.' };
+  return { ok: true, mesej: 'Tetapan berjaya disimpan.' };
 }
 
 

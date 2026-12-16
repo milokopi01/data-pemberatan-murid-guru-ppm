@@ -2,8 +2,8 @@
 <html lang="ms">
 <head>
 <script>
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyheco2kquomDsTLGjUybgkalB-oAFSrli0g9glQl5DvNq50zoYAxC2wxONOue1_kXn3w/exec"; // URL Web App Google Apps Script — semua data merujuk URL ini sahaja (baris ke-5)
-const APP_VERSION = "1.25";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxRn5pMhQkEzej3E8mqdU0GUKwnTwCCJx3zzahgwCKZs0teB9kn-2RWWhm8UA-vqs_KdQ/exec"; // URL sambungan data — semua data merujuk URL ini sahaja (baris ke-5)
+const APP_VERSION = "1.26";
 const WHATSAPP_ADMIN = "60124856642"; // 012-485 6642
 const PAUTAN_APP = "https://milokopi01.github.io/data-pemberatan-murid-guru-ppm/";
 </script>
@@ -724,6 +724,55 @@ table.jadual .tengah{text-align:center} table.jadual th.tengah{text-align:center
   .bantuan-login b{color:#075e35!important}
 }
 
+
+/* ===== SKRIN LOADING CANGGIH ===== */
+@media screen{
+  .memuat-full{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px 18px;overflow:hidden;
+    background:radial-gradient(1000px 540px at 85% -10%,rgba(84,200,255,.28),transparent 62%),
+      radial-gradient(820px 480px at -10% 10%,rgba(201,162,39,.20),transparent 56%),
+      linear-gradient(180deg,#ffffff,#f2f6fc 55%,#e8eff8)}
+  .memuat-cahaya{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(84,200,255,.28),transparent 65%);filter:blur(24px);
+    animation:memuatDenyut 3.2s ease-in-out infinite alternate}
+  @keyframes memuatDenyut{from{transform:scale(.86);opacity:.55}to{transform:scale(1.12);opacity:1}}
+  .memuat-orbit{position:relative;width:190px;height:190px;margin-bottom:26px}
+  .memuat-orbit:before,.memuat-orbit:after{content:"";position:absolute;border-radius:50%}
+  .memuat-orbit:before{inset:0;border:2px dashed rgba(23,99,196,.45);animation:memuatPusing 9s linear infinite}
+  .memuat-orbit:after{inset:24px;border:2px solid rgba(201,162,39,.55);border-top-color:transparent;border-bottom-color:transparent;
+    animation:memuatPusing 5s linear infinite reverse}
+  @keyframes memuatPusing{to{transform:rotate(360deg)}}
+  .memuat-logo{position:absolute;left:50%;top:50%;width:104px;height:104px;transform:translate(-50%,-50%);
+    display:flex;align-items:center;justify-content:center;font-size:3.1rem;border-radius:30px;
+    background:linear-gradient(160deg,#ffffff,#dbe9fb);border:1px solid #c9d8ec;
+    box-shadow:0 24px 48px rgba(10,36,80,.24),0 0 42px rgba(84,200,255,.35),inset 0 1px 0 #fff,inset 0 -5px 0 rgba(10,36,80,.12);
+    animation:memuatApung 2.6s ease-in-out infinite alternate}
+  @keyframes memuatApung{from{transform:translate(-50%,-54%)}to{transform:translate(-50%,-46%)}}
+  .memuat-satelit{position:absolute;width:16px;height:16px;border-radius:50%;z-index:2}
+  .memuat-satelit.s1{left:50%;top:-8px;background:radial-gradient(circle at 35% 35%,#fff,#54c8ff 60%,#1763c4);
+    box-shadow:0 0 20px rgba(84,200,255,.9);animation:memuatOrbit1 4.5s linear infinite}
+  .memuat-satelit.s2{left:50%;top:16px;width:12px;height:12px;background:radial-gradient(circle at 35% 35%,#fff,#eed27a 60%,#c9a227);
+    box-shadow:0 0 18px rgba(238,210,122,.9);animation:memuatOrbit2 3.2s linear infinite reverse}
+  @keyframes memuatOrbit1{from{transform:rotate(0) translateY(-87px) rotate(0)}to{transform:rotate(360deg) translateY(-87px) rotate(-360deg)}}
+  @keyframes memuatOrbit2{from{transform:rotate(0) translateY(-63px) rotate(0)}to{transform:rotate(360deg) translateY(-63px) rotate(-360deg)}}
+  .memuat-tajuk{position:relative;font-size:2rem;font-weight:900;color:#0a2450;line-height:1.18;letter-spacing:-.4px}
+  .memuat-sub{position:relative;color:#52657f;font-size:1.02rem;margin:12px 0 20px}
+  .memuat-titik span{animation:memuatTitik 1.2s ease-in-out infinite}
+  .memuat-titik span:nth-child(2){animation-delay:.18s}
+  .memuat-titik span:nth-child(3){animation-delay:.36s}
+  @keyframes memuatTitik{0%,100%{opacity:.2}50%{opacity:1}}
+  .memuat-bar{position:relative;width:min(340px,82vw);height:12px;border-radius:999px;overflow:hidden;
+    background:#e0eaf6;box-shadow:inset 0 2px 6px rgba(10,36,80,.18)}
+  .memuat-bar-isi{height:100%;width:42%;border-radius:999px;
+    background:linear-gradient(90deg,#0a2450,#1763c4,#54c8ff,#eed27a);
+    box-shadow:0 0 18px rgba(84,200,255,.65);animation:memuatBar 1.5s ease-in-out infinite}
+  @keyframes memuatBar{0%{transform:translateX(-110%)}55%{transform:translateX(90%)}100%{transform:translateX(250%)}}
+  .memuat-nota{position:relative;color:#8aa0bc;font-size:.88rem;margin-top:14px}
+  @media (prefers-reduced-motion:reduce){
+    .memuat-cahaya,.memuat-orbit:before,.memuat-orbit:after,.memuat-logo,.memuat-satelit,.memuat-bar-isi,.memuat-titik span{animation:none!important}
+  }
+}
+
 </style>
 </head>
 <body>
@@ -745,7 +794,7 @@ const state = {
   kodTerpilih: "", tabRekod: "ringkasan",
   cari: "", tapisStatus: "semua", tapisPeringkat: "semua", susun: "kod",
   cariRekod: "",
-  tetapan: null, // tetapan nisbah dari Google Sheet (Master Admin sahaja boleh ubah)
+  tetapan: null, // tetapan nisbah dari pangkalan data (Master Admin sahaja boleh ubah)
   tetapanKelas: {}, // nama kelas setiap sekolah { kod: [nama,...] }
   memuat: false
 };
@@ -894,11 +943,11 @@ async function api(action, payload) {
       body: JSON.stringify({ action, token: state.token, ...(payload || {}) })
     });
   } catch (e) {
-    throw new Error("Tidak dapat menyambung ke Google Sheet. Semak sambungan internet anda.");
+    throw new Error("Tidak dapat menyambung ke pangkalan data. Semak sambungan internet anda.");
   }
   let data;
   try { data = await res.json(); }
-  catch (e) { throw new Error("Jawapan dari Google Apps Script tidak dapat dibaca. Pastikan deployment Web App ditetapkan kepada 'Anyone'."); }
+  catch (e) { throw new Error("Jawapan dari pelayan data tidak dapat dibaca. Sila cuba lagi atau hubungi Admin."); }
   if (!data.ok) {
     const err = new Error(data.ralat || "Ralat tidak diketahui.");
     err.kodRalat = data.kodRalat || "";
@@ -968,6 +1017,19 @@ function rekodSekolah(jenis, kod) {
 }
 
 /* ================= PAPARAN: LOG MASUK ================= */
+function paparMemuat() {
+  return `
+  <div class="memuat-full" role="status" aria-label="Memuatkan sistem">
+    <div class="memuat-cahaya"></div>
+    <div class="memuat-orbit"><span class="memuat-satelit s1"></span><span class="memuat-satelit s2"></span>
+      <div class="memuat-logo">🎓</div>
+    </div>
+    <h1 class="memuat-tajuk">Sistem Pengurusan<br>Data PPKI</h1>
+    <p class="memuat-sub">Memuatkan data murid, guru dan PPM<span class="memuat-titik"><span>.</span><span>.</span><span>.</span></span></p>
+    <div class="memuat-bar"><div class="memuat-bar-isi"></div></div>
+    <p class="memuat-nota">Sila tunggu sebentar…</p>
+  </div>`;
+}
 function renderLogin() {
   $("#app").innerHTML = `
   <div class="login-balut">
@@ -998,7 +1060,7 @@ function renderLogin() {
           <div class="medan">
             <label class="lbl" for="icGuru">No. Kad Pengenalan Guru</label>
             <input type="password" id="icGuru" placeholder="12 digit, tanpa sengkang" inputmode="numeric" autocomplete="current-password" required>
-            <div class="bantuan">Guna IC salah seorang guru sekolah anda (kolum <b>KPUTAMA</b> dalam sheet <b>guru</b>). Anda hanya boleh buka data sekolah anda sendiri.</div>
+            <div class="bantuan">Guna IC salah seorang guru sekolah anda (kolum <b>KPUTAMA</b> dalam data guru). Anda hanya boleh buka data sekolah anda sendiri.</div>
           </div>
           <button class="btn btn-utama btn-blok" type="submit" ${state.memuat ? "disabled" : ""}>${state.memuat ? "Menyemak…" : "Log Masuk Guru"}</button>
         </form>` : `
@@ -1069,7 +1131,7 @@ function kepalaApp() {
   <header class="kepala"><div class="kepala-dalam">
     <div class="kepala-logo" aria-hidden="true">🎓</div>
     <div><h1>Sistem Pengurusan Data PPKI</h1>
-    <div class="sub">Data terus dari Google Sheet (guru · murid · ppm)</div></div>
+    <div class="sub">Murid · Guru · PPM Pendidikan Khas</div></div>
     <div class="ruang"></div>
     <span class="pengguna-chip">${u.role === "master" ? "👑 Master Admin" : "👩‍🏫 " + esc(u.nama) + " · " + esc(u.kod)}</span>
     <button class="btn-keluar" type="button" data-action="segar">↻ Segar</button>
@@ -1236,7 +1298,7 @@ function renderDashboard() {
       })()}
     </section>
     ${kaedahHtml()}
-    <p class="kaki">Sistem Pengurusan Data PPKI v${APP_VERSION} · Data disimpan dalam Google Sheet anda · ${tarikhHariIni()}</p>
+    <p class="kaki">Sistem Pengurusan Data PPKI v${APP_VERSION} · ${tarikhHariIni()}</p>
   </main>`;
   $("#cariSekolah").addEventListener("input", e => { state.cari = e.target.value; renderDashboard(); const el = $("#cariSekolah"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
   $("#tapisStatus").addEventListener("change", e => { state.tapisStatus = e.target.value; renderDashboard(); });
@@ -1351,7 +1413,7 @@ function renderSekolah() {
   const semua = senaraiSekolah();
   const s = semua.find(x => x.kod === state.kodTerpilih);
   if (!s) {
-    $("#app").innerHTML = kepalaApp() + `<main class="wrap"><div class="kad panel kosong"><span class="ikon">🏫</span>Sekolah ${esc(state.kodTerpilih)} belum ada rekod dalam Google Sheet.<br><br>
+    $("#app").innerHTML = kepalaApp() + `<main class="wrap"><div class="kad panel kosong"><span class="ikon">🏫</span>Sekolah ${esc(state.kodTerpilih)} belum ada rekod dalam sistem.<br><br>
       ${state.user.role === "master" ? `<button class="btn" data-action="kembali">← Kembali ke Senarai Sekolah</button>` : "Sila hubungi Master Admin untuk masukkan data sekolah anda."}</div></main>`;
     return;
   }
@@ -1542,7 +1604,7 @@ function modalRekod(jenis, rekod, kodPilihan, namaSekolahPilihan) {
       <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
     <form id="formRekod">
       <div class="modal-badan"><div class="grid-borang">${medanHtml}</div>
-      ${jenis === "guru" && !headers.some(h => ["KPUTAMA", "NOKP", "NO_KP", "NO_IC", "IC"].includes(h)) ? `<div class="amaran amaran-amber">⚠️ Sheet <b>guru</b> belum ada kolum <b>KPUTAMA</b> (no. KP guru). Pastikan kolum KPUTAMA ada dalam Google Sheet supaya guru boleh log masuk dengan IC.</div>` : ""}
+      ${jenis === "guru" && !headers.some(h => ["KPUTAMA", "NOKP", "NO_KP", "NO_IC", "IC"].includes(h)) ? `<div class="amaran amaran-amber">⚠️ Data guru belum ada kolum <b>KPUTAMA</b> (no. KP guru). Pastikan kolum KPUTAMA ada supaya guru boleh log masuk dengan IC.</div>` : ""}
       </div>
       <div class="modal-kaki">
         <button class="btn" type="button" data-action="tutup-modal">Batal</button>
@@ -1661,7 +1723,7 @@ function modalTetapanNisbah() {
       <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
     <form id="formTetapan">
       <div class="modal-badan">
-        <p style="line-height:1.65;margin:0">Tetapan ini disimpan dalam Google Sheet (tab <b>tetapan</b>) dan digunakan untuk semua sekolah.
+        <p style="line-height:1.65;margin:0">Tetapan ini disimpan dalam sistem dan digunakan untuk semua sekolah.
         Peringkat Rendah/Menengah dikesan automatik daripada <b>nama sekolah</b>. Guru biasa tidak boleh ubah tetapan ini.</p>
         <div class="medan" style="margin-top:14px"><label class="lbl">Asas kiraan keperluan guru</label>
           <select name="asasGuru">
@@ -1945,7 +2007,7 @@ function modalPadam(jenis, row, nama) {
     <div class="modal-kepala"><h2>🗑️ Padam Rekod ${LABEL_JENIS[jenis]}</h2>
       <button class="modal-tutup" type="button" data-action="tutup-modal" aria-label="Tutup">✕</button></div>
     <div class="modal-badan">
-      <p style="line-height:1.6;margin:0">Padam rekod <b>${esc(nama || "")}</b> daripada Google Sheet? Tindakan ini tidak boleh dibatalkan dan status sekolah akan bertukar kepada perlu disahkan semula.</p>
+      <p style="line-height:1.6;margin:0">Padam rekod <b>${esc(nama || "")}</b> daripada sistem? Tindakan ini tidak boleh dibatalkan dan status sekolah akan bertukar kepada perlu disahkan semula.</p>
     </div>
     <div class="modal-kaki">
       <button class="btn" type="button" data-action="tutup-modal">Batal</button>
@@ -2074,7 +2136,7 @@ document.addEventListener("click", async e => {
   else if (action === "log-keluar") logKeluar();
   else if (action === "segar") {
     el.disabled = true;
-    try { await muatData(); render(); toast("Data terkini berjaya dimuatkan dari Google Sheet."); }
+    try { await muatData(); render(); toast("Data terkini berjaya dimuatkan."); }
     catch (err) { toast(err.message, true); if (err.kodRalat === "SESI_TAMAT") logKeluar(); }
   }
   else if (action === "buka-sekolah") { state.kodTerpilih = el.dataset.kod; state.tabRekod = "ringkasan"; state.cariRekod = ""; state.paparan = "sekolah"; render(); }
@@ -2110,7 +2172,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") tutupModal()
     try {
       state.token = token;
       state.user = JSON.parse(userJson);
-      $("#app").innerHTML = `<div class="memuat"><div class="putaran"></div>Memuatkan data dari Google Sheet…</div>`;
+      $("#app").innerHTML = paparMemuat();
       await muatData();
       if (state.user.role === "guru") { state.kodTerpilih = state.user.kod; state.paparan = "sekolah"; }
       else state.paparan = "dashboard";
